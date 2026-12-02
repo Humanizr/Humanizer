@@ -2012,3 +2012,50 @@ public class WordsToNumberTests_UzbekCyrillic
         Assert.Equal(expectedNumber, parsedNumber);
     }
 }
+
+public class WordsToNumberTests_BareAffixes
+{
+    [Theory]
+    [InlineData("zh-Hans", "负", "负")]
+    [InlineData("zh-Hans", "第", "第")]
+    [InlineData("zh-Hans", "负第", "负第")]
+    [InlineData("zh-Hans", " 负 第 ", "负 第")]
+    [InlineData("zh-Hant", "负", "负")]
+    [InlineData("zh-Hant", "第", "第")]
+    [InlineData("ja", "マイナス", "マイナス")]
+    [InlineData("ko", "마이너스", "마이너스")]
+    [InlineData("th", "ลบ", "ลบ")]
+    [InlineData("sr", "-", "-")]
+    [InlineData("sr-Latn", "-", "-")]
+    [InlineData("am", "-", "-")]
+    [InlineData("am", "አሉታዊ", "አሉታዊ")]
+    [InlineData("gu", "નકારાત્મક", "નકારાત્મક")]
+    [InlineData("hi", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("km", "-", "-")]
+    [InlineData("km", "ទី", "ទី")]
+    [InlineData("kok", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("lo", "-", "-")]
+    [InlineData("lo", "ທີ", "ທີ")]
+    [InlineData("lo", "ລົບ", "ລົບ")]
+    [InlineData("mn", "-", "-")]
+    [InlineData("mr", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("my", "-", "-")]
+    [InlineData("ne", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("or", "ଋଣାତ୍ମକ", "ଋଣାତ୍ମକ")]
+    [InlineData("pa", "ਨਕਾਰਾਤਮਕ", "ਨਕਾਰਾਤਮਕ")]
+    [InlineData("pa-Arab", "منفی", "منفی")]
+    [InlineData("ps", "منفي", "منفي")]
+    [InlineData("ur", "منفی", "منفی")]
+    public void BareNegativeOrOrdinalPrefixReturnsFalseAndThrowsArgumentException(
+        string cultureName,
+        string words,
+        string expectedUnrecognizedWord)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.False(words.TryToNumber(out var parsedNumber, culture, out var unrecognizedWord));
+        Assert.Equal(0L, parsedNumber);
+        Assert.Equal(expectedUnrecognizedWord, unrecognizedWord);
+        Assert.Throws<ArgumentException>(() => words.ToNumber(culture));
+    }
+}
