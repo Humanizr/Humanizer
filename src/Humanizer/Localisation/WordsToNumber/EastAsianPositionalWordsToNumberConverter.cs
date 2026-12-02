@@ -68,6 +68,13 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
             normalized = normalized[..^profile.OrdinalSuffix.Length];
         }
 
+        if (normalized.Length == 0)
+        {
+            parsedValue = default;
+            unrecognizedWord = words.Trim();
+            return false;
+        }
+
         if (TryParse(normalized.AsSpan(), out var value, out unrecognizedWord))
         {
             parsedValue = value;
@@ -93,6 +100,13 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
     /// <returns><c>true</c> if the text was parsed successfully; otherwise, <c>false</c>.</returns>
     bool TryParse(ReadOnlySpan<char> text, out long value, out string? unrecognizedWord)
     {
+        if (text.IsEmpty)
+        {
+            value = default;
+            unrecognizedWord = string.Empty;
+            return false;
+        }
+
         // Single-character locales can use a tighter parser, but only when every digit and unit
         // token is one rune wide. That keeps multi-character locales on the more general tokenizer.
         if (profile.HasSingleCharacterTokens)
