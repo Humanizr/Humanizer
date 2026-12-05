@@ -30,4 +30,11 @@ public class PolishPaucalTests
     [InlineData(22, "bajty")]
     public void DataUnitHumanize_UsesPaucalFormForMatchingLastDigits(int count, string expected) =>
         Assert.Equal(expected, Formatter.DataUnitHumanize(DataUnit.Byte, count, toSymbol: false));
+
+    [Theory]
+    [InlineData(3_000_000_002, "3000000002 bajty")]
+    [InlineData(3_000_000_005, "3000000005 bajtów")]
+    [InlineData(3_000_000_012, "3000000012 bajtów")]
+    public void ByteSizeToFullWords_UsesPaucalFormAboveIntMaxValue(double bytes, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords("B", Polish));
 }

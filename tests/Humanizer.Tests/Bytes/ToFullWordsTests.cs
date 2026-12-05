@@ -81,13 +81,9 @@ public class ToFullWordsTests
     public void ToFullWordsHandlesIntegralCountsAboveIntMaxValue()
     {
         var english = CultureInfo.GetCultureInfo("en-US");
-        var polish = CultureInfo.GetCultureInfo("pl-PL");
 
         Assert.Equal("2147483648 bytes", ByteSize.FromGigabytes(2).ToFullWords("B", english));
         Assert.Equal("2147483648 bits", ByteSize.FromMegabytes(256).ToFullWords("b", english));
-        Assert.Equal("3000000002 bajty", ByteSize.FromBytes(3_000_000_002).ToFullWords("B", polish));
-        Assert.Equal("3000000005 bajtów", ByteSize.FromBytes(3_000_000_005).ToFullWords("B", polish));
-        Assert.Equal("3000000012 bajtów", ByteSize.FromBytes(3_000_000_012).ToFullWords("B", polish));
         Assert.Equal(
             FormatterNumberForm.Default,
             ProfiledFormatter.DetectNumberForm(int.MinValue, FormatterNumberDetectorKind.Polish));
