@@ -76,4 +76,19 @@ public class ToFullWordsTests
     [InlineData(229376, "# KB", "224 kilobytes")]
     public void ToFullWordsFormatted(double input, string format, string expectedValue) =>
         Assert.Equal(expectedValue, ByteSize.FromBytes(input).ToFullWords(format));
+
+    [Fact]
+    public void ToFullWordsHandlesIntegralCountsAboveIntMaxValue()
+    {
+        var english = CultureInfo.GetCultureInfo("en-US");
+
+        Assert.Equal("2147483648 bytes", ByteSize.FromGigabytes(2).ToFullWords("B", english));
+        Assert.Equal("2147483648 bits", ByteSize.FromMegabytes(256).ToFullWords("b", english));
+        Assert.Equal(
+            FormatterNumberForm.Default,
+            ProfiledFormatter.DetectNumberForm(int.MinValue, FormatterNumberDetectorKind.Polish));
+        Assert.Equal(
+            FormatterNumberForm.Many,
+            ProfiledFormatter.DetectNumberForm(int.MinValue, FormatterNumberDetectorKind.ArabicCardinal));
+    }
 }
