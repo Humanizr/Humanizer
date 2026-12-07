@@ -143,7 +143,7 @@ surfaces:
               singular: 'ano'
             beforeCount: 'daqui a'
     duration:
-      zero: 'sem horário'
+      zero: 'zero segundos'
       age:
         template: '{value}'
       millisecond:
