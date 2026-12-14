@@ -7,8 +7,15 @@ namespace Humanizer;
 /// </summary>
 public partial class Vocabulary
 {
-    internal Vocabulary()
+    const RegexOptions DefaultRuleOptions = RegexOptions.IgnoreCase | RegexOptions.Compiled;
+    RegexOptions ruleOptions = DefaultRuleOptions;
+
+    internal Vocabulary(bool buildingDefault = false)
     {
+        if (buildingDefault)
+        {
+            ruleOptions |= RegexOptions.CultureInvariant;
+        }
     }
 
     readonly List<Rule> plurals = [];
@@ -90,7 +97,7 @@ public partial class Vocabulary
     /// <param name="rule">RegEx to be matched, case insensitive, e.g. "(bus)es$"</param>
     /// <param name="replacement">RegEx replacement  e.g. "$1"</param>
     public void AddPlural(string rule, string replacement) =>
-        plurals.Add(new(rule, replacement));
+        plurals.Add(new(rule, replacement, ruleOptions));
 
     /// <summary>
     /// Adds a rule to the vocabulary that does not follow trivial rules for singularization, e.g. "vertices/indices -> "vertex/index"
@@ -98,10 +105,13 @@ public partial class Vocabulary
     /// <param name="rule">RegEx to be matched, case insensitive, e.g. ""(vert|ind)ices$""</param>
     /// <param name="replacement">RegEx replacement  e.g. "$1ex"</param>
     public void AddSingular(string rule, string replacement) =>
-        singulars.Add(new(rule, replacement));
+        singulars.Add(new(rule, replacement, ruleOptions));
 
     internal void MarkRulesAsBuiltIn()
     {
+        // Rules added by callers still use the culture in effect at registration.
+        ruleOptions = DefaultRuleOptions;
+
         foreach (var rule in plurals)
         {
             rule.IsBuiltIn = true;
@@ -400,7 +410,7 @@ public partial class Vocabulary
     class Rule(
         string pattern,
         string replacement,
-        RegexOptions options = RegexOptions.IgnoreCase | RegexOptions.Compiled)
+        RegexOptions options)
     {
         readonly Regex regex = new(pattern, options);
 
