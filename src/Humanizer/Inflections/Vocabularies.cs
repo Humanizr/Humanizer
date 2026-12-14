@@ -108,9 +108,9 @@ public static class Vocabularies
         "zirconium",
     ];
 
-    static Vocabulary BuildDefault()
+    internal static Vocabulary BuildDefault()
     {
-        var _default = new Vocabulary();
+        var _default = new Vocabulary(buildingDefault: true);
 
         _default.AddPlural("$", "s");
         _default.AddPlural("s$", "s");
