@@ -44,6 +44,11 @@ class FixedNumberOfCharactersTruncator : ITruncator
             return value;
         }
 
+        if (truncationString.Length == length)
+        {
+            return truncationString;
+        }
+
         var alphaNumericalCharactersProcessed = 0;
         if (truncateFrom == TruncateFrom.Left)
         {
