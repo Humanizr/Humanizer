@@ -400,7 +400,11 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
             return nonIntegralForm;
         }
 
-        return DetectNumberForm((int)absoluteCount, detector);
+        var normalizedCount = absoluteCount <= int.MaxValue
+            ? (int)absoluteCount
+            : 100 + (int)(absoluteCount % 100);
+
+        return DetectNumberForm(normalizedCount, detector);
     }
 
     /// <summary>
@@ -408,7 +412,9 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
     /// </summary>
     internal static FormatterNumberForm DetectNumberForm(int number, FormatterNumberDetectorKind detector)
     {
-        var absoluteNumber = Math.Abs(number);
+        var absoluteNumber = number == int.MinValue
+            ? 100 + (int)Math.Abs((long)number % 100)
+            : Math.Abs(number);
 
         return detector switch
         {
