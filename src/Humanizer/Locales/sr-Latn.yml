@@ -608,7 +608,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'jedna milisekunda'
         multiple:
           forms:
             default: 'milisekundi'
@@ -619,7 +619,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'jedna sekunda'
         multiple:
           forms:
             default: 'sekundi'
@@ -630,14 +630,14 @@ surfaces:
       minute:
         single:
           numeric: '1 minut'
-          words: 'one minut'
+          words: 'jedan minut'
         multiple:
           forms:
             default: 'minuta'
       hour:
         single:
           numeric: '1 sat'
-          words: 'one sat'
+          words: 'jedan sat'
         multiple:
           forms:
             default: 'sati'
@@ -648,14 +648,14 @@ surfaces:
       day:
         single:
           numeric: '1 dan'
-          words: 'one dan'
+          words: 'jedan dan'
         multiple:
           forms:
             default: 'dana'
       week:
         single:
           numeric: '1 nedelja'
-          words: 'one nedelja'
+          words: 'jedna nedelja'
         multiple:
           forms:
             default: 'nedelja'
@@ -666,7 +666,7 @@ surfaces:
       month:
         single:
           numeric: '1 mesec'
-          words: 'one mesec'
+          words: 'jedan mesec'
         multiple:
           forms:
             default: 'meseci'
@@ -677,7 +677,7 @@ surfaces:
       year:
         single:
           numeric: '1 godina'
-          words: 'one godina'
+          words: 'jedna godina'
         multiple:
           forms:
             default: 'godina'

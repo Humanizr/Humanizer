@@ -131,56 +131,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 มิลลิวินาที'
-          words: 'one มิลลิวินาที'
+          words: 'หนึ่ง มิลลิวินาที'
         multiple:
           forms:
             default: 'มิลลิวินาที'
       second:
         single:
           numeric: '1 วินาที'
-          words: 'one วินาที'
+          words: 'หนึ่ง วินาที'
         multiple:
           forms:
             default: 'วินาที'
       minute:
         single:
           numeric: '1 นาที'
-          words: 'one นาที'
+          words: 'หนึ่ง นาที'
         multiple:
           forms:
             default: 'นาที'
       hour:
         single:
           numeric: '1 ชั่วโมง'
-          words: 'one ชั่วโมง'
+          words: 'หนึ่ง ชั่วโมง'
         multiple:
           forms:
             default: 'ชั่วโมง'
       day:
         single:
           numeric: '1 วัน'
-          words: 'one วัน'
+          words: 'หนึ่ง วัน'
         multiple:
           forms:
             default: 'วัน'
       week:
         single:
           numeric: '1 สัปดาห์'
-          words: 'one สัปดาห์'
+          words: 'หนึ่ง สัปดาห์'
         multiple:
           forms:
             default: 'สัปดาห์'
       month:
         single:
           numeric: '1 เดือน'
-          words: 'one เดือน'
+          words: 'หนึ่ง เดือน'
         multiple:
           forms:
             default: 'เดือน'
       year:
         single:
           numeric: '1 ปี'
-          words: 'one ปี'
+          words: 'หนึ่ง ปี'
         multiple:
           forms:
             default: 'ปี'

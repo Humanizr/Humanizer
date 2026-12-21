@@ -5,6 +5,17 @@ public class LocaleRegistrySweepTests
     const char LeftToRightMark = (char)0x200E;
     const char RightToLeftMark = (char)0x200F;
     const char ArabicLetterMark = (char)0x061C;
+    static readonly (TimeUnit Unit, string EnglishWords)[] SingleUnitWords =
+    [
+        (TimeUnit.Millisecond, "one millisecond"),
+        (TimeUnit.Second, "one second"),
+        (TimeUnit.Minute, "one minute"),
+        (TimeUnit.Hour, "one hour"),
+        (TimeUnit.Day, "one day"),
+        (TimeUnit.Week, "one week"),
+        (TimeUnit.Month, "one month"),
+        (TimeUnit.Year, "one year")
+    ];
 
     public static IEnumerable<object?[]> ShippedLocaleRows =>
         LocaleCoverageData.ShippedLocales.Select(static localeName => new object?[] { localeName });
@@ -466,6 +477,29 @@ public class LocaleRegistrySweepTests
             Assert.True(words.TryToNumber(out var parsedNumber, culture, out var unrecognizedWord));
             Assert.Equal(number, parsedNumber);
             Assert.Null(unrecognizedWord);
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(ShippedLocaleRows))]
+    public void TimeSpanHumanize_SingleUnitToWords_DoesNotUseEnglishOne(string localeName)
+    {
+        var culture = new CultureInfo(localeName);
+        var formatter = Configurator.Formatters.ResolveForCulture(culture);
+        var english = culture.TwoLetterISOLanguageName.Equals("en", StringComparison.OrdinalIgnoreCase);
+
+        foreach (var (unit, englishWords) in SingleUnitWords)
+        {
+            var actual = formatter.TimeSpanHumanize(unit, 1, toWords: true);
+            if (english)
+            {
+                Assert.Equal(englishWords, actual);
+                continue;
+            }
+
+            var usesEnglishOne = actual.Equals("one", StringComparison.Ordinal) ||
+                                 actual.StartsWith("one ", StringComparison.Ordinal);
+            Assert.False(usesEnglishOne, $"'{localeName}' {unit} toWords was '{actual}'.");
         }
     }
 

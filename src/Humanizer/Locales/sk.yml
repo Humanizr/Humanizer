@@ -839,7 +839,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'jedna milisekunda'
         multiple:
           forms:
             default: 'milisekúnd'
@@ -850,7 +850,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'jedna sekunda'
         multiple:
           forms:
             default: 'sekúnd'
@@ -861,7 +861,7 @@ surfaces:
       minute:
         single:
           numeric: '1 minúta'
-          words: 'one minúta'
+          words: 'jedna minúta'
         multiple:
           forms:
             default: 'minút'
@@ -872,7 +872,7 @@ surfaces:
       hour:
         single:
           numeric: '1 hodina'
-          words: 'one hodina'
+          words: 'jedna hodina'
         multiple:
           forms:
             default: 'hodín'
@@ -883,7 +883,7 @@ surfaces:
       day:
         single:
           numeric: '1 deň'
-          words: 'one deň'
+          words: 'jeden deň'
         multiple:
           forms:
             default: 'dní'
@@ -894,7 +894,7 @@ surfaces:
       week:
         single:
           numeric: '1 týždeň'
-          words: 'one týždeň'
+          words: 'jeden týždeň'
         multiple:
           forms:
             default: 'týždňov'
@@ -905,7 +905,7 @@ surfaces:
       month:
         single:
           numeric: '1 mesiac'
-          words: 'one mesiac'
+          words: 'jeden mesiac'
         multiple:
           forms:
             default: 'mesiacov'
@@ -916,7 +916,7 @@ surfaces:
       year:
         single:
           numeric: '1 rok'
-          words: 'one rok'
+          words: 'jeden rok'
         multiple:
           forms:
             default: 'rokov'

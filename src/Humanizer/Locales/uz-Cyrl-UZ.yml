@@ -616,56 +616,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 миллисекунд'
-          words: 'one миллисекунд'
+          words: 'бир миллисекунд'
         multiple:
           forms:
             default: 'миллисекунд'
       second:
         single:
           numeric: '1 сония'
-          words: 'one сония'
+          words: 'бир сония'
         multiple:
           forms:
             default: 'сония'
       minute:
         single:
           numeric: '1 дақиқа'
-          words: 'one дақиқа'
+          words: 'бир дақиқа'
         multiple:
           forms:
             default: 'дақиқа'
       hour:
         single:
           numeric: '1 соат'
-          words: 'one соат'
+          words: 'бир соат'
         multiple:
           forms:
             default: 'соат'
       day:
         single:
           numeric: '1 кун'
-          words: 'one кун'
+          words: 'бир кун'
         multiple:
           forms:
             default: 'кун'
       week:
         single:
           numeric: '1 ҳафта'
-          words: 'one ҳафта'
+          words: 'бир ҳафта'
         multiple:
           forms:
             default: 'ҳафта'
       month:
         single:
           numeric: '1 ой'
-          words: 'one ой'
+          words: 'бир ой'
         multiple:
           forms:
             default: 'ой'
       year:
         single:
           numeric: '1 йил'
-          words: 'one йил'
+          words: 'бир йил'
         multiple:
           forms:
             default: 'йил'

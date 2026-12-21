@@ -354,42 +354,42 @@ surfaces:
       millisecond:
         single:
           numeric: '1 millisekund'
-          words: 'one millisekund'
+          words: 'en millisekund'
         multiple:
           forms:
             default: 'millisekunder'
       second:
         single:
           numeric: '1 sekund'
-          words: 'one sekund'
+          words: 'en sekund'
         multiple:
           forms:
             default: 'sekunder'
       minute:
         single:
           numeric: '1 minut'
-          words: 'one minut'
+          words: 'en minut'
         multiple:
           forms:
             default: 'minuter'
       hour:
         single:
           numeric: '1 timme'
-          words: 'one timme'
+          words: 'en timme'
         multiple:
           forms:
             default: 'timmar'
       day:
         single:
           numeric: '1 dag'
-          words: 'one dag'
+          words: 'en dag'
         multiple:
           forms:
             default: 'dagar'
       week:
         single:
           numeric: '1 vecka'
-          words: 'one vecka'
+          words: 'en vecka'
         multiple:
           forms:
             default: 'veckor'

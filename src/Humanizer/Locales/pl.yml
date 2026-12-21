@@ -949,7 +949,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'jedna milisekunda'
         multiple:
           forms:
             default: 'milisekund'
@@ -960,7 +960,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'jedna sekunda'
         multiple:
           forms:
             default: 'sekund'
@@ -971,7 +971,7 @@ surfaces:
       minute:
         single:
           numeric: '1 minuta'
-          words: 'one minuta'
+          words: 'jedna minuta'
         multiple:
           forms:
             default: 'minut'
@@ -982,7 +982,7 @@ surfaces:
       hour:
         single:
           numeric: '1 godzina'
-          words: 'one godzina'
+          words: 'jedna godzina'
         multiple:
           forms:
             default: 'godzin'
@@ -993,14 +993,14 @@ surfaces:
       day:
         single:
           numeric: '1 dzień'
-          words: 'one dzień'
+          words: 'jeden dzień'
         multiple:
           forms:
             default: 'dni'
       week:
         single:
           numeric: '1 tydzień'
-          words: 'one tydzień'
+          words: 'jeden tydzień'
         multiple:
           forms:
             default: 'tygodni'
@@ -1011,7 +1011,7 @@ surfaces:
       month:
         single:
           numeric: '1 miesiąc'
-          words: 'one miesiąc'
+          words: 'jeden miesiąc'
         multiple:
           forms:
             default: 'miesięcy'
@@ -1022,7 +1022,7 @@ surfaces:
       year:
         single:
           numeric: '1 rok'
-          words: 'one rok'
+          words: 'jeden rok'
         multiple:
           forms:
             default: 'lat'
