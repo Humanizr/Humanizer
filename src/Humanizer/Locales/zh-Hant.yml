@@ -123,56 +123,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 毫秒'
-          words: 'one 毫秒'
+          words: '一 毫秒'
         multiple:
           forms:
             default: '毫秒'
       second:
         single:
           numeric: '1 秒'
-          words: 'one 秒'
+          words: '一 秒'
         multiple:
           forms:
             default: '秒'
       minute:
         single:
           numeric: '1 分'
-          words: 'one 分'
+          words: '一 分'
         multiple:
           forms:
             default: '分'
       hour:
         single:
           numeric: '1 小時'
-          words: 'one 小時'
+          words: '一 小時'
         multiple:
           forms:
             default: '小時'
       day:
         single:
           numeric: '1 天'
-          words: 'one 天'
+          words: '一 天'
         multiple:
           forms:
             default: '天'
       week:
         single:
           numeric: '1 週'
-          words: 'one 週'
+          words: '一 週'
         multiple:
           forms:
             default: '週'
       month:
         single:
           numeric: '1 個月'
-          words: 'one 個月'
+          words: '一 個月'
         multiple:
           forms:
             default: '個月'
       year:
         single:
           numeric: '1 年'
-          words: 'one 年'
+          words: '一 年'
         multiple:
           forms:
             default: '年'

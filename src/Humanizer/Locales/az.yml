@@ -699,56 +699,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 millisaniyə'
-          words: 'one millisaniyə'
+          words: 'bir millisaniyə'
         multiple:
           forms:
             default: 'millisaniyə'
       second:
         single:
           numeric: '1 saniyə'
-          words: 'one saniyə'
+          words: 'bir saniyə'
         multiple:
           forms:
             default: 'saniyə'
       minute:
         single:
           numeric: '1 dəqiqə'
-          words: 'one dəqiqə'
+          words: 'bir dəqiqə'
         multiple:
           forms:
             default: 'dəqiqə'
       hour:
         single:
           numeric: '1 saat'
-          words: 'one saat'
+          words: 'bir saat'
         multiple:
           forms:
             default: 'saat'
       day:
         single:
           numeric: '1 gün'
-          words: 'one gün'
+          words: 'bir gün'
         multiple:
           forms:
             default: 'gün'
       week:
         single:
           numeric: '1 həftə'
-          words: 'one həftə'
+          words: 'bir həftə'
         multiple:
           forms:
             default: 'həftə'
       month:
         single:
           numeric: '1 ay'
-          words: 'one ay'
+          words: 'bir ay'
         multiple:
           forms:
             default: 'ay'
       year:
         single:
           numeric: '1 il'
-          words: 'one il'
+          words: 'bir il'
         multiple:
           forms:
             default: 'il'
