@@ -127,6 +127,33 @@ public class MetricNumeralTests
         Assert.Equal(expected, input.FromMetric());
 
     [Theory]
+    [InlineData("ar")]
+    [InlineData("fr-CH")]
+    [InlineData("km")]
+    [InlineData("ur-IN")]
+    public void FromMetricUsesTheDecimalSeparatorThatToMetricWrites(string cultureName)
+    {
+        CultureInfo.CurrentCulture = new(cultureName);
+
+        Assert.Equal(2250, 2250.ToMetric().FromMetric());
+        Assert.Equal(1.5, 1.5.ToMetric().FromMetric());
+    }
+
+    [Fact]
+    public void MetricKeepsTheCustomNumberFormatOfEachCulture()
+    {
+        foreach (var negativeSign in new[] { "!", "~" })
+        {
+            var culture = new CultureInfo("ar");
+            culture.NumberFormat.NegativeSign = negativeSign;
+            CultureInfo.CurrentCulture = culture;
+
+            Assert.Equal(negativeSign + "2.25k", (-2250).ToMetric());
+            Assert.Equal(-2250, (negativeSign + "2.25k").FromMetric());
+        }
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData(" ")]
     [InlineData("\t")]

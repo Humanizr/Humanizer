@@ -306,7 +306,7 @@ public static class MetricNumeralExtensions
     static double BuildNumber(string input, char last) =>
         char.IsLetter(last)
             ? BuildMetricNumber(input, last)
-            : double.Parse(input);
+            : double.Parse(input, LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture));
 
     /// <summary>
     /// Build a number from a metric representation
@@ -316,7 +316,7 @@ public static class MetricNumeralExtensions
     /// <returns>A number build from a Metric representation</returns>
     static double BuildMetricNumber(string input, char last)
     {
-        var number = double.Parse(input[..^1]);
+        var number = double.Parse(input[..^1], LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture));
         var indexInPositive = Symbols[0].IndexOf(last);
         if (indexInPositive >= 0)
         {
@@ -650,7 +650,11 @@ public static class MetricNumeralExtensions
         var index = input.Length - 1;
         var last = input[index];
         var isSymbol = UnitPrefixes.ContainsKey(last);
-        return !double.TryParse(isSymbol ? input[..index] : input, out _);
+        return !double.TryParse(
+            isSymbol ? input[..index] : input,
+            NumberStyles.Float | NumberStyles.AllowThousands,
+            LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture),
+            out _);
     }
 
     struct UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)

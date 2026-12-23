@@ -1330,6 +1330,8 @@ public struct ByteSize(double byteSize) :
             return false;
         }
 
+        formatProvider ??= CultureInfo.CurrentCulture;
+
         // Acquiring culture-specific parsing info — apply decimal separator override for culture-backed providers
         if (formatProvider is CultureInfo parseCulture
             && LocaleNumberFormattingOverrides.TryGetDecimalSeparator(parseCulture, out var parseSep))
