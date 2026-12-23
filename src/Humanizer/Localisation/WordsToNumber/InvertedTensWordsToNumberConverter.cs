@@ -300,16 +300,18 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
             }
 
             var prefix = word[..^tensToken.Word.Length];
+            if (profile.UnitPartReplacements.Length > 0)
+            {
+                prefix = ApplyUnitPartReplacements(prefix.ToString()).AsSpan();
+            }
+
             if (!prefix.EndsWith(profile.TensLinker.AsSpan(), StringComparison.Ordinal))
             {
                 continue;
             }
 
             var unitPart = prefix[..^profile.TensLinker.Length];
-            var foundUnit = profile.UnitPartReplacements.Length == 0
-                ? TryGetValue(profile.UnitMap, unitPart, out var unitValue)
-                : profile.UnitMap.TryGetValue(ApplyUnitPartReplacements(unitPart.ToString()), out unitValue);
-            if (foundUnit && unitValue is >= 1 and <= 9)
+            if (TryGetValue(profile.UnitMap, unitPart, out var unitValue) && unitValue is >= 1 and <= 9)
             {
                 value = tensToken.Value + unitValue;
                 return true;
