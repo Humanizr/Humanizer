@@ -72,6 +72,24 @@ public class ParsingTests
         Assert.Equal(withProvider, withoutProvider);
     }
 
+    [Fact]
+    public void TryParseWithoutProviderKeepsTheCustomNumberFormatOfEachCulture()
+    {
+        foreach (var negativeSign in new[] { "!", "~" })
+        {
+            var culture = new CultureInfo("ar");
+            culture.NumberFormat.NegativeSign = negativeSign;
+
+            foreach (var current in new[] { culture, CultureInfo.ReadOnly(culture) })
+            {
+                CultureInfo.CurrentCulture = current;
+
+                Assert.True(ByteSize.TryParse(negativeSign + "1.5 MB", out var size));
+                Assert.Equal(ByteSize.FromMegabytes(-1.5), size);
+            }
+        }
+    }
+
     [Theory]
     [InlineData("2000.01KB", "")] // Invariant
     [InlineData("2,000.01KB", "")]

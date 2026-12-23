@@ -437,9 +437,9 @@ public sealed partial class HumanizerSourceGenerator
 
             var builder = new StringBuilder();
             builder.AppendLine("#nullable enable");
-            builder.AppendLine("using System.Collections.Concurrent;");
             builder.AppendLine("using System.Collections.Generic;");
             builder.AppendLine("using System.Globalization;");
+            builder.AppendLine("using System.Runtime.CompilerServices;");
             builder.AppendLine();
             builder.AppendLine("namespace Humanizer;");
             builder.AppendLine();
@@ -450,22 +450,26 @@ public sealed partial class HumanizerSourceGenerator
             EmitOverrideDictionary(builder, "NegativeSignOverrides", negativeSignOverrides);
             EmitOverrideDictionary(builder, "GroupSeparatorOverrides", groupSeparatorOverrides);
 
-            builder.AppendLine("    static readonly ConcurrentDictionary<string, NumberFormatInfo> CachedNumberFormats = new(System.StringComparer.OrdinalIgnoreCase);");
+            builder.AppendLine("    static readonly ConditionalWeakTable<CultureInfo, NumberFormatInfo> ParsingNumberFormats = new();");
+            builder.AppendLine("    static readonly ConditionalWeakTable<CultureInfo, NumberFormatInfo> FormattingNumberFormats = new();");
             builder.AppendLine();
 
             EmitTryGetOverride(builder, "TryGetDecimalSeparator", "DecimalSeparatorOverrides");
             EmitTryGetOverride(builder, "TryGetNegativeSign", "NegativeSignOverrides");
             EmitTryGetOverride(builder, "TryGetGroupSeparator", "GroupSeparatorOverrides");
 
+            // Only read-only cultures are cached, per instance: a customized culture can share its name with another one.
             // Existing parse-path method: applies only decimal separator override
             builder.AppendLine("    internal static NumberFormatInfo GetCachedNumberFormat(CultureInfo culture, string decimalSeparator)");
             builder.AppendLine("    {");
-            builder.AppendLine("        return CachedNumberFormats.GetOrAdd(culture.Name, _ =>");
+            builder.AppendLine("        return culture.IsReadOnly ? ParsingNumberFormats.GetValue(culture, Create) : Create(culture);");
+            builder.AppendLine();
+            builder.AppendLine("        NumberFormatInfo Create(CultureInfo source)");
             builder.AppendLine("        {");
-            builder.AppendLine("            var nfi = (NumberFormatInfo)culture.NumberFormat.Clone();");
+            builder.AppendLine("            var nfi = (NumberFormatInfo)source.NumberFormat.Clone();");
             builder.AppendLine("            nfi.NumberDecimalSeparator = decimalSeparator;");
             builder.AppendLine("            return nfi;");
-            builder.AppendLine("        });");
+            builder.AppendLine("        }");
             builder.AppendLine("    }");
             builder.AppendLine();
 
@@ -481,9 +485,11 @@ public sealed partial class HumanizerSourceGenerator
             builder.AppendLine("            return culture.NumberFormat;");
             builder.AppendLine("        }");
             builder.AppendLine();
-            builder.AppendLine("        return CachedNumberFormats.GetOrAdd(\"fmt:\" + culture.Name, _ =>");
+            builder.AppendLine("        return culture.IsReadOnly ? FormattingNumberFormats.GetValue(culture, Create) : Create(culture);");
+            builder.AppendLine();
+            builder.AppendLine("        NumberFormatInfo Create(CultureInfo source)");
             builder.AppendLine("        {");
-            builder.AppendLine("            var nfi = (NumberFormatInfo)culture.NumberFormat.Clone();");
+            builder.AppendLine("            var nfi = (NumberFormatInfo)source.NumberFormat.Clone();");
             builder.AppendLine("            if (hasDecimal)");
             builder.AppendLine("            {");
             builder.AppendLine("                nfi.NumberDecimalSeparator = decSep!;");
@@ -500,7 +506,7 @@ public sealed partial class HumanizerSourceGenerator
             builder.AppendLine("            }");
             builder.AppendLine();
             builder.AppendLine("            return nfi;");
-            builder.AppendLine("        });");
+            builder.AppendLine("        }");
             builder.AppendLine("    }");
             builder.AppendLine();
 
