@@ -191,10 +191,10 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
             return $"{profile.HundredPrefixWord} {scale.Singular}";
         }
 
-        if (count == 101)
+        if (lastTwoDigits is 1 or 2)
         {
-            // One hundred and one is the lone case that keeps the conjunction before the singular.
-            return $"{profile.HundredWord} {profile.Conjunction} {scale.Singular}";
+            // A trailing one or two is carried by the singular or dual noun itself, as in 101 and 102.
+            return $"{GetHundreds(count - lastTwoDigits, false, false, gender)} {profile.Conjunction} {(lastTwoDigits == 1 ? scale.Singular : scale.Dual)}";
         }
 
         // Everything else falls back to the plural scale noun after the rendered count.
