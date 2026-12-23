@@ -111,6 +111,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
             }
         }
 
+        if (normalized.Length == 0)
+        {
+            parsedValue = default;
+            unrecognizedWord = words.Trim();
+            return false;
+        }
+
         if (TryParseOrdinal(normalized, out var value) ||
             TryParseCardinal(normalized, negative, out value, out unrecognizedWord))
         {
@@ -241,6 +248,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
     bool TryParseCardinal(string words, bool allowLongMinMagnitude, int gluedScaleDepth, out long value, out string? unrecognizedWord)
     {
+        if (words.Length == 0)
+        {
+            value = default;
+            unrecognizedWord = string.Empty;
+            return false;
+        }
+
         var maxMagnitude = allowLongMinMagnitude
             ? (ulong)long.MaxValue + 1UL
             : (ulong)long.MaxValue;
