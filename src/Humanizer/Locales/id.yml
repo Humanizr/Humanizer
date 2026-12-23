@@ -139,56 +139,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milidetik'
-          words: 'one milidetik'
+          words: 'satu milidetik'
         multiple:
           forms:
             default: 'milidetik'
       second:
         single:
           numeric: '1 detik'
-          words: 'one detik'
+          words: 'satu detik'
         multiple:
           forms:
             default: 'detik'
       minute:
         single:
           numeric: '1 menit'
-          words: 'one menit'
+          words: 'satu menit'
         multiple:
           forms:
             default: 'menit'
       hour:
         single:
           numeric: '1 jam'
-          words: 'one jam'
+          words: 'satu jam'
         multiple:
           forms:
             default: 'jam'
       day:
         single:
           numeric: '1 hari'
-          words: 'one hari'
+          words: 'satu hari'
         multiple:
           forms:
             default: 'hari'
       week:
         single:
           numeric: '1 minggu'
-          words: 'one minggu'
+          words: 'satu minggu'
         multiple:
           forms:
             default: 'minggu'
       month:
         single:
           numeric: '1 bulan'
-          words: 'one bulan'
+          words: 'satu bulan'
         multiple:
           forms:
             default: 'bulan'
       year:
         single:
           numeric: '1 tahun'
-          words: 'one tahun'
+          words: 'satu tahun'
         multiple:
           forms:
             default: 'tahun'

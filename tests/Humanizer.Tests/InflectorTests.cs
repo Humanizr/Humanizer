@@ -108,6 +108,25 @@ public class InflectorTests
     public void AllCapsInflectionsUseInvariantCasing() =>
         Assert.Equal("CACTI", "CACTUS".Pluralize());
 
+    [Fact, UseCulture("tr-TR")]
+    public void CustomRulesKeepTheRegistrationCulture()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+        vocabulary.AddPlural("^kit$", "custom");
+
+        Assert.Equal("custom", vocabulary.Pluralize("kİt"));
+    }
+
+    [Fact, UseCulture("tr-TR")]
+    public void EnglishRulesMatchAsciiIWhenBuiltInTurkish()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+
+        Assert.Equal("PSEUDOPODIA", vocabulary.Pluralize("PSEUDOPODIUM"));
+        Assert.Equal("OCTOPI", vocabulary.Pluralize("OCTOPI", false));
+        Assert.Equal("SPANDEX", vocabulary.Singularize("SPANDICES"));
+    }
+
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void PluralizeWordsWithUnknownPlurality(string singular, string plural)

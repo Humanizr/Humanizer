@@ -608,7 +608,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 милисекунда'
-          words: 'one милисекунда'
+          words: 'једна милисекунда'
         multiple:
           forms:
             default: 'милисекунди'
@@ -619,7 +619,7 @@ surfaces:
       second:
         single:
           numeric: '1 секунда'
-          words: 'one секунда'
+          words: 'једна секунда'
         multiple:
           forms:
             default: 'секунди'
@@ -630,14 +630,14 @@ surfaces:
       minute:
         single:
           numeric: '1 минут'
-          words: 'one минут'
+          words: 'један минут'
         multiple:
           forms:
             default: 'минута'
       hour:
         single:
           numeric: '1 сат'
-          words: 'one сат'
+          words: 'један сат'
         multiple:
           forms:
             default: 'сати'
@@ -648,14 +648,14 @@ surfaces:
       day:
         single:
           numeric: '1 дан'
-          words: 'one дан'
+          words: 'један дан'
         multiple:
           forms:
             default: 'дана'
       week:
         single:
           numeric: '1 недеља'
-          words: 'one недеља'
+          words: 'једна недеља'
         multiple:
           forms:
             default: 'недеља'
@@ -666,7 +666,7 @@ surfaces:
       month:
         single:
           numeric: '1 месец'
-          words: 'one месец'
+          words: 'један месец'
         multiple:
           forms:
             default: 'месеци'
@@ -677,7 +677,7 @@ surfaces:
       year:
         single:
           numeric: '1 година'
-          words: 'one година'
+          words: 'једна година'
         multiple:
           forms:
             default: 'година'

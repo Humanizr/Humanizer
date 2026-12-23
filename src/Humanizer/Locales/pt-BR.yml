@@ -131,7 +131,7 @@ surfaces:
               singular: 'ano'
             beforeCount: 'em'
     duration:
-      zero: 'sem tempo'
+      zero: 'zero segundos'
       age:
         template: '{value}'
       millisecond:
