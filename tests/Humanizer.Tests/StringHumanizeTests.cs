@@ -43,6 +43,10 @@ public class StringHumanizeTests
     [InlineData("Cafe\u0301Bar", "Cafe\u0301 bar")]
     [InlineData("E\u0301coleNormale", "E\u0301cole normale")]
     [InlineData("RE\u0301SUME\u0301", "RE\u0301SUME\u0301")]
+    [InlineData("A\u20DD", "A\u20DD")]
+    [InlineData("fooA\u20DD", "Foo a\u20DD")]
+    [InlineData("fooE\u0301Bar", "Foo e\u0301 bar")]
+    [InlineData("foo\u00C9Bar", "Foo \u00E9 bar")]
     public void HumanizeKeepsCombiningMarks(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 

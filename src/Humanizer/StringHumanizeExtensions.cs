@@ -9,7 +9,7 @@ namespace Humanizer;
 /// </summary>
 public static partial class StringHumanizeExtensions
 {
-    const string PascalCaseWordPartsPattern = @"((\p{Lu}\p{M}*)?(\p{Ll}\p{M}*)+|[0-9]+(?:\.[0-9]+)?(\p{Ll}\p{M}*)*|(\p{Lu}\p{M}*)+(?=\p{Lu}|[0-9]|\b)|(\p{Lo}\p{M}*)+)[,;]?|&";
+    const string PascalCaseWordPartsPattern = @"((\p{Lu}\p{M}*)?(\p{Ll}\p{M}*)+|[0-9]+(?:\.[0-9]+)?(\p{Ll}\p{M}*)*|(\p{Lu}\p{M}*)+(?=\p{Lu}|[0-9]|(?![\w\p{M}\u200C\u200D]))|(\p{Lo}\p{M}*)+)[,;]?|&";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(PascalCaseWordPartsPattern, RegexOptions.IgnorePatternWhitespace | RegexOptions.ExplicitCapture)]
@@ -49,7 +49,7 @@ public static partial class StringHumanizeExtensions
             {
                 var value = match.Value;
                 return value.All(IsUpperOrMark) &&
-                       (value.Length > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
+                       (value.Count(char.IsUpper) > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
                     ? value
                     : value.ToLower();
             }));
