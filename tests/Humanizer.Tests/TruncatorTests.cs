@@ -36,6 +36,7 @@ public class TruncatorTests
     [InlineData("Text with more characters than truncate length", 10, "Text with m…")]
     [InlineData("Text with number of characters equal to truncate length", 47, "Text with number of characters equal to truncate length")]
     [InlineData("Text with less characters than truncate length", 41, "Text with less characters than truncate length")]
+    [InlineData("Text with more characters than truncate length", 1, "…")]
     public void TruncateWithFixedNumberOfCharactersTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters));
 
@@ -47,6 +48,7 @@ public class TruncatorTests
     [InlineData("Text with number of words equal to truncate length", 9, "Text with number of words equal to truncate length")]
     [InlineData("Text with less words than truncate length", 8, "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "Words are\nsplit\rby…")]
+    [InlineData("Text with more words than truncate length", 0, "…")]
     public void TruncateWithFixedNumberOfWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords));
 
@@ -112,6 +114,8 @@ public class TruncatorTests
     [InlineData("Text with delimiter length greater than truncate length truncates to fixed length without truncation string", 2, "...", "Te")]
     [InlineData("Text     with additional spaces and null truncate string", 10, null, "Text     with ad")]
     [InlineData("Text     with additional spaces and empty string as truncate string", 10, "", "Text     with ad")]
+    [InlineData("Text with more characters than truncate length", 3, "...", "...")]
+    [InlineData("Text with more characters than truncate length", 0, "", "")]
     public void TruncateWithTruncationStringAndFixedNumberOfCharactersTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfCharacters));
 
@@ -125,6 +129,8 @@ public class TruncatorTests
     [InlineData("Text with less words than truncate length", 8, "...", "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "...", "Words are\nsplit\rby...")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "Null truncation string truncates")]
+    [InlineData("Text with more words than truncate length", 0, "...", "...")]
+    [InlineData("Text with more words than truncate length", 0, null, "")]
     public void TruncateWithTruncationStringAndFixedNumberOfWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfWords));
 
@@ -187,6 +193,7 @@ public class TruncatorTests
     [InlineData("Text with number of characters equal to truncate length", 47, "Text with number of characters equal to truncate length")]
     [InlineData("Text with less characters than truncate length", 41, "Text with less characters than truncate length")]
     [InlineData("Text with strange characters ^$(*^ and more ^$**)%  ", 10, "…rs ^$(*^ and more ^$**)%  ")]
+    [InlineData("Text with more characters than truncate length", 1, "…")]
     public void TruncateWithFixedNumberOfCharactersTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters, TruncateFrom.Left));
 
@@ -199,6 +206,7 @@ public class TruncatorTests
     [InlineData("Text with less words than truncate length", 8, "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "…are\nsplit\rby\twhitespace")]
     [InlineData("Text with whitespace at the end  ", 4, "…whitespace at the end")]
+    [InlineData("Text with more words than truncate length", 0, "…")]
     public void TruncateWithFixedNumberOfWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords, TruncateFrom.Left));
 

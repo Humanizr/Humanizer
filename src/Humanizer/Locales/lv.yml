@@ -716,7 +716,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunde'
-          words: 'one milisekunde'
+          words: 'viena milisekunde'
         multiple:
           forms:
             default: 'milisekundes'
@@ -724,7 +724,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunde'
-          words: 'one sekunde'
+          words: 'viena sekunde'
         multiple:
           forms:
             default: 'sekundes'
@@ -732,7 +732,7 @@ surfaces:
       minute:
         single:
           numeric: '1 minūte'
-          words: 'one minūte'
+          words: 'viena minūte'
         multiple:
           forms:
             default: 'minūtes'
@@ -740,7 +740,7 @@ surfaces:
       hour:
         single:
           numeric: '1 stunda'
-          words: 'one stunda'
+          words: 'viena stunda'
         multiple:
           forms:
             default: 'stundas'
@@ -748,7 +748,7 @@ surfaces:
       day:
         single:
           numeric: '1 diena'
-          words: 'one diena'
+          words: 'viena diena'
         multiple:
           forms:
             default: 'dienas'
@@ -756,7 +756,7 @@ surfaces:
       week:
         single:
           numeric: '1 nedēļa'
-          words: 'one nedēļa'
+          words: 'viena nedēļa'
         multiple:
           forms:
             default: 'nedēļas'
@@ -764,14 +764,14 @@ surfaces:
       month:
         single:
           numeric: '1 mēnesis'
-          words: 'one mēnesis'
+          words: 'viens mēnesis'
         multiple:
           forms:
             default: 'mēneši'
       year:
         single:
           numeric: '1 gads'
-          words: 'one gads'
+          words: 'viens gads'
         multiple:
           forms:
             default: 'gadi'

@@ -701,14 +701,14 @@ public class CoverageGapTests
         var fixedCharacters = new FixedNumberOfCharactersTruncator();
         Assert.Null(fixedCharacters.Truncate(null, 3, "..."));
         Assert.Equal("def", fixedCharacters.Truncate("abcdef", 3, "..........", TruncateFrom.Left));
-        Assert.Equal("abcde", fixedCharacters.Truncate("abcde", 2, ".."));
+        Assert.Equal("..", fixedCharacters.Truncate("abcde", 2, ".."));
 
         var fixedWords = new FixedNumberOfWordsTruncator();
         Assert.Null(fixedWords.Truncate(null, 1, "..."));
         Assert.Equal("one...", fixedWords.Truncate("one two", 1, "..."));
         Assert.Equal("...two", fixedWords.Truncate("one two", 1, "...", TruncateFrom.Left));
-        Assert.Equal("onetwo...", fixedWords.Truncate("onetwo", 0, "..."));
-        Assert.Equal("...onetwo", fixedWords.Truncate("onetwo", 0, "...", TruncateFrom.Left));
+        Assert.Equal("...", fixedWords.Truncate("onetwo", 0, "..."));
+        Assert.Equal("...", fixedWords.Truncate("onetwo", 0, "...", TruncateFrom.Left));
 
         var dynamicWords = new DynamicLengthAndPreserveWordsTruncator();
         Assert.Null(dynamicWords.Truncate(null, 1, "..."));
