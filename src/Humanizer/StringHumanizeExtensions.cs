@@ -9,7 +9,7 @@ namespace Humanizer;
 /// </summary>
 public static partial class StringHumanizeExtensions
 {
-    const string PascalCaseWordPartsPattern = @"(\p{Lu}?\p{Ll}+|[0-9]+(?:\.[0-9]+)?\p{Ll}*|\p{Lu}+(?=\p{Lu}|[0-9]|\b)|\p{Lo}+)[,;]?|&";
+    const string PascalCaseWordPartsPattern = @"((\p{Lu}\p{M}*)?(\p{Ll}\p{M}*)+|[0-9]+(?:\.[0-9]+)?(\p{Ll}\p{M}*)*|(\p{Lu}\p{M}*)+(?=\p{Lu}|[0-9]|\b)|(\p{Lo}\p{M}*)+)[,;]?|&";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(PascalCaseWordPartsPattern, RegexOptions.IgnorePatternWhitespace | RegexOptions.ExplicitCapture)]
@@ -48,13 +48,13 @@ public static partial class StringHumanizeExtensions
             .Select(match =>
             {
                 var value = match.Value;
-                return value.All(char.IsUpper) &&
+                return value.All(IsUpperOrMark) &&
                        (value.Length > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
                     ? value
                     : value.ToLower();
             }));
 
-        if (result.All(c => c is ' ' or '&' || char.IsUpper(c)) && result.Contains(' '))
+        if (result.All(c => c is ' ' or '&' || IsUpperOrMark(c)) && result.Contains(' '))
         {
             result = result.ToLower();
         }
@@ -77,6 +77,10 @@ public static partial class StringHumanizeExtensions
             ? Concat(char.ToUpper(result[0]), result.AsSpan(1, result.Length - 1))
             : result;
     }
+
+    static bool IsUpperOrMark(char c) =>
+        char.IsUpper(c) ||
+        char.GetUnicodeCategory(c) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark;
 
     static string FromPascalCase(string input) =>
         TryFromAsciiPascalCase(input, out var result)
