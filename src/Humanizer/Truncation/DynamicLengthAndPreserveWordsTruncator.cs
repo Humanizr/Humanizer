@@ -26,18 +26,18 @@ class DynamicLengthAndPreserveWordsTruncator : ITruncator
         // If truncation string is null, treat it as empty.
         truncationString ??= string.Empty;
 
+        // If the whole string fits, return it.
+        if (value.Length <= length)
+        {
+            return value;
+        }
+
         // If the delimiter itself is longer than the allowed length, fall back to a basic substring.
         if (truncationString.Length > length)
         {
             return truncateFrom == TruncateFrom.Right
                 ? value[..length]
                 : value[^length..];
-        }
-
-        // If the whole string fits, return it.
-        if (value.Length <= length)
-        {
-            return value;
         }
 
         return truncateFrom == TruncateFrom.Right

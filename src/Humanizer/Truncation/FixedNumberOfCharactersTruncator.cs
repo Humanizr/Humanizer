@@ -20,11 +20,6 @@ class FixedNumberOfCharactersTruncator : ITruncator
 
         truncationString ??= string.Empty;
 
-        if (truncationString.Length > length)
-        {
-            return truncateFrom == TruncateFrom.Right ? value[..length] : value[^length..];
-        }
-
         // Count letter or digit characters up to length + 1 to determine if truncation is needed
         var alphaNumericalCount = 0;
         foreach (var c in value)
@@ -42,6 +37,11 @@ class FixedNumberOfCharactersTruncator : ITruncator
         if (alphaNumericalCount <= length)
         {
             return value;
+        }
+
+        if (truncationString.Length > length)
+        {
+            return truncateFrom == TruncateFrom.Right ? value[..length] : value[^length..];
         }
 
         if (truncationString.Length == length)
