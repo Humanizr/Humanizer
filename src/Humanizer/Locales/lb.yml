@@ -491,6 +491,7 @@ surfaces:
         fennef: 5
         sechs: 6
         siwen: 7
+        siwe: 7
         aacht: 8
         'néng': 9
         neng: 9
@@ -506,6 +507,8 @@ surfaces:
         fofzeng: 15
         'sechzéng': 16
         sechzeng: 16
+        'siechzéng': 16
+        siechzeng: 16
         'siwwenzéng': 17
         siwwenzeng: 17
         'uechtzéng': 18
@@ -561,7 +564,12 @@ surfaces:
         'drësseg': 30
         dresseg: 30
         zwanzeg: 20
-      tensLinker: 'an'
+      # The linker loses its n before most consonants (eenanzwanzeg, eenafofzeg).
+      tensLinker: 'a'
+      unitPartReplacements:
+        -
+          old: 'an'
+          new: 'a'
       scaleTokens:
         - 'milliarden'
         - 'milliard'

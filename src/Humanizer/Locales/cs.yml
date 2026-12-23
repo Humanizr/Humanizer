@@ -1179,6 +1179,8 @@ surfaces:
         devadesat: 90
         sto: 100
         sta: 100
+        'stě': 100
+        ste: 100
         set: 100
         'tisíc': 1000
         tisic: 1000
@@ -1190,6 +1192,7 @@ surfaces:
         milionu: 1000000
         miliarda: 1000000000
         miliardy: 1000000000
+        miliard: 1000000000
       useHundredMultiplier: true
       negativePrefixes:
         - 'mínus '
