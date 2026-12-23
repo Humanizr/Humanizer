@@ -13,4 +13,17 @@ public class TamilNumberToWordsTests
     [InlineData(10_010_000_000, "ஆயிரத்து ஒரு கோடி")]
     public void ToWordsKeepsTheWholeCroreCount(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
+
+    [Fact]
+    public void ToNumberReadsTheHundredsOfTheCroreCount()
+    {
+        for (var hundreds = 100L; hundreds < 1000; hundreds += 100)
+        {
+            var exact = hundreds * 10_000_000;
+            var withOne = (hundreds + 1) * 10_000_000;
+
+            Assert.Equal(exact, exact.ToWords().ToNumber(CultureInfo.CurrentCulture));
+            Assert.Equal(withOne, withOne.ToWords().ToNumber(CultureInfo.CurrentCulture));
+        }
+    }
 }
