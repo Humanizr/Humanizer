@@ -127,6 +127,19 @@ public class MetricNumeralTests
         Assert.Equal(expected, input.FromMetric());
 
     [Theory]
+    [InlineData("ar")]
+    [InlineData("fr-CH")]
+    [InlineData("km")]
+    [InlineData("ur-IN")]
+    public void FromMetricUsesTheDecimalSeparatorThatToMetricWrites(string cultureName)
+    {
+        CultureInfo.CurrentCulture = new(cultureName);
+
+        Assert.Equal(2250, 2250.ToMetric().FromMetric());
+        Assert.Equal(1.5, 1.5.ToMetric().FromMetric());
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData(" ")]
     [InlineData("\t")]

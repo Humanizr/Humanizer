@@ -57,6 +57,22 @@ public class ParsingTests
     }
 
     [Theory]
+    [InlineData("ar")]
+    [InlineData("fr-CH")]
+    [InlineData("km")]
+    [InlineData("ur-IN")]
+    public void TryParseWithoutProviderUsesTheLocaleDecimalSeparator(string cultureName)
+    {
+        var culture = new CultureInfo(cultureName);
+        CultureInfo.CurrentCulture = culture;
+
+        Assert.True(ByteSize.TryParse("1.5 MB", out var withoutProvider));
+        Assert.True(ByteSize.TryParse("1.5 MB", culture, out var withProvider));
+        Assert.Equal(ByteSize.FromMegabytes(1.5), withoutProvider);
+        Assert.Equal(withProvider, withoutProvider);
+    }
+
+    [Theory]
     [InlineData("2000.01KB", "")] // Invariant
     [InlineData("2,000.01KB", "")]
     [InlineData("+2000.01KB", "")]
