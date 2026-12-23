@@ -45,6 +45,9 @@ public class StringHumanizeTests
     [InlineData("RE\u0301SUME\u0301", "RE\u0301SUME\u0301")]
     [InlineData("A\u20DD", "A\u20DD")]
     [InlineData("fooA\u20DD", "Foo a\u20DD")]
+    [InlineData("A\u20DD\u05D0", "A\u20DD \u05D0")]
+    [InlineData("A\u05D0", "A \u05D0")]
+    [InlineData("AB\u05D0", "AB \u05D0")]
     [InlineData("fooE\u0301Bar", "Foo e\u0301 bar")]
     [InlineData("foo\u00C9Bar", "Foo \u00E9 bar")]
     public void HumanizeKeepsCombiningMarks(string input, string expectedResult) =>
