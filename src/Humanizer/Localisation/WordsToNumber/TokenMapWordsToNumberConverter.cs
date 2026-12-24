@@ -1069,7 +1069,9 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
             return true;
         }
 
-        if (!TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        // An ignored word between the two tokens separates them: Basque "milioi bat" is one million, but
+        // "bi milioi eta bat" is two million and one.
+        if (!WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var nextToken))
         {
             tokenValue = default;
             return false;
@@ -1078,7 +1080,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         // Composite scales are resolved before direct token lookup so phrases such as
         // "million billion" can collapse into a single grammar symbol instead of being parsed as
         // two unrelated magnitudes.
-        if (rules.CompositeScaleMap.TryGetValue(token + " " + nextToken, out tokenValue))
+        if (rules.CompositeScaleMap.TryGetValue(token + " " + NormalizeToken(nextToken), out tokenValue))
         {
             return true;
         }
