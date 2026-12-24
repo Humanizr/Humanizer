@@ -441,41 +441,23 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
     static bool TryAddGluedScaledGroup(ulong total, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
     {
-        if (current > 0 && current < scaleValue)
+        // Everything read so far below the scale is part of its count: Burmese writes 1234 * 10^7 as
+        // "one thousand", "two hundred" and "thirty-four" glued to the scale.
+        if (current < scaleValue)
         {
-            if (!TryAddMagnitude(current, count, maxMagnitude, out var combinedCount))
+            var lower = total % scaleValue;
+            if (TryAddMagnitude(lower + current, count, maxMagnitude, out var combinedCount))
             {
-                value = default;
-                return false;
+                return TryAddScaledMagnitude(total - lower, combinedCount, scaleValue, maxMagnitude, out value);
             }
-
-            return TryAddScaledMagnitude(total, combinedCount, scaleValue, maxMagnitude, out value);
+        }
+        else if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent))
+        {
+            return TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value);
         }
 
-        if (current == 0 && total > 0 && total < scaleValue)
-        {
-            if (!TryAddMagnitude(total, count, maxMagnitude, out var combinedCount))
-            {
-                value = default;
-                return false;
-            }
-
-            return TryAddScaledMagnitude(0, combinedCount, scaleValue, maxMagnitude, out value);
-        }
-
-        if (current != 0)
-        {
-            if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent) &&
-                TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value))
-            {
-                return true;
-            }
-
-            value = default;
-            return false;
-        }
-
-        return TryAddScaledMagnitude(total, count, scaleValue, maxMagnitude, out value);
+        value = default;
+        return false;
     }
 
     static bool TryApplyCompositeScaledGroup(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)

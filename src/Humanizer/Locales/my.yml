@@ -439,6 +439,9 @@ surfaces:
       negativePrefixes:
         - 'အနုတ် '
         - '-'
+      gluedScaleSuffixes:
+        'ကောဋိ': 100000000000000
+        'ကုဋေ': 10000000
       cardinalMap:
         'သုည': 0
         'တစ်': 1
