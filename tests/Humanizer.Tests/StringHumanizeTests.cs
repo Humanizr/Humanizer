@@ -46,6 +46,8 @@ public class StringHumanizeTests
     [InlineData("A\u20DD", "A\u20DD")]
     [InlineData("fooA\u20DD", "Foo a\u20DD")]
     [InlineData("A\u20DD\u05D0", "A\u20DD \u05D0")]
+    [InlineData("A\u20DD\u02B0", "A\u20DD")]
+    [InlineData("AB\u02B0", "AB")]
     [InlineData("A\u05D0", "A \u05D0")]
     [InlineData("AB\u05D0", "AB \u05D0")]
     [InlineData("fooE\u0301Bar", "Foo e\u0301 bar")]
