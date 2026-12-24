@@ -21,6 +21,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
     readonly FrozenDictionary<string, long>? ordinalScaleMap = rules.OrdinalScaleMap;
     readonly FrozenDictionary<string, long>? gluedOrdinalScaleSuffixes = rules.GluedOrdinalScaleSuffixes;
     readonly FrozenDictionary<string, long>? gluedScaleSuffixes = rules.GluedScaleSuffixes;
+    readonly bool hasTwoWordCardinals = rules.CardinalMap.Any(entry => entry.Value < rules.ScaleThreshold && entry.Key.Contains(' '));
     Dictionary<char, List<CompactGluedScaleToken>>? compactGluedScaleTokensByFirstCharacter;
 
     /// <inheritdoc />
@@ -309,6 +310,18 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                     }
 
                     current = 0;
+                    continue;
+                }
+
+                if (TryGetTwoWordCardinalValue(token, ref tokenizer, ref pendingToken, out var twoWordValue))
+                {
+                    if (!TryAddMagnitude(current, (ulong)twoWordValue, maxMagnitude, out current))
+                    {
+                        value = default;
+                        unrecognizedWord = words;
+                        return false;
+                    }
+
                     continue;
                 }
 
@@ -1014,22 +1027,32 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
     }
 
     /// <summary>
-    /// Tries to resolve a scale value from two adjacent tokens.
+    /// Tries to resolve a scale value from the current token, or from it and the next token.
     /// </summary>
     /// <param name="token">The current token.</param>
     /// <param name="tokenizer">The active tokenizer.</param>
     /// <param name="pendingToken">A token that should be returned before reading from <paramref name="tokenizer"/>.</param>
     /// <param name="tokenValue">When this method returns, the combined scale value.</param>
-    /// <returns><c>true</c> if the token pair forms a composite scale; otherwise, <c>false</c>.</returns>
+    /// <returns><c>true</c> if the token, or the token pair, forms a composite scale; otherwise, <c>false</c>.</returns>
     bool TryGetCompositeScaleValue(
         string token,
         ref WordsToNumberTokenizer.Enumerator tokenizer,
         ref string? pendingToken,
         out long tokenValue)
     {
-        if (rules.CompositeScaleMap is null ||
-            rules.CompositeScaleMap.Count == 0 ||
-            !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        if (rules.CompositeScaleMap is null || rules.CompositeScaleMap.Count == 0)
+        {
+            tokenValue = default;
+            return false;
+        }
+
+        // A single-word entry marks a scale whose count can itself contain smaller scales.
+        if (rules.CompositeScaleMap.TryGetValue(token, out tokenValue))
+        {
+            return true;
+        }
+
+        if (!TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
         {
             tokenValue = default;
             return false;
@@ -1039,6 +1062,41 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         // "million billion" can collapse into a single grammar symbol instead of being parsed as
         // two unrelated magnitudes.
         if (rules.CompositeScaleMap.TryGetValue(token + " " + nextToken, out tokenValue))
+        {
+            return true;
+        }
+
+        pendingToken = nextToken;
+        tokenValue = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Tries to read a cardinal below the scale threshold that the locale writes as two words.
+    /// </summary>
+    /// <param name="token">The current token.</param>
+    /// <param name="tokenizer">The active token stream.</param>
+    /// <param name="pendingToken">Token pushed back by a previous lookahead step.</param>
+    /// <param name="tokenValue">When this method returns, the value of the two-word cardinal.</param>
+    /// <returns><c>true</c> if the current and next token form a two-word cardinal; otherwise, <c>false</c>.</returns>
+    bool TryGetTwoWordCardinalValue(
+        string token,
+        ref WordsToNumberTokenizer.Enumerator tokenizer,
+        ref string? pendingToken,
+        out long tokenValue)
+    {
+        // A leading multiplier token applies to the open group, so it cannot start a pair.
+        if (!hasTwoWordCardinals ||
+            (rules.CardinalMap.TryGetValue(token, out var firstValue) && ShouldMultiplyToken(token, firstValue)) ||
+            !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        {
+            tokenValue = default;
+            return false;
+        }
+
+        if (rules.CardinalMap.TryGetValue(token + " " + nextToken, out tokenValue) &&
+            tokenValue >= 0 &&
+            tokenValue < rules.ScaleThreshold)
         {
             return true;
         }

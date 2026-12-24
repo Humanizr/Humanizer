@@ -991,11 +991,15 @@ surfaces:
         'četrdeset': 40
         cetrdeset: 40
         pedeset: 50
+        petdeset: 50
+        'šezdeset': 60
+        sezdeset: 60
         'šestdeset': 60
         sestdeset: 60
         sedamdeset: 70
         osamdeset: 80
         devedeset: 90
+        devetdeset: 90
         sto: 100
         dvesto: 200
         tristo: 300
@@ -1009,10 +1013,12 @@ surfaces:
         devetsto: 900
         hiljadu: 1000
         hiljada: 1000
+        hiljade: 1000
         milion: 1000000
         miliona: 1000000
         milijarda: 1000000000
         milijarde: 1000000000
+        milijardi: 1000000000
         bilion: 1000000000000
         biliona: 1000000000000
         bilijarda: 1000000000000000
@@ -1022,6 +1028,7 @@ surfaces:
         triliona: 1000000000000000000
       negativePrefixes:
         - 'minus '
+        - '- '
 
   ordinal:
     numeric:

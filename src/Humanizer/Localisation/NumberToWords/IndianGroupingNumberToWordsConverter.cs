@@ -297,7 +297,7 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
         }
         else if (numberAboveTen == 1)
         {
-            localWord = profile.SingleLakhWord + " ";
+            localWord += profile.SingleLakhWord + " ";
         }
         else if (numberAboveTen > 0)
         {
