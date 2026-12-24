@@ -38,8 +38,8 @@ public static class HeadingExtensions
     /// <param name="culture">The culture to return the textual representation in</param>
     public static string ToHeading(this double heading, HeadingStyle style = HeadingStyle.Abbreviated, CultureInfo? culture = null)
     {
-        var val = (int)(heading / 22.5 + .5);
-        var headingsIndex = val % 16;
+        // Masking wraps negative values too, where % would return a negative index.
+        var headingsIndex = (int)Math.Floor(heading / 22.5 + .5) & 15;
         return HeadingTableCatalog.Resolve(culture ?? CultureInfo.CurrentUICulture)
             .GetHeading(style, headingsIndex);
     }
@@ -52,9 +52,9 @@ public static class HeadingExtensions
     /// <returns>The heading arrow.</returns>
     public static char ToHeadingArrow(this double heading)
     {
-        var val = (int)(heading / 45 + .5);
+        var arrowIndex = (int)Math.Floor(heading / 45 + .5) & 7;
 
-        return HeadingArrows[val % 8];
+        return HeadingArrows[arrowIndex];
     }
 
     /// <summary>

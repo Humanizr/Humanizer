@@ -739,6 +739,12 @@ surfaces:
         millionen: 1000000
         milliarde: 1000000000
         milliarden: 1000000000
+        billion: 1000000000000
+        billionen: 1000000000000
+        billiarde: 1000000000000000
+        billiarden: 1000000000000000
+        trillion: 1000000000000000000
+        trillionen: 1000000000000000000
       unitMap:
         ein: 1
         eins: 1
@@ -764,6 +770,12 @@ surfaces:
         zwanzig: 20
       tensLinker: 'und'
       scaleTokens:
+        - 'trillionen'
+        - 'trillion'
+        - 'billiarden'
+        - 'billiarde'
+        - 'billionen'
+        - 'billion'
         - 'milliarden'
         - 'milliarde'
         - 'millionen'

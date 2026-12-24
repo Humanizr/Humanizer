@@ -80,6 +80,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
 
         long total = 0;
         long current = 0;
+        var hasValue = false;
 
         foreach (var tokenSpan in WordsToNumberTokenizer.Enumerate(words))
         {
@@ -88,6 +89,9 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             {
                 continue;
             }
+
+            // Every later branch either reads a value or rejects the phrase.
+            hasValue = true;
 
             if (TryParseTeenToken(token, out var teenValue))
             {
@@ -123,7 +127,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
         }
 
         value = checked(total + current);
-        return true;
+        return hasValue;
     }
 
     /// <summary>
@@ -167,7 +171,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             return false;
         }
 
-        if (!hasMappedTerminal && !TryParseCardinal(remainder.ToString(), out terminalValue))
+        if (!hasMappedTerminal && !ShouldIgnore(remainder.ToString()) && !TryParseCardinal(remainder.ToString(), out terminalValue))
         {
             value = default;
             return false;
