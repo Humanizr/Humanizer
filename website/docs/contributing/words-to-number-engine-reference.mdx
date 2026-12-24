@@ -56,6 +56,7 @@ Notes:
 - `ignoredToken` is a single token skipped during parsing.
 - `ordinalNumberToWordsKind` links to a `number.words` profile whose ordinal outputs can be mined for parsing support.
 - `sequenceMultiplierThreshold` changes how adjacent values are multiplied versus added.
+- Smaller scales before a larger one are part of its count: Swedish `ett tusen biljoner` is 1000 × 10^12.
 - `ordinalNumberToWordsKind` may use `self` when ordinal parsing should be derived from the locale's own `number.words` block at generation time.
 
 ### `contracted-scale`
