@@ -556,6 +556,12 @@ surfaces:
         milioane: 1000000
         miliard: 1000000000
         miliarde: 1000000000
+        trilion: 1000000000000
+        trilioane: 1000000000000
+        cvadrilion: 1000000000000000
+        cvadrilioane: 1000000000000000
+        cvintilion: 1000000000000000000
+        cvintilioane: 1000000000000000000
       negativePrefixes:
         - 'minus '
       ignoredTokens:

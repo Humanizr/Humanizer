@@ -1204,6 +1204,13 @@ surfaces:
         miliardy: 1000000000
         'miliárd': 1000000000
         miliard: 1000000000
+      compositeScaleMap:
+        'bilión': 1000000000000
+        bilion: 1000000000000
+        'bilióny': 1000000000000
+        biliony: 1000000000000
+        'biliónov': 1000000000000
+        bilionov: 1000000000000
       negativePrefixes:
         - 'mínus '
         - 'minus '
