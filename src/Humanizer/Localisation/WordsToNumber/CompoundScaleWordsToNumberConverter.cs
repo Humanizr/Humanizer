@@ -155,13 +155,19 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                 {
                     // Smaller scales before a larger one are part of its count: Swedish "ett tusen biljoner"
                     // is 1000 * 10^12.
-                    var scale = GetScale(token, tokenValue);
+                    var scale = GetScale(token, tokenValue, out var hasOwnCount);
+                    var hasSmallerGroup = false;
                     while (groups.Count > 0 && groups.Peek().Scale < scale)
                     {
+                        hasSmallerGroup = true;
                         current = checked((current ?? 0) + groups.Pop().Value);
                     }
 
-                    groups.Push((checked((current ?? 1) * tokenValue), scale));
+                    // A glued count continues the one before it: "tusen tvåbiljoner" is 1002 * 10^12.
+                    var groupValue = hasSmallerGroup && hasOwnCount
+                        ? checked((current ?? 0) * scale + tokenValue)
+                        : checked((current ?? 1) * tokenValue);
+                    groups.Push((groupValue, scale));
                     current = null;
                 }
                 else if (profile.SequenceMultiplierThreshold.HasValue &&
@@ -264,16 +270,18 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
     /// <summary>
     /// Returns the scale of a token: "tusen" and the glued "femtusen" both have the scale 1000.
     /// </summary>
-    ulong GetScale(ReadOnlySpan<char> token, ulong tokenValue)
+    ulong GetScale(ReadOnlySpan<char> token, ulong tokenValue, out bool hasOwnCount)
     {
         foreach (var scale in profile.LargeScales)
         {
             if (token.IndexOf(scale.AsSpan(), StringComparison.Ordinal) >= 0)
             {
+                hasOwnCount = token.Length != scale.Length;
                 return (ulong)profile.CardinalMap[scale];
             }
         }
 
+        hasOwnCount = false;
         return tokenValue;
     }
 
