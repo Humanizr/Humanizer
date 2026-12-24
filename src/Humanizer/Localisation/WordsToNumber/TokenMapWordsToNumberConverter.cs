@@ -279,6 +279,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
             }
 
             ulong total = 0;
+            ulong gluedTotal = 0;
             ulong current = 0;
             unrecognizedWord = null;
             var tokenizer = WordsToNumberTokenizer.Enumerate(words).GetEnumerator();
@@ -343,13 +344,14 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                         continue;
                     }
 
-                    if (!TryAddGluedScaledGroup(total, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
+                    if (!TryAddGluedScaledGroup(total, gluedTotal, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
                     {
                         value = default;
                         unrecognizedWord = words;
                         return false;
                     }
 
+                    gluedTotal = total;
                     current = 0;
                     continue;
                 }
@@ -439,43 +441,30 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
     }
 
-    static bool TryAddGluedScaledGroup(ulong total, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
+    static bool TryAddGluedScaledGroup(ulong total, ulong gluedTotal, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
     {
-        if (current > 0 && current < scaleValue)
+        // Smaller values since the last glued scale are part of the count: Burmese writes 1234 * 10^7 as
+        // "one thousand", "two hundred" and "thirty-four" glued to the scale.
+        if (current < scaleValue)
         {
-            if (!TryAddMagnitude(current, count, maxMagnitude, out var combinedCount))
+            var lower = total < scaleValue ? total : total - gluedTotal;
+            if (lower >= scaleValue)
             {
-                value = default;
-                return false;
+                lower = 0;
             }
 
-            return TryAddScaledMagnitude(total, combinedCount, scaleValue, maxMagnitude, out value);
-        }
-
-        if (current == 0 && total > 0 && total < scaleValue)
-        {
-            if (!TryAddMagnitude(total, count, maxMagnitude, out var combinedCount))
+            if (TryAddMagnitude(lower + current, count, maxMagnitude, out var combinedCount))
             {
-                value = default;
-                return false;
+                return TryAddScaledMagnitude(total - lower, combinedCount, scaleValue, maxMagnitude, out value);
             }
-
-            return TryAddScaledMagnitude(0, combinedCount, scaleValue, maxMagnitude, out value);
         }
-
-        if (current != 0)
+        else if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent))
         {
-            if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent) &&
-                TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value))
-            {
-                return true;
-            }
-
-            value = default;
-            return false;
+            return TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value);
         }
 
-        return TryAddScaledMagnitude(total, count, scaleValue, maxMagnitude, out value);
+        value = default;
+        return false;
     }
 
     static bool TryApplyCompositeScaledGroup(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
