@@ -279,6 +279,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
             }
 
             ulong total = 0;
+            ulong gluedTotal = 0;
             ulong current = 0;
             unrecognizedWord = null;
             var tokenizer = WordsToNumberTokenizer.Enumerate(words).GetEnumerator();
@@ -343,13 +344,14 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                         continue;
                     }
 
-                    if (!TryAddGluedScaledGroup(total, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
+                    if (!TryAddGluedScaledGroup(total, gluedTotal, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
                     {
                         value = default;
                         unrecognizedWord = words;
                         return false;
                     }
 
+                    gluedTotal = total;
                     current = 0;
                     continue;
                 }
@@ -439,13 +441,18 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
     }
 
-    static bool TryAddGluedScaledGroup(ulong total, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
+    static bool TryAddGluedScaledGroup(ulong total, ulong gluedTotal, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
     {
-        // Everything read so far below the scale is part of its count: Burmese writes 1234 * 10^7 as
+        // Smaller values since the last glued scale are part of the count: Burmese writes 1234 * 10^7 as
         // "one thousand", "two hundred" and "thirty-four" glued to the scale.
         if (current < scaleValue)
         {
-            var lower = total % scaleValue;
+            var lower = total < scaleValue ? total : total - gluedTotal;
+            if (lower >= scaleValue)
+            {
+                lower = 0;
+            }
+
             if (TryAddMagnitude(lower + current, count, maxMagnitude, out var combinedCount))
             {
                 return TryAddScaledMagnitude(total - lower, combinedCount, scaleValue, maxMagnitude, out value);

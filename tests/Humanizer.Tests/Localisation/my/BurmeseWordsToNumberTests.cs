@@ -9,6 +9,8 @@ public class BurmeseWordsToNumberTests
     [InlineData("တစ်ထောင် နှစ်ရာ သုံးဆယ့်လေးကုဋေ", 12_340_000_000)]
     [InlineData("တစ်သိန်းကုဋေ", 1_000_000_000_000)]
     [InlineData("တစ်သောင်းကောဋိ", 1_000_000_000_000_000_000)]
+    [InlineData("ဆယ့်တစ်သန်း တစ်ကုဋေ တစ်", 21_000_001)]
+    [InlineData("တစ်ကောဋိ တစ်ထောင် နှစ်ရာ သုံးဆယ့်လေးကုဋေ", 100_012_340_000_000)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
