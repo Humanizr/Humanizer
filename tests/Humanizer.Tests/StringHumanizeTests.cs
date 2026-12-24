@@ -35,6 +35,27 @@ public class StringHumanizeTests
         Assert.Equal(expectedResult, input.Humanize());
 
     [Theory]
+    [InlineData("สวัสดีครับ", "สวัสดีครับ")]
+    [InlineData("हिन्दी भाषा", "हिन्दी भाषा")]
+    [InlineData("தமிழ்", "தமிழ்")]
+    [InlineData("עִבְרִית", "עִבְרִית")]
+    [InlineData("re\u0301sume\u0301", "Re\u0301sume\u0301")]
+    [InlineData("Cafe\u0301Bar", "Cafe\u0301 bar")]
+    [InlineData("E\u0301coleNormale", "E\u0301cole normale")]
+    [InlineData("RE\u0301SUME\u0301", "RE\u0301SUME\u0301")]
+    [InlineData("A\u20DD", "A\u20DD")]
+    [InlineData("fooA\u20DD", "Foo a\u20DD")]
+    [InlineData("A\u20DD\u05D0", "A\u20DD \u05D0")]
+    [InlineData("A\u20DD\u02B0", "A\u20DD")]
+    [InlineData("AB\u02B0", "AB")]
+    [InlineData("A\u05D0", "A \u05D0")]
+    [InlineData("AB\u05D0", "AB \u05D0")]
+    [InlineData("fooE\u0301Bar", "Foo e\u0301 bar")]
+    [InlineData("foo\u00C9Bar", "Foo \u00E9 bar")]
+    public void HumanizeKeepsCombiningMarks(string input, string expectedResult) =>
+        Assert.Equal(expectedResult, input.Humanize());
+
+    [Theory]
     [InlineData("Underscored_input_string_is_turned_into_sentence", "Underscored input string is turned into sentence")]
     [InlineData("Underscored_input_String_is_turned_INTO_sentence", "Underscored input String is turned INTO sentence")]
     [InlineData("TEST 1 - THIS IS A TEST", "TEST 1 THIS IS A TEST")]
