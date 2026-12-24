@@ -302,7 +302,11 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
                 if (TryGetCompositeScaleValue(token, ref tokenizer, ref pendingToken, out var compositeScaleValue))
                 {
-                    if (compositeScaleValue < 0 || !TryApplyCompositeScaledGroup(total, current, (ulong)compositeScaleValue, maxMagnitude, out total))
+                    // Only an ignored token joined to a scale contains a space here.
+                    if (compositeScaleValue < 0 ||
+                        !(token.Contains(' ')
+                            ? TryAddScaleWithOwnCount(total, current, (ulong)compositeScaleValue, maxMagnitude, out total)
+                            : TryApplyCompositeScaledGroup(total, current, (ulong)compositeScaleValue, maxMagnitude, out total)))
                     {
                         value = default;
                         unrecognizedWord = words;
@@ -489,6 +493,19 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
 
         return TryAddScaledGroup(total, current, scaleValue, maxMagnitude, out value);
+    }
+
+    static bool TryAddScaleWithOwnCount(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
+    {
+        // A dual such as 2000 counts two of the 1000 scale, so the open group counts thousands too.
+        var unit = 1UL;
+        while (scaleValue / unit >= 10)
+        {
+            unit *= 10;
+        }
+
+        return TryAddScaledMagnitude(total, current, unit, maxMagnitude, out value) &&
+            TryAddMagnitude(value, scaleValue, maxMagnitude, out value);
     }
 
     static bool TryAddScaledGroup(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
@@ -1161,8 +1178,26 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         while (WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var rawToken))
         {
             token = NormalizeToken(rawToken);
-            if (token.Length == 0 || ShouldIgnore(token))
+            if (token.Length == 0)
             {
+                continue;
+            }
+
+            if (ShouldIgnore(token))
+            {
+                if (rules.CompositeScaleMap is not null &&
+                    WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var nextToken))
+                {
+                    var joined = token + " " + nextToken;
+                    if (rules.CompositeScaleMap.ContainsKey(joined))
+                    {
+                        token = joined;
+                        return true;
+                    }
+
+                    pendingToken = nextToken;
+                }
+
                 continue;
             }
 
