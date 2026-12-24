@@ -10,6 +10,7 @@ public class NorwegianBokmalWordsToNumberTests
     [InlineData("tre tusen milliarder", 3_000_000_000_000)]
     [InlineData("tretusenmilliarder", 3_000_000_000_000)]
     [InlineData("to hundre billioner", 200_000_000_000_000)]
+    [InlineData("null billioner", 0)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 

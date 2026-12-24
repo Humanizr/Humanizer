@@ -130,7 +130,7 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
         if (words.Contains(' '))
         {
             var groups = new Stack<(ulong Value, ulong Scale)>();
-            ulong current = 0;
+            ulong? current = null;
 
             // Multi-token phrases are reduced left to right. Small tokens accumulate into the
             // current group, while scale tokens flush the current group into the total using the
@@ -158,29 +158,29 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                     var scale = GetScale(token, tokenValue);
                     while (groups.Count > 0 && groups.Peek().Scale < scale)
                     {
-                        current = checked(current + groups.Pop().Value);
+                        current = checked((current ?? 0) + groups.Pop().Value);
                     }
 
-                    groups.Push((checked((current == 0 ? 1 : current) * tokenValue), scale));
-                    current = 0;
+                    groups.Push((checked((current ?? 1) * tokenValue), scale));
+                    current = null;
                 }
                 else if (profile.SequenceMultiplierThreshold.HasValue &&
                          tokenValue >= (ulong)profile.SequenceMultiplierThreshold.Value)
                 {
-                    current = checked((current == 0 ? 1 : current) * tokenValue);
+                    current = checked((current ?? 1) * tokenValue);
                 }
                 else
                 {
-                    current = checked(current + tokenValue);
+                    current = checked((current ?? 0) + tokenValue);
                 }
             }
 
+            value = current ?? 0;
             foreach (var group in groups)
             {
-                current = checked(current + group.Value);
+                value = checked(value + group.Value);
             }
 
-            value = current;
             return true;
         }
 

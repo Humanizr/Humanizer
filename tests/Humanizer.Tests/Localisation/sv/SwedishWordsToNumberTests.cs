@@ -11,6 +11,7 @@ public class SwedishWordsToNumberTests
     [InlineData("tretusenmiljarder", 3_000_000_000_000)]
     [InlineData("två hundra biljoner", 200_000_000_000_000)]
     [InlineData("tvåhundra biljoner", 200_000_000_000_000)]
+    [InlineData("noll biljoner", 0)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 

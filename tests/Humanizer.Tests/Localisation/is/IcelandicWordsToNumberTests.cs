@@ -8,6 +8,7 @@ public class IcelandicWordsToNumberTests
     [InlineData("tveir billjarðar", 2_000_000_000_000_000)]
     [InlineData("fimm trilljónir", 5_000_000_000_000_000_000)]
     [InlineData("þúsund milljarðar", 1_000_000_000_000)]
+    [InlineData("núll billjónir", 0)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
