@@ -242,10 +242,10 @@ class LongScaleStemOrdinalNumberToWordsConverter(LongScaleStemOrdinalNumberToWor
     /// <inheritdoc/>
     public override string ConvertToTuple(int number)
     {
-        number = Math.Abs(number);
-        return number < profile.TupleMap.Length
-            ? profile.TupleMap[number]
-            : Convert(number) + profile.TupleFallbackSuffix;
+        var magnitude = Math.Abs((long)number);
+        return magnitude < profile.TupleMap.Length
+            ? profile.TupleMap[(int)magnitude]
+            : Convert(magnitude) + profile.TupleFallbackSuffix;
     }
 
     /// <summary>
