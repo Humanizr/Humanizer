@@ -515,6 +515,18 @@ surfaces:
         sbatax: 17
         tmintax: 18
         dsatax: 19
+        'ħdax il': 11
+        'hdax il': 11
+        'tnax il': 12
+        'tlettax il': 13
+        'tletax il': 13
+        'erbatax il': 14
+        'ħmistax il': 15
+        'hmistax il': 15
+        'sittax il': 16
+        'sbatax il': 17
+        'tmintax il': 18
+        'dsatax il': 19
         'għoxrin': 20
         ghoxrin: 20
         tletin: 30
@@ -549,7 +561,14 @@ surfaces:
         - ' inqas minn zero'
       ignoredTokens:
         - 'u'
-        - 'il'
+      compositeScaleMap:
+        'u elf': 1000
+        'u elfejn': 2000
+        'u miljun': 1000000
+        'u biljun': 1000000000
+        'u triljun': 1000000000000
+        'u kwadriljun': 1000000000000000
+        'u kwintiljun': 1000000000000000000
       useHundredMultiplier: true
 
   ordinal:
