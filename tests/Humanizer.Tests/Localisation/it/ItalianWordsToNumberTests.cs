@@ -9,6 +9,8 @@ public class ItalianWordsToNumberTests
     [InlineData("cinque trilioni", 5_000_000_000_000_000_000)]
     [InlineData("mille bilioni", 1_000_000_000_000_000)]
     [InlineData("un trilione mille bilioni", 1_001_000_000_000_000_000)]
+    [InlineData("zero bilioni", 0)]
+    [InlineData("meno zero trilioni", 0)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 

@@ -234,7 +234,7 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
         value = default;
         unrecognizedWord = null;
         var groups = new Stack<(ulong Value, ulong Scale)>();
-        ulong current = 0;
+        ulong? current = null;
         var position = 0;
         var matchedNumericToken = false;
         var matchedLeadingIgnoredToken = false;
@@ -295,22 +295,22 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
 
             if (tokenValue == profile.HundredValue)
             {
-                current = checked((current == 0 ? 1 : current) * numeric);
+                current = checked((current ?? 1) * numeric);
             }
             else if (tokenValue >= profile.ScaleThreshold)
             {
                 // Smaller scales before a larger one are part of its count: "mille bilioni" is 1000 * 10^12.
                 while (groups.Count > 0 && groups.Peek().Scale < numeric)
                 {
-                    current = checked(current + groups.Pop().Value);
+                    current = checked((current ?? 0) + groups.Pop().Value);
                 }
 
-                groups.Push((checked((current == 0 ? 1 : current) * numeric), numeric));
-                current = 0;
+                groups.Push((checked((current ?? 1) * numeric), numeric));
+                current = null;
             }
             else
             {
-                current = checked(current + numeric);
+                current = checked((current ?? 0) + numeric);
             }
         }
 
@@ -320,12 +320,12 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
             return false;
         }
 
+        value = current ?? 0;
         foreach (var group in groups)
         {
-            current = checked(current + group.Value);
+            value = checked(value + group.Value);
         }
 
-        value = current;
         return true;
     }
 
