@@ -554,6 +554,7 @@ surfaces:
       largeScales:
         - 'billioner'
         - 'billion'
+        - 'milliarder'
         - 'milliard'
         - 'millioner'
         - 'million'
@@ -561,6 +562,7 @@ surfaces:
         - 'hundre'
       ignoredToken: 'og'
       ordinalNumberToWordsKind: 'self'
+      sequenceMultiplierThreshold: 100
       negativePrefixes:
         - 'minus '
 

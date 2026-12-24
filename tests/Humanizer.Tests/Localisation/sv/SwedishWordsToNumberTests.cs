@@ -8,6 +8,9 @@ public class SwedishWordsToNumberTests
     [InlineData("tusen miljarder", 1_000_000_000_000)]
     [InlineData("två tusen biljoner", 2_000_000_000_000_000)]
     [InlineData("fem miljoner biljoner", 5_000_000_000_000_000_000)]
+    [InlineData("tretusenmiljarder", 3_000_000_000_000)]
+    [InlineData("två hundra biljoner", 200_000_000_000_000)]
+    [InlineData("tvåhundra biljoner", 200_000_000_000_000)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
@@ -25,6 +28,14 @@ public class SwedishWordsToNumberTests
     }
 
     [Fact]
-    public void TryToNumberRejectsValuesAboveLongMaxValue() =>
-        Assert.False("tio miljoner biljoner".TryToNumber(out _, CultureInfo.CurrentCulture));
+    public void ToNumberReadsLongMinValue() =>
+        Assert.Equal(long.MinValue, long.MinValue.ToWords().ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData("tio miljoner biljoner")]
+    [InlineData("minus tio miljoner biljoner")]
+    [InlineData("tusen miljarder biljoner")]
+    [InlineData("tusenmiljarder biljoner")]
+    public void TryToNumberRejectsValuesOutsideTheLongRange(string words) =>
+        Assert.False(words.TryToNumber(out _, CultureInfo.CurrentCulture));
 }

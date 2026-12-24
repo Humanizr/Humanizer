@@ -61,12 +61,12 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
         // Ordinal spellings are checked before the cardinal parser so exact forms like "twelfth"
         // are not split into an unrelated cardinal phrase.
         if (profile.OrdinalMap.TryGetValue(normalized, out var value) ||
-            TryParseCardinal(normalized, out value))
+            TryParseCardinal(normalized, negative, out value))
         {
             parsedValue = value;
             if (negative)
             {
-                parsedValue = -parsedValue;
+                parsedValue = unchecked(-parsedValue);
             }
 
             unrecognizedWord = null;
@@ -83,9 +83,10 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
     /// large-scale words.
     /// </summary>
     /// <param name="words">A normalized, lowercase phrase with punctuation already removed.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string words, out long value)
+    bool TryParseCardinal(string words, bool negative, out long value)
     {
         if (profile.CardinalMap.TryGetValue(words, out value))
         {
@@ -95,16 +96,24 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
         var remainingWork = (long)words.Length * 32L;
         try
         {
-            return TryParseCardinal(words.AsSpan(), 0, ref remainingWork, out value);
+            if (!TryParseCardinal(words.AsSpan(), 0, ref remainingWork, out var magnitude))
+            {
+                return false;
+            }
+
+            // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+            value = negative && magnitude == (ulong)long.MaxValue + 1
+                ? long.MinValue
+                : checked((long)magnitude);
+            return true;
         }
         catch (OverflowException)
         {
-            value = default;
             return false;
         }
     }
 
-    bool TryParseCardinal(ReadOnlySpan<char> words, int depth, ref long remainingWork, out long value)
+    bool TryParseCardinal(ReadOnlySpan<char> words, int depth, ref long remainingWork, out ulong value)
     {
         if (depth >= MaximumParseDepth || remainingWork-- <= 0)
         {
@@ -120,8 +129,8 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
 
         if (words.Contains(' '))
         {
-            long total = 0;
-            long current = 0;
+            var groups = new Stack<(ulong Value, ulong Scale)>();
+            ulong current = 0;
 
             // Multi-token phrases are reduced left to right. Small tokens accumulate into the
             // current group, while scale tokens flush the current group into the total using the
@@ -146,13 +155,17 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                 {
                     // Smaller scales before a larger one are part of its count: Swedish "ett tusen biljoner"
                     // is 1000 * 10^12.
-                    total = total > 0 && total < tokenValue
-                        ? checked((total + current) * tokenValue)
-                        : checked(total + (current == 0 ? 1 : current) * tokenValue);
+                    var scale = GetScale(token, tokenValue);
+                    while (groups.Count > 0 && groups.Peek().Scale < scale)
+                    {
+                        current = checked(current + groups.Pop().Value);
+                    }
+
+                    groups.Push((checked((current == 0 ? 1 : current) * tokenValue), scale));
                     current = 0;
                 }
                 else if (profile.SequenceMultiplierThreshold.HasValue &&
-                         tokenValue >= profile.SequenceMultiplierThreshold.Value)
+                         tokenValue >= (ulong)profile.SequenceMultiplierThreshold.Value)
                 {
                     current = checked((current == 0 ? 1 : current) * tokenValue);
                 }
@@ -162,7 +175,12 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                 }
             }
 
-            value = checked(total + current);
+            foreach (var group in groups)
+            {
+                current = checked(current + group.Value);
+            }
+
+            value = current;
             return true;
         }
 
@@ -180,7 +198,7 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
 
             var left = TrimSpaces(words[..index]);
             var right = TrimSpaces(words[(index + scale.Length)..]);
-            long factor = 1;
+            ulong factor = 1;
 
             if (!left.IsEmpty &&
                 !TryParseCardinal(left, depth + 1, ref remainingWork, out factor))
@@ -205,7 +223,7 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                 continue;
             }
 
-            value = checked(checked(factor * profile.CardinalMap[scale]) + remainder);
+            value = checked(checked(factor * (ulong)profile.CardinalMap[scale]) + remainder);
             return true;
         }
 
@@ -222,13 +240,13 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
             var remainder = words[tens.Length..];
             if (remainder.IsEmpty)
             {
-                value = profile.CardinalMap[tens];
+                value = (ulong)profile.CardinalMap[tens];
                 return true;
             }
 
             if (TryParseCardinal(remainder, depth + 1, ref remainingWork, out var unit) && unit is >= 1 and <= 9)
             {
-                value = checked(profile.CardinalMap[tens] + unit);
+                value = checked((ulong)profile.CardinalMap[tens] + unit);
                 return true;
             }
 
@@ -244,12 +262,28 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
     }
 
     /// <summary>
+    /// Returns the scale of a token: "tusen" and the glued "femtusen" both have the scale 1000.
+    /// </summary>
+    ulong GetScale(ReadOnlySpan<char> token, ulong tokenValue)
+    {
+        foreach (var scale in profile.LargeScales)
+        {
+            if (token.IndexOf(scale.AsSpan(), StringComparison.Ordinal) >= 0)
+            {
+                return (ulong)profile.CardinalMap[scale];
+            }
+        }
+
+        return tokenValue;
+    }
+
+    /// <summary>
     /// Parses an optional remainder after a scale word.
     /// </summary>
     /// <param name="words">The remainder text following a scale token.</param>
     /// <param name="value">When this method returns, the parsed remainder value.</param>
     /// <returns><c>true</c> if the remainder is empty or parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseOptional(ReadOnlySpan<char> words, int depth, ref long remainingWork, out long value)
+    bool TryParseOptional(ReadOnlySpan<char> words, int depth, ref long remainingWork, out ulong value)
     {
         if (words.IsEmpty)
         {
@@ -275,13 +309,13 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
         return TryParseCardinal(words, depth, ref remainingWork, out value);
     }
 
-    static bool TryGetValue(FrozenDictionary<string, long> values, ReadOnlySpan<char> word, out long value)
+    static bool TryGetValue(FrozenDictionary<string, long> values, ReadOnlySpan<char> word, out ulong value)
     {
         foreach (var candidate in values)
         {
             if (word.Equals(candidate.Key.AsSpan(), StringComparison.Ordinal))
             {
-                value = candidate.Value;
+                value = (ulong)candidate.Value;
                 return true;
             }
         }

@@ -7,6 +7,7 @@ public class IcelandicWordsToNumberTests
     [InlineData("ein billjón", 1_000_000_000_000)]
     [InlineData("tveir billjarðar", 2_000_000_000_000_000)]
     [InlineData("fimm trilljónir", 5_000_000_000_000_000_000)]
+    [InlineData("þúsund milljarðar", 1_000_000_000_000)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
@@ -24,6 +25,12 @@ public class IcelandicWordsToNumberTests
     }
 
     [Fact]
-    public void TryToNumberRejectsValuesAboveLongMaxValue() =>
-        Assert.False("tíu trilljónir".TryToNumber(out _, CultureInfo.CurrentCulture));
+    public void ToNumberReadsLongMinValue() =>
+        Assert.Equal(long.MinValue, long.MinValue.ToWords().ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData("tíu trilljónir")]
+    [InlineData("mínus tíu trilljónir")]
+    public void TryToNumberRejectsValuesOutsideTheLongRange(string words) =>
+        Assert.False(words.TryToNumber(out _, CultureInfo.CurrentCulture));
 }

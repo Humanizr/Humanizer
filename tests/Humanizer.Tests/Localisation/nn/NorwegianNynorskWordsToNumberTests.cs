@@ -7,6 +7,9 @@ public class NorwegianNynorskWordsToNumberTests
     [InlineData("en billion", 1_000_000_000_000)]
     [InlineData("totusen billioner", 2_000_000_000_000_000)]
     [InlineData("fem millioner billioner", 5_000_000_000_000_000_000)]
+    [InlineData("tre tusen milliarder", 3_000_000_000_000)]
+    [InlineData("tretusenmilliarder", 3_000_000_000_000)]
+    [InlineData("to hundre billioner", 200_000_000_000_000)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
@@ -24,6 +27,13 @@ public class NorwegianNynorskWordsToNumberTests
     }
 
     [Fact]
-    public void TryToNumberRejectsValuesAboveLongMaxValue() =>
-        Assert.False("ti millioner billioner".TryToNumber(out _, CultureInfo.CurrentCulture));
+    public void ToNumberReadsLongMinValue() =>
+        Assert.Equal(long.MinValue, long.MinValue.ToWords().ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData("ti millioner billioner")]
+    [InlineData("minus ti millioner billioner")]
+    [InlineData("tusen milliarder billioner")]
+    public void TryToNumberRejectsValuesOutsideTheLongRange(string words) =>
+        Assert.False(words.TryToNumber(out _, CultureInfo.CurrentCulture));
 }

@@ -691,12 +691,14 @@ surfaces:
       largeScales:
         - 'biljoner'
         - 'biljon'
+        - 'miljarder'
         - 'miljard'
         - 'miljoner'
         - 'miljon'
         - 'tusen'
         - 'hundra'
       ordinalNumberToWordsKind: 'self'
+      sequenceMultiplierThreshold: 100
       negativePrefixes:
         - 'minus '
 
