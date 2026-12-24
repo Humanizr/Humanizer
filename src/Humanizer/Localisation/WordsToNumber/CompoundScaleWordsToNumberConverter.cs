@@ -164,16 +164,13 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
                     }
 
                     // A glued count continues the one before it: "tusen tvåbiljoner" is 1002 * 10^12.
-                    var groupValue = hasSmallerGroup && hasOwnCount
-                        ? checked((current ?? 0) * scale + tokenValue)
-                        : checked((current ?? 1) * tokenValue);
-                    groups.Push((groupValue, scale));
+                    groups.Push((ApplyCount(current, tokenValue, scale, hasSmallerGroup && hasOwnCount), scale));
                     current = null;
                 }
                 else if (profile.SequenceMultiplierThreshold.HasValue &&
                          tokenValue >= (ulong)profile.SequenceMultiplierThreshold.Value)
                 {
-                    current = checked((current ?? 1) * tokenValue);
+                    current = ApplyCount(current, tokenValue, GetScale(token, tokenValue, out _), addToOwnCount: false);
                 }
                 else
                 {
@@ -274,15 +271,29 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
     {
         foreach (var scale in profile.LargeScales)
         {
-            if (token.IndexOf(scale.AsSpan(), StringComparison.Ordinal) >= 0)
+            var index = token.IndexOf(scale.AsSpan(), StringComparison.Ordinal);
+            if (index >= 0)
             {
-                hasOwnCount = token.Length != scale.Length;
+                hasOwnCount = index > 0;
                 return (ulong)profile.CardinalMap[scale];
             }
         }
 
         hasOwnCount = false;
         return tokenValue;
+    }
+
+    /// <summary>
+    /// Applies the count before a scale token to the token's own count, but not to its remainder:
+    /// "tusen biljonertre" is 1000 * 10^12 + 3.
+    /// </summary>
+    static ulong ApplyCount(ulong? count, ulong tokenValue, ulong scale, bool addToOwnCount)
+    {
+        var ownCount = tokenValue / scale;
+        var combinedCount = addToOwnCount
+            ? checked((count ?? 0) + ownCount)
+            : checked((count ?? 1) * ownCount);
+        return checked(combinedCount * scale + tokenValue % scale);
     }
 
     /// <summary>
