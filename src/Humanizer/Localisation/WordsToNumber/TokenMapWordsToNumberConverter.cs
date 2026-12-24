@@ -1085,7 +1085,10 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         ref string? pendingToken,
         out long tokenValue)
     {
-        if (!hasTwoWordCardinals || !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        // A leading multiplier token applies to the open group, so it cannot start a pair.
+        if (!hasTwoWordCardinals ||
+            (rules.CardinalMap.TryGetValue(token, out var firstValue) && ShouldMultiplyToken(token, firstValue)) ||
+            !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
         {
             tokenValue = default;
             return false;
