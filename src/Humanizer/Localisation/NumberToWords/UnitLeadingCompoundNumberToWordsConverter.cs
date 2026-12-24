@@ -181,7 +181,11 @@ class UnitLeadingCompoundNumberToWordsConverter(UnitLeadingCompoundNumberToWords
 
         if (count > 0)
         {
-            parts.Add(ConvertUnderOneHundred((int)count, wordForm, scale.CountGender));
+            // Scales written as one word with their count take the compound form of a final one:
+            // "einhunderteintausend", not "einhunderteinstausend".
+            parts.Add(count == 1 && !scale.AddSpaceBeforeNextPart
+                ? GetCompoundUnit(1)
+                : ConvertUnderOneHundred((int)count, wordForm, scale.CountGender));
         }
 
         return string.Concat(parts);
