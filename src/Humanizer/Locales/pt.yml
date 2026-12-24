@@ -472,11 +472,16 @@ surfaces:
         mil: 1000
         'milhão': 1000000
         'milhões': 1000000
+        'bilião': 1000000000000
+        'biliões': 1000000000000
+        'trilião': 1000000000000000000
+        'triliões': 1000000000000000000
         milhar: 1000
       ordinalNumberToWordsKind: 'self'
       ordinalGenderVariant: 'masculine-and-feminine'
       compositeScaleMap:
         'mil milhões': 1000000000
+        'mil biliões': 1000000000000000
       negativePrefixes:
         - 'menos '
       ignoredTokens:
