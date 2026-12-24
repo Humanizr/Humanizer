@@ -473,27 +473,41 @@ surfaces:
         'waħda': 1
         wahda: 1
         tnejn: 2
+        'żewġ': 2
+        zewg: 2
         tlieta: 3
         tlett: 3
         'erbgħa': 4
         erbgha: 4
+        erbat: 4
         'ħames': 5
         hames: 5
         'ħamsa': 5
         hamsa: 5
+        'ħamest': 5
+        hamest: 5
         sitt: 6
+        sitta: 6
         'sebgħa': 7
         sebgha: 7
+        sebat: 7
         tmienja: 8
         tminn: 8
+        tmint: 8
         'disgħa': 9
         disgha: 9
+        disat: 9
         'għaxra': 10
         ghaxra: 10
+        'għaxar': 10
+        'għaxart': 10
+        ghaxar: 10
+        ghaxart: 10
         'ħdax': 11
         hdax: 11
         tnax: 12
         tlettax: 13
+        tletax: 13
         erbatax: 14
         'ħmistax': 15
         hmistax: 15
@@ -501,6 +515,18 @@ surfaces:
         sbatax: 17
         tmintax: 18
         dsatax: 19
+        'ħdax il': 11
+        'hdax il': 11
+        'tnax il': 12
+        'tlettax il': 13
+        'tletax il': 13
+        'erbatax il': 14
+        'ħmistax il': 15
+        'hmistax il': 15
+        'sittax il': 16
+        'sbatax il': 17
+        'tmintax il': 18
+        'dsatax il': 19
         'għoxrin': 20
         ghoxrin: 20
         tletin: 30
@@ -511,9 +537,11 @@ surfaces:
         sittin: 60
         'sebgħin': 70
         sebghin: 70
+        tmenin: 80
         'disgħin': 90
         disghin: 90
         mija: 100
+        mitt: 100
         mitejn: 200
         elf: 1000
         elfejn: 2000
@@ -533,6 +561,14 @@ surfaces:
         - ' inqas minn zero'
       ignoredTokens:
         - 'u'
+      compositeScaleMap:
+        'u elf': 1000
+        'u elfejn': 2000
+        'u miljun': 1000000
+        'u biljun': 1000000000
+        'u triljun': 1000000000000
+        'u kwadriljun': 1000000000000000
+        'u kwintiljun': 1000000000000000000
       useHundredMultiplier: true
 
   ordinal:

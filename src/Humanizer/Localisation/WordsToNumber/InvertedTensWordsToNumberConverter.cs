@@ -66,7 +66,7 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
         }
 
         if (profile.OrdinalMap.TryGetValue(normalized, out var value) ||
-            TryParsePhrase(normalized, out value, out unrecognizedWord))
+            TryParsePhraseWithinRange(normalized, out value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
@@ -80,6 +80,20 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
 
         parsedValue = default;
         return false;
+    }
+
+    bool TryParsePhraseWithinRange(string words, out long value, out string? unrecognizedWord)
+    {
+        try
+        {
+            return TryParsePhrase(words, out value, out unrecognizedWord);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            unrecognizedWord = words;
+            return false;
+        }
     }
 
     /// <summary>

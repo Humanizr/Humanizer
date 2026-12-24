@@ -420,6 +420,9 @@ surfaces:
         quarante: 40
         cinquante: 50
         soixante: 60
+        septante: 70
+        octante: 80
+        nonante: 90
         cent: 100
         cents: 100
         mille: 1000
