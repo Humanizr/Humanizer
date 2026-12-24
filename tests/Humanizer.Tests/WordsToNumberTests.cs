@@ -1941,7 +1941,7 @@ public class WordsToNumberTests_Tamil
 {
     [Theory]
     [InlineData("நூறு கோடியே பத்து இலட்சத்து ஒன்று", 1001000001L, null)]
-    [InlineData("ஒரு கோடியே ஏழாயிரத்து பதினெட்டு", 4325010007018L, null)]
+    [InlineData("ஒரு கோடியே ஏழாயிரத்து பதினெட்டு", 10007018L, null)]
     public void TryToNumber_ValidInput_Tamil(string words, long expectedNumber, string? expectedUnrecognizedWord)
     {
         Assert.True(words.TryToNumber(out var parsedNumber, CultureInfo.CurrentCulture, out var unrecognizedWord));
