@@ -59,12 +59,12 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
         // be consumed as an ordinary compound and lose their suffix semantics.
         if (TryParseOrdinalAbbreviation(trimmed, out var value) ||
             profile.OrdinalMap.TryGetValue(normalized, out value) ||
-            TryParseCardinalWithinRange(normalized, out value, out unrecognizedWord))
+            TryParseCardinalWithinRange(normalized, negative, out value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
             {
-                parsedValue = -parsedValue;
+                parsedValue = unchecked(-parsedValue);
             }
 
             unrecognizedWord = null;
@@ -192,15 +192,24 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
         return builder.ToString();
     }
 
-    bool TryParseCardinalWithinRange(string words, out long value, out string? unrecognizedWord)
+    bool TryParseCardinalWithinRange(string words, bool negative, out long value, out string? unrecognizedWord)
     {
+        value = default;
         try
         {
-            return TryParseCardinal(words, out value, out unrecognizedWord);
+            if (!TryParseCardinal(words, out var magnitude, out unrecognizedWord))
+            {
+                return false;
+            }
+
+            // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+            value = negative && magnitude == (ulong)long.MaxValue + 1
+                ? long.MinValue
+                : checked((long)magnitude);
+            return true;
         }
         catch (OverflowException)
         {
-            value = default;
             unrecognizedWord = words;
             return false;
         }
@@ -213,18 +222,19 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the token or fragment that was not recognized.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string words, out long value, out string? unrecognizedWord)
+    bool TryParseCardinal(string words, out ulong value, out string? unrecognizedWord)
     {
-        if (profile.CardinalMap.TryGetValue(words, out value))
+        if (profile.CardinalMap.TryGetValue(words, out var exactValue))
         {
+            value = (ulong)exactValue;
             unrecognizedWord = null;
             return true;
         }
 
         value = default;
         unrecognizedWord = null;
-        long total = 0;
-        long current = 0;
+        var groups = new Stack<(ulong Value, ulong Scale)>();
+        ulong current = 0;
         var position = 0;
         var matchedNumericToken = false;
         var matchedLeadingIgnoredToken = false;
@@ -273,21 +283,29 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
                 return false;
             }
 
-            if (!profile.CardinalMap.TryGetValue(token, out var numeric))
+            if (!profile.CardinalMap.TryGetValue(token, out var tokenValue))
             {
                 unrecognizedWord = token;
                 return false;
             }
 
+            var numeric = (ulong)tokenValue;
+
             matchedNumericToken = true;
 
-            if (numeric == profile.HundredValue)
+            if (tokenValue == profile.HundredValue)
             {
                 current = checked((current == 0 ? 1 : current) * numeric);
             }
-            else if (numeric >= profile.ScaleThreshold)
+            else if (tokenValue >= profile.ScaleThreshold)
             {
-                total = checked(total + checked((current == 0 ? 1 : current) * numeric));
+                // Smaller scales before a larger one are part of its count: "mille bilioni" is 1000 * 10^12.
+                while (groups.Count > 0 && groups.Peek().Scale < numeric)
+                {
+                    current = checked(current + groups.Pop().Value);
+                }
+
+                groups.Push((checked((current == 0 ? 1 : current) * numeric), numeric));
                 current = 0;
             }
             else
@@ -302,7 +320,12 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
             return false;
         }
 
-        value = checked(total + current);
+        foreach (var group in groups)
+        {
+            current = checked(current + group.Value);
+        }
+
+        value = current;
         return true;
     }
 

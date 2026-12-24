@@ -7,6 +7,8 @@ public class ItalianWordsToNumberTests
     [InlineData("un bilione", 1_000_000_000_000)]
     [InlineData("due biliardi", 2_000_000_000_000_000)]
     [InlineData("cinque trilioni", 5_000_000_000_000_000_000)]
+    [InlineData("mille bilioni", 1_000_000_000_000_000)]
+    [InlineData("un trilione mille bilioni", 1_001_000_000_000_000_000)]
     public void ToNumber(string words, long expected) =>
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
@@ -24,6 +26,15 @@ public class ItalianWordsToNumberTests
     }
 
     [Fact]
-    public void TryToNumberRejectsValuesAboveLongMaxValue() =>
-        Assert.False("dieci trilioni".TryToNumber(out _, CultureInfo.CurrentCulture));
+    public void ToNumberReadsLongMinValue() =>
+        Assert.Equal(long.MinValue, long.MinValue.ToWords().ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData("dieci trilioni")]
+    [InlineData("meno dieci trilioni")]
+    [InlineData("mille trilioni")]
+    [InlineData("mille miliardi bilioni")]
+    [InlineData("nove trilioni duecentoventitré biliardi trecentosettantadue bilioni trentasei miliardi ottocentocinquantaquattro milioni settecentosettantacinquemilaottocentootto")]
+    public void TryToNumberRejectsValuesOutsideTheLongRange(string words) =>
+        Assert.False(words.TryToNumber(out _, CultureInfo.CurrentCulture));
 }
