@@ -259,6 +259,13 @@ internal class StemmedScaleWordsToNumberConverter : GenderlessWordsToNumberConve
                 continue;
             }
 
+            // A count that reaches the next larger scale is a higher part of the number, so the scale word
+            // stands for one: Sinhala writes 101000 as "one lakh" followed by a bare "thousand".
+            if (profile.Scales.Any(scale => (ulong)scale.Value > scaleValue && count >= (ulong)scale.Value))
+            {
+                continue;
+            }
+
             var remainder = 0UL;
             var remainderStart = index + scaleTokens;
             if (remainderStart < endIndex &&
