@@ -1194,6 +1194,11 @@ surfaces:
         miliardy: 1000000000
         miliard: 1000000000
       useHundredMultiplier: true
+      compositeScaleMap:
+        bilion: 1000000000000
+        biliony: 1000000000000
+        'bilionů': 1000000000000
+        bilionu: 1000000000000
       negativePrefixes:
         - 'mínus '
         - 'minus '

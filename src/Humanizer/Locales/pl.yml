@@ -1324,6 +1324,18 @@ surfaces:
         miliardy: 1000000000
         'miliardów': 1000000000
         miliardow: 1000000000
+        bilion: 1000000000000
+        biliony: 1000000000000
+        'bilionów': 1000000000000
+        bilionow: 1000000000000
+        biliard: 1000000000000000
+        biliardy: 1000000000000000
+        'biliardów': 1000000000000000
+        biliardow: 1000000000000000
+        trylion: 1000000000000000000
+        tryliony: 1000000000000000000
+        'trylionów': 1000000000000000000
+        trylionow: 1000000000000000000
       negativePrefixes:
         - 'minus '
 
