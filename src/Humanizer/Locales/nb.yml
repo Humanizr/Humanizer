@@ -540,6 +540,8 @@ surfaces:
         millioner: 1000000
         milliard: 1000000000
         milliarder: 1000000000
+        billion: 1000000000000
+        billioner: 1000000000000
       tens:
         - 'tjue'
         - 'tretti'
@@ -550,6 +552,8 @@ surfaces:
         - 'åtti'
         - 'nitti'
       largeScales:
+        - 'billioner'
+        - 'billion'
         - 'milliard'
         - 'millioner'
         - 'million'

@@ -93,7 +93,15 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
         }
 
         var remainingWork = (long)words.Length * 32L;
-        return TryParseCardinal(words.AsSpan(), 0, ref remainingWork, out value);
+        try
+        {
+            return TryParseCardinal(words.AsSpan(), 0, ref remainingWork, out value);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            return false;
+        }
     }
 
     bool TryParseCardinal(ReadOnlySpan<char> words, int depth, ref long remainingWork, out long value)
@@ -136,7 +144,11 @@ internal class CompoundScaleWordsToNumberConverter(CompoundScaleWordsToNumberPro
 
                 if (tokenValue >= 1000)
                 {
-                    total = checked(total + checked((current == 0 ? 1 : current) * tokenValue));
+                    // Smaller scales before a larger one are part of its count: Swedish "ett tusen biljoner"
+                    // is 1000 * 10^12.
+                    total = total > 0 && total < tokenValue
+                        ? checked((total + current) * tokenValue)
+                        : checked(total + (current == 0 ? 1 : current) * tokenValue);
                     current = 0;
                 }
                 else if (profile.SequenceMultiplierThreshold.HasValue &&

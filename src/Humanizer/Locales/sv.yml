@@ -677,6 +677,8 @@ surfaces:
         miljoner: 1000000
         miljard: 1000000000
         miljarder: 1000000000
+        biljon: 1000000000000
+        biljoner: 1000000000000
       tens:
         - 'tjugo'
         - 'trettio'
@@ -687,6 +689,8 @@ surfaces:
         - 'åttio'
         - 'nittio'
       largeScales:
+        - 'biljoner'
+        - 'biljon'
         - 'miljard'
         - 'miljoner'
         - 'miljon'
