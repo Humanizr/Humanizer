@@ -59,7 +59,7 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
         // be consumed as an ordinary compound and lose their suffix semantics.
         if (TryParseOrdinalAbbreviation(trimmed, out var value) ||
             profile.OrdinalMap.TryGetValue(normalized, out value) ||
-            TryParseCardinal(normalized, out value, out unrecognizedWord))
+            TryParseCardinalWithinRange(normalized, out value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
@@ -190,6 +190,20 @@ internal class GreedyCompoundWordsToNumberConverter(GreedyCompoundWordsToNumberP
         }
 
         return builder.ToString();
+    }
+
+    bool TryParseCardinalWithinRange(string words, out long value, out string? unrecognizedWord)
+    {
+        try
+        {
+            return TryParseCardinal(words, out value, out unrecognizedWord);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            unrecognizedWord = words;
+            return false;
+        }
     }
 
     /// <summary>

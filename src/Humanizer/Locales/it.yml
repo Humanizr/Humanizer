@@ -492,6 +492,12 @@ surfaces:
         milioni: 1000000
         miliardo: 1000000000
         miliardi: 1000000000
+        bilione: 1000000000000
+        bilioni: 1000000000000
+        biliardo: 1000000000000000
+        biliardi: 1000000000000000
+        trilione: 1000000000000000000
+        trilioni: 1000000000000000000
 
   ordinal:
     numeric:
