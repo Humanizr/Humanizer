@@ -484,6 +484,7 @@ surfaces:
           value: 1000000000000000
           one: 'cwadriliwn'
           name: 'cwadriliwn'
+          countFirst: true
           countOverrides:
             2: 'dau gwadriliwn'
             3: 'tri chwadriliwn'
@@ -583,10 +584,20 @@ surfaces:
             97: 'naw deg saith cwadriliwn'
             98: 'naw deg wyth cwadriliwn'
             99: 'naw deg naw cwadriliwn'
+            100: 'can cwadriliwn'
+            200: 'dau gan cwadriliwn'
+            300: 'tri chan cwadriliwn'
+            400: 'pedwar can cwadriliwn'
+            500: 'pum can cwadriliwn'
+            600: 'chwe chan cwadriliwn'
+            700: 'saith can cwadriliwn'
+            800: 'wyth can cwadriliwn'
+            900: 'naw can cwadriliwn'
         -
           value: 1000000000000
           one: 'triliwn'
           name: 'triliwn'
+          countFirst: true
           countOverrides:
             2: 'dau driliwn'
             3: 'tri thriliwn'
@@ -686,10 +697,20 @@ surfaces:
             97: 'naw deg saith triliwn'
             98: 'naw deg wyth triliwn'
             99: 'naw deg naw triliwn'
+            100: 'can triliwn'
+            200: 'dau gan triliwn'
+            300: 'tri chan triliwn'
+            400: 'pedwar can triliwn'
+            500: 'pum can triliwn'
+            600: 'chwe chan triliwn'
+            700: 'saith can triliwn'
+            800: 'wyth can triliwn'
+            900: 'naw can triliwn'
         -
           value: 1000000000
           one: 'biliwn'
           name: 'biliwn'
+          countFirst: true
           countOverrides:
             2: 'dau filiwn'
             3: 'tri biliwn'
@@ -789,10 +810,20 @@ surfaces:
             97: 'naw deg saith biliwn'
             98: 'naw deg wyth biliwn'
             99: 'naw deg naw biliwn'
+            100: 'can biliwn'
+            200: 'dau gan biliwn'
+            300: 'tri chan biliwn'
+            400: 'pedwar can biliwn'
+            500: 'pum can biliwn'
+            600: 'chwe chan biliwn'
+            700: 'saith can biliwn'
+            800: 'wyth can biliwn'
+            900: 'naw can biliwn'
         -
           value: 1000000
           one: 'miliwn'
           name: 'miliwn'
+          countFirst: true
           countOverrides:
             2: 'dwy filiwn'
             3: 'tri miliwn'
@@ -892,10 +923,20 @@ surfaces:
             97: 'naw deg saith miliwn'
             98: 'naw deg wyth miliwn'
             99: 'naw deg naw miliwn'
+            100: 'can miliwn'
+            200: 'dau gan miliwn'
+            300: 'tri chan miliwn'
+            400: 'pedwar can miliwn'
+            500: 'pum can miliwn'
+            600: 'chwe chan miliwn'
+            700: 'saith can miliwn'
+            800: 'wyth can miliwn'
+            900: 'naw can miliwn'
         -
           value: 1000
           one: 'mil'
           name: 'mil'
+          countFirst: true
           countOverrides:
             2: 'dwy fil'
             3: 'tair mil'
@@ -995,6 +1036,15 @@ surfaces:
             97: 'naw deg saith mil'
             98: 'naw deg wyth mil'
             99: 'naw deg naw mil'
+            100: 'can mil'
+            200: 'dau gan mil'
+            300: 'tri chan mil'
+            400: 'pedwar can mil'
+            500: 'pum can mil'
+            600: 'chwe chan mil'
+            700: 'saith can mil'
+            800: 'wyth can mil'
+            900: 'naw can mil'
         -
           value: 100
           one: 'cant'
@@ -1334,6 +1384,7 @@ surfaces:
           value: 1000000000000000
           one: 'cwadriliwn'
           name: 'cwadriliwn'
+          countFirst: true
           countOverrides:
             2: 'dau gwadriliwn'
             3: 'tri chwadriliwn'
@@ -1433,10 +1484,20 @@ surfaces:
             97: 'naw deg saith cwadriliwn'
             98: 'naw deg wyth cwadriliwn'
             99: 'naw deg naw cwadriliwn'
+            100: 'can cwadriliwn'
+            200: 'dau gan cwadriliwn'
+            300: 'tri chan cwadriliwn'
+            400: 'pedwar can cwadriliwn'
+            500: 'pum can cwadriliwn'
+            600: 'chwe chan cwadriliwn'
+            700: 'saith can cwadriliwn'
+            800: 'wyth can cwadriliwn'
+            900: 'naw can cwadriliwn'
         -
           value: 1000000000000
           one: 'triliwn'
           name: 'triliwn'
+          countFirst: true
           countOverrides:
             2: 'dau driliwn'
             3: 'tri thriliwn'
@@ -1536,10 +1597,20 @@ surfaces:
             97: 'naw deg saith triliwn'
             98: 'naw deg wyth triliwn'
             99: 'naw deg naw triliwn'
+            100: 'can triliwn'
+            200: 'dau gan triliwn'
+            300: 'tri chan triliwn'
+            400: 'pedwar can triliwn'
+            500: 'pum can triliwn'
+            600: 'chwe chan triliwn'
+            700: 'saith can triliwn'
+            800: 'wyth can triliwn'
+            900: 'naw can triliwn'
         -
           value: 1000000000
           one: 'biliwn'
           name: 'biliwn'
+          countFirst: true
           countOverrides:
             2: 'dau filiwn'
             3: 'tri biliwn'
@@ -1639,10 +1710,20 @@ surfaces:
             97: 'naw deg saith biliwn'
             98: 'naw deg wyth biliwn'
             99: 'naw deg naw biliwn'
+            100: 'can biliwn'
+            200: 'dau gan biliwn'
+            300: 'tri chan biliwn'
+            400: 'pedwar can biliwn'
+            500: 'pum can biliwn'
+            600: 'chwe chan biliwn'
+            700: 'saith can biliwn'
+            800: 'wyth can biliwn'
+            900: 'naw can biliwn'
         -
           value: 1000000
           one: 'miliwn'
           name: 'miliwn'
+          countFirst: true
           countOverrides:
             2: 'dwy filiwn'
             3: 'tri miliwn'
@@ -1742,10 +1823,20 @@ surfaces:
             97: 'naw deg saith miliwn'
             98: 'naw deg wyth miliwn'
             99: 'naw deg naw miliwn'
+            100: 'can miliwn'
+            200: 'dau gan miliwn'
+            300: 'tri chan miliwn'
+            400: 'pedwar can miliwn'
+            500: 'pum can miliwn'
+            600: 'chwe chan miliwn'
+            700: 'saith can miliwn'
+            800: 'wyth can miliwn'
+            900: 'naw can miliwn'
         -
           value: 1000
           one: 'mil'
           name: 'mil'
+          countFirst: true
           countOverrides:
             2: 'dwy fil'
             3: 'tair mil'
@@ -1845,6 +1936,15 @@ surfaces:
             97: 'naw deg saith mil'
             98: 'naw deg wyth mil'
             99: 'naw deg naw mil'
+            100: 'can mil'
+            200: 'dau gan mil'
+            300: 'tri chan mil'
+            400: 'pedwar can mil'
+            500: 'pum can mil'
+            600: 'chwe chan mil'
+            700: 'saith can mil'
+            800: 'wyth can mil'
+            900: 'naw can mil'
         -
           value: 100
           one: 'cant'

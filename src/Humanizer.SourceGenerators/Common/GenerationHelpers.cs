@@ -1058,7 +1058,8 @@ public sealed partial class HumanizerSourceGenerator
             OptionalStringValueOrFallback("nameWithRemainder", "name"),
             OptionalStringValue("countJoiner", " "),
             static element => CreateFrozenDictionaryOrEmpty(element, "countOverrides"),
-            static element => CreateFrozenDictionaryOrEmpty(element, "countOverridesWithRemainder"));
+            static element => CreateFrozenDictionaryOrEmpty(element, "countOverridesWithRemainder"),
+            OptionalBooleanValue("countFirst"));
 
     static string CreateFrozenDictionaryOrEmpty(JsonElement element, string propertyName)
     {

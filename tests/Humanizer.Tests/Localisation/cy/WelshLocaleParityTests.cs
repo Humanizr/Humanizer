@@ -151,6 +151,43 @@ public class WelshLocaleParityTests
     }
 
     [Theory]
+    [InlineData(1100, "mil cant")]
+    [InlineData(100_000, "can mil")]
+    [InlineData(101_000, "cant ac un mil")]
+    [InlineData(102_000, "cant a dwy fil")]
+    [InlineData(121_000, "cant a dau ddeg un mil")]
+    [InlineData(200_000, "dau gan mil")]
+    [InlineData(300_000, "tri chan mil")]
+    [InlineData(600_000, "chwe chan mil")]
+    [InlineData(700_000, "saith can mil")]
+    [InlineData(1_200_000, "miliwn dau gan mil")]
+    [InlineData(100_000_000, "can miliwn")]
+    [InlineData(102_000_000, "cant a dwy filiwn")]
+    [InlineData(200_000_000_000, "dau gan biliwn")]
+    public void HundredsOfAScale_PutTheCountFirst(long number, string words)
+    {
+        Assert.Equal(words, number.ToWords(Cy));
+        Assert.Equal(number, words.ToNumber(Cy));
+        Assert.Equal(-number, (-number).ToWords(Cy).ToNumber(Cy));
+    }
+
+    [Fact]
+    public void HundredsOfEveryScale_RoundTrip()
+    {
+        for (var scale = 1000L; scale <= 1_000_000_000_000_000; scale *= 1000)
+        {
+            for (var count = 1; count < 1000; count++)
+            {
+                var number = count * scale + 321;
+                Assert.Equal(number, number.ToWords(Cy).ToNumber(Cy));
+            }
+        }
+
+        Assert.Equal(long.MaxValue, long.MaxValue.ToWords(Cy).ToNumber(Cy));
+        Assert.Equal(long.MinValue, long.MinValue.ToWords(Cy).ToNumber(Cy));
+    }
+
+    [Theory]
     [InlineData("cyntaf", 1)]
     [InlineData("unfed ar hugain", 21)]
     [InlineData("minws cyntaf", -1)]
