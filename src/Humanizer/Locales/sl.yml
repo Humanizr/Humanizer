@@ -1324,17 +1324,25 @@ surfaces:
         tisoc: 1000
         milijon: 1000000
         milijona: 1000000
+        milijone: 1000000
+        milijoni: 1000000
         milijonov: 1000000
         milijarda: 1000000000
         milijardi: 1000000000
+        milijarde: 1000000000
+        milijard: 1000000000
         bilijon: 1000000000000
         bilijona: 1000000000000
+        bilijoni: 1000000000000
         bilijonov: 1000000000000
         bilijarda: 1000000000000000
+        bilijardi: 1000000000000000
         bilijarde: 1000000000000000
         bilijard: 1000000000000000
         trilijon: 1000000000000000000
         trilijona: 1000000000000000000
+        trilijone: 1000000000000000000
+        trilijoni: 1000000000000000000
         trilijonov: 1000000000000000000
       unitMap:
         en: 1
