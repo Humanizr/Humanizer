@@ -601,6 +601,8 @@ surfaces:
         'cent cinquanta-una': 151
         'cent cinquanta-vuitena': 158
         'cent cinquanta-vuitè': 158
+        'cent cinquantena': 150
+        'cent cinquantè': 150
         'cent cinquena': 105
         'cent cinquè': 105
         'cent deu': 110
@@ -612,6 +614,12 @@ surfaces:
         'cent deu-sisè': 116
         'cent deu-vuitena': 118
         'cent deu-vuitè': 118
+        'cent dinovena': 119
+        'cent dinovè': 119
+        'cent dissetena': 117
+        'cent dissetè': 117
+        'cent divuitena': 118
+        'cent divuitè': 118
         'cent dotzena': 112
         'cent dotzè': 112
         'cent noranta': 190
@@ -658,6 +666,8 @@ surfaces:
         'cent quaranta-una': 141
         'cent quaranta-vuitena': 148
         'cent quaranta-vuitè': 148
+        'cent quarantena': 140
+        'cent quarantè': 140
         'cent quart': 104
         'cent quarta': 104
         'cent quinzena': 115
@@ -703,6 +713,8 @@ surfaces:
         'cent setanta-vuitena': 178
         'cent setanta-vuitè': 178
         'cent setena': 107
+        'cent setzena': 116
+        'cent setzè': 116
         'cent setè': 107
         'cent sisena': 106
         'cent sisè': 106
@@ -791,6 +803,8 @@ surfaces:
         'cinquanta-vuitè': 58
         cinquantaena: 50
         'cinquantaè': 50
+        cinquantena: 50
+        'cinquantè': 50
         cinquena: 5
         'cinquè': 5
         desena: 10
@@ -803,6 +817,12 @@ surfaces:
         'deu-sisè': 16
         deu-vuitena: 18
         'deu-vuitè': 18
+        dinovena: 19
+        'dinovè': 19
+        dissetena: 17
+        'dissetè': 17
+        divuitena: 18
+        'divuitè': 18
         dos-cents: 200
         dotzena: 12
         'dotzè': 12
@@ -853,6 +873,8 @@ surfaces:
         'quaranta-vuitè': 48
         quarantaena: 40
         'quarantaè': 40
+        quarantena: 40
+        'quarantè': 40
         quart: 4
         quarta: 4
         quinzena: 15
@@ -900,6 +922,8 @@ surfaces:
         setantena: 70
         'setantè': 70
         setena: 7
+        setzena: 16
+        'setzè': 16
         'setè': 7
         sisena: 6
         'sisè': 6
