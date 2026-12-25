@@ -105,7 +105,11 @@ internal class LinkedVigesimalWordsToNumberConverter(LinkedVigesimalWordsToNumbe
 
             if (TryParseScale(tokens, next, end, maxValue - value, out var scaleValue, out var afterScale))
             {
-                value += scaleValue;
+                if (!TryAddPart(ref value, scaleValue, maxValue))
+                {
+                    break;
+                }
+
                 next = afterScale;
                 consumed = true;
                 continue;
@@ -113,7 +117,11 @@ internal class LinkedVigesimalWordsToNumberConverter(LinkedVigesimalWordsToNumbe
 
             if (TryParseExact(tokens, next, end, maxValue - value, out var exactValue, out var afterExact))
             {
-                value += exactValue;
+                if (!TryAddPart(ref value, exactValue, maxValue))
+                {
+                    break;
+                }
+
                 next = afterExact;
                 consumed = true;
                 continue;
@@ -123,6 +131,39 @@ internal class LinkedVigesimalWordsToNumberConverter(LinkedVigesimalWordsToNumbe
         }
 
         return consumed;
+    }
+
+    // In "cant a dwy fil" (102,000) the words before the scale phrase belong to its count.
+    bool TryAddPart(ref ulong value, ulong part, ulong maxValue)
+    {
+        foreach (var scale in profile.Scales)
+        {
+            var scaleValue = (ulong)scale.Value;
+            if (part < scaleValue)
+            {
+                continue;
+            }
+
+            var leadingCount = value % scaleValue;
+            if (!scale.CountFirst || leadingCount == 0)
+            {
+                break;
+            }
+
+            // A bare scale noun after a count, as in "cant ac un mil", adds nothing to that count.
+            var count = leadingCount + (part == scaleValue ? 0 : part / scaleValue);
+            var higherValue = value - leadingCount;
+            if (count > (maxValue - higherValue) / scaleValue)
+            {
+                return false;
+            }
+
+            value = higherValue + count * scaleValue;
+            return true;
+        }
+
+        value += part;
+        return true;
     }
 
     bool TryParseScale(string[] tokens, int start, int end, ulong maxValue, out ulong value, out int next)

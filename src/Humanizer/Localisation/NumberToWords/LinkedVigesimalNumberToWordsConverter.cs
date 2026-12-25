@@ -113,8 +113,32 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
             }
         }
 
+        if (scale.CountFirst)
+        {
+            return FormatCountFirst(count, scale, hasRemainder);
+        }
+
         var name = hasRemainder && scale.NameWithRemainder.Length > 0 ? scale.NameWithRemainder : scale.Name;
         return name + scale.CountJoiner + ConvertPositive(count);
+    }
+
+    // Only the lowest part of the count agrees with the scale noun, so it reuses the count overrides.
+    string FormatCountFirst(ulong count, LinkedVigesimalScale scale, bool hasRemainder)
+    {
+        var last = count % (ulong)profile.Words.Length;
+        if (last == 0 || last == count)
+        {
+            return ConvertPositive(count) + scale.CountJoiner + scale.Name;
+        }
+
+        var renderedLast = last == 1
+            ? ConvertPositive(last) + scale.CountJoiner + scale.Name
+            : FormatScale(last, scale, hasRemainder);
+        return string.Join(
+            profile.PartJoiner,
+            ConvertPositive(count - last),
+            profile.GetTerminalRemainderJoiner(renderedLast),
+            renderedLast);
     }
 }
 
@@ -213,6 +237,7 @@ sealed class LinkedVigesimalNumberToWordsProfile(
 /// <param name="CountJoiner">The joiner between scale noun and generated count.</param>
 /// <param name="CountOverrides">Exact scale-count phrases keyed by count.</param>
 /// <param name="CountOverridesWithRemainder">Exact scale-count phrases keyed by count when followed by a lower-order remainder.</param>
+/// <param name="CountFirst">Whether generated counts come before the scale noun instead of after it.</param>
 readonly record struct LinkedVigesimalScale(
     long Value,
     string One,
@@ -221,4 +246,5 @@ readonly record struct LinkedVigesimalScale(
     string NameWithRemainder,
     string CountJoiner,
     FrozenDictionary<int, string> CountOverrides,
-    FrozenDictionary<int, string> CountOverridesWithRemainder);
+    FrozenDictionary<int, string> CountOverridesWithRemainder,
+    bool CountFirst = false);
