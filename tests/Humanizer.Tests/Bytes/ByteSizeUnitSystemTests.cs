@@ -740,6 +740,7 @@ public class ByteSizeUnitSystemTests
     [InlineData(ByteSizeUnitSystem.BinaryIec)]
     public void RejectsFractionalBitsThatRoundToIntegers(ByteSizeUnitSystem unitSystem)
     {
+        Assert.False(ByteSize.TryParseWithUnitSystem("9223372036854775806.5 b", unitSystem, CultureInfo.InvariantCulture, out _));
         Assert.False(ByteSize.TryParseWithUnitSystem("1e-30 b", unitSystem, CultureInfo.InvariantCulture, out _));
         Assert.False(ByteSize.TryParseWithUnitSystem("9223372036854775807.00000000001 b", unitSystem, CultureInfo.InvariantCulture, out _));
     }
@@ -765,6 +766,9 @@ public class ByteSizeUnitSystemTests
         var parsed = ByteSize.ParseWithUnitSystem("9007199254740993.0 b", unitSystem, CultureInfo.InvariantCulture);
 
         Assert.Equal(9_007_199_254_740_993, parsed.Bits);
+        Assert.Equal(
+            9_223_372_036_854_775_806,
+            ByteSize.ParseWithUnitSystem("9223372036854775806.0 b", unitSystem, CultureInfo.InvariantCulture).Bits);
         Assert.Equal(
             "9007199254740993 b",
             parsed.Format(unitSystem, "0 b", CultureInfo.InvariantCulture));
