@@ -1726,6 +1726,25 @@ public struct ByteSize(double byteSize) :
         }
 
         const NumberStyles numberStyles = AllowDecimalPoint | AllowThousands | AllowLeadingSign | AllowExponent;
+        if (unitPart.SequenceEqual(BitSymbol))
+        {
+            if (!long.TryParse(
+#if NET
+                numberPart,
+#else
+                numberPart.ToString(),
+#endif
+                numberStyles,
+                formatProvider,
+                out var bits))
+            {
+                return false;
+            }
+
+            result = FromBytesAndBits(bits / (double)BitsInByte, bits);
+            return true;
+        }
+
         if (!double.TryParse(
 #if NET
             numberPart,
@@ -1737,29 +1756,6 @@ public struct ByteSize(double byteSize) :
             out var number))
         {
             return false;
-        }
-
-        if (unitPart.SequenceEqual(BitSymbol))
-        {
-            if (!decimal.TryParse(
-#if NET
-                numberPart,
-#else
-                numberPart.ToString(),
-#endif
-                numberStyles,
-                formatProvider,
-                out var bitCount) ||
-                bitCount != decimal.Truncate(bitCount) ||
-                bitCount < long.MinValue ||
-                bitCount > long.MaxValue)
-            {
-                return false;
-            }
-
-            var bits = (long)bitCount;
-            result = FromBytesAndBits(bits / (double)BitsInByte, bits);
-            return true;
         }
 
         if (unitPart.SequenceEqual(ByteSymbol))
