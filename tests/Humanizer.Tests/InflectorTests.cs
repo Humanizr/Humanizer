@@ -194,6 +194,35 @@ public class InflectorTests
         Assert.Equal(singular, plural.Singularize(skipSimpleWords: true));
 
     [Theory]
+    [InlineData("German", "Germans")]
+    [InlineData("GERMAN", "GERMANS")]
+    [InlineData("Roman", "Romans")]
+    [InlineData("Norman", "Normans")]
+    [InlineData("Ottoman", "Ottomans")]
+    [InlineData("shaman", "shamans")]
+    [InlineData("talisman", "talismans")]
+    [InlineData("caiman", "caimans")]
+    public void InflectsNounsEndingInManThatAreNotCompounds(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("doorman", "doormen")]
+    [InlineData("foreman", "foremen")]
+    [InlineData("yeoman", "yeomen")]
+    [InlineData("ironman", "ironmen")]
+    [InlineData("triggerman", "triggermen")]
+    [InlineData("tenorman", "tenormen")]
+    public void PluralizeCompoundsOfMan(string singular, string plural) =>
+        Assert.Equal(plural, singular.Pluralize());
+
+    [Theory]
     [InlineData("abdomen")]
     [InlineData("acumen")]
     [InlineData("dolmen")]
