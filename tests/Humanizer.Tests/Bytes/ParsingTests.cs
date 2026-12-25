@@ -23,6 +23,26 @@
 [UseCulture("en")]
 public class ParsingTests
 {
+    [Theory]
+    [InlineData("1152921504606846976 B")]
+    [InlineData("1125899906842624 KB")]
+    [InlineData("1099511627776 MB")]
+    [InlineData("1073741824 GB")]
+    [InlineData("1048576 TB")]
+    [InlineData("-1048577 TB")]
+    public void TryParseRejectsValuesOutsideTheSupportedRange(string input)
+    {
+        Assert.False(ByteSize.TryParse(input, out var size));
+        Assert.Equal(default, size);
+        Assert.Throws<FormatException>(() => ByteSize.Parse(input));
+    }
+
+    [Theory]
+    [InlineData("1048575 TB", 1048575)]
+    [InlineData("-1048576 TB", -1048576)]
+    public void TryParseAcceptsTheLargestSupportedValues(string input, double terabytes) =>
+        Assert.Equal(ByteSize.FromTerabytes(terabytes), ByteSize.Parse(input));
+
     [Fact]
     public void Parse() =>
         Assert.Equal(ByteSize.FromKilobytes(1020), ByteSize.Parse("1020KB"));
