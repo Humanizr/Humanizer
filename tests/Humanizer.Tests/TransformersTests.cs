@@ -19,6 +19,30 @@ public class TransformersTests
     public void TransformToTitleCase(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
 
+    [Theory]
+    [InlineData("“hello world”", "“Hello World”")]
+    [InlineData("“IBM” report", "“IBM” Report")]
+    [InlineData("he read “the lord of the rings”", "He Read “the Lord of the Rings”")]
+    [InlineData("‘single’ «double»", "‘Single’ «Double»")]
+    [InlineData("¿qué pasa?", "¿Qué Pasa?")]
+    [InlineData("…and more", "…And More")]
+    [InlineData("before—after", "Before—After")]
+    [InlineData("non\u00A0breaking", "Non\u00A0Breaking")]
+    [InlineData("🎉party", "🎉Party")]
+    public void TransformToTitleCaseIgnoresPunctuationAroundWords(string input, string expectedOutput) =>
+        Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
+
+    [Theory]
+    [InlineData("don’t stop", "Don’t Stop")]
+    [InlineData("rock’n’roll", "Rock’n’roll")]
+    [InlineData("col·lecció", "Col·lecció")]
+    [InlineData("ի՞նչ", "Ի՞նչ")]
+    [InlineData("cafe\u0301 ole\u0301", "Cafe\u0301 Ole\u0301")]
+    [InlineData("soft\u00ADhyphen", "Soft\u00ADhyphen")]
+    [InlineData("élan’s end", "Élan’s End")]
+    public void TransformToTitleCaseKeepsMarksInsideWords(string input, string expectedOutput) =>
+        Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
+
     [Theory, UseCulture("tr-TR")]
     [InlineData("istanbul is in turkey", "İstanbul İs in Turkey")]
     [InlineData("TITLE WITH I", "TITLE WITH I")]

@@ -5,7 +5,8 @@ partial class ToTitleCase : ICulturedStringTransformer
     public string Transform(string input) =>
         Transform(input, CultureInfo.CurrentCulture);
 
-    private const string WordPattern = @"(\w|[^\u0000-\u007F])+'?\w*";
+    // Apostrophes, the Catalan middle dot, Armenian intonation marks and format characters join letters but never start or end a word.
+    private const string WordPattern = @"\w[\w\p{M}]*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{Cf}]+[\w\p{M}]+)*'?\w*";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(WordPattern)]
