@@ -11923,6 +11923,9 @@ surfaces:
         'biljard': 1000000000000000
         'biljardi': 1000000000000000
         'biljardit': 1000000000000000
+        'triljon': 1000000000000000000
+        'triljoni': 1000000000000000000
+        'triljonit': 1000000000000000000
       ordinalMap:
         'nullis': 0
         'esimene': 1

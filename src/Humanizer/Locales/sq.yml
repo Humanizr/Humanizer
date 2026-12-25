@@ -686,6 +686,9 @@ surfaces:
         biliar: 1000000000000000
         'biliarë': 1000000000000000
         biliare: 1000000000000000
+        trilion: 1000000000000000000
+        'trilionë': 1000000000000000000
+        trilione: 1000000000000000000
       ordinalMap:
         'zerotë': 0
         zerote: 0
