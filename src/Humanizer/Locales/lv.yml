@@ -977,6 +977,7 @@ surfaces:
       engine: 'token-map'
       normalizationProfile: 'LowercaseRemovePeriods'
       cardinalMap:
+        nulle: 0
         viens: 1
         divi: 2
         'trīs': 3
@@ -1033,12 +1034,17 @@ surfaces:
         tukstosi: 1000
         miljons: 1000000
         miljoni: 1000000
+        miljards: 1000000000
+        miljardi: 1000000000
         triljons: 1000000000000
         triljoni: 1000000000000
         kvadriljons: 1000000000000000
         kvadriljoni: 1000000000000000
         kvintiljons: 1000000000000000000
         kvintiljoni: 1000000000000000000
+      negativePrefixes:
+        - 'minus '
+        - 'mīnus '
       useHundredMultiplier: true
 
   ordinal:
