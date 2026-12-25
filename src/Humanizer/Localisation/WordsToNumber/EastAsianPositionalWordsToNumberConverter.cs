@@ -75,7 +75,7 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
             return false;
         }
 
-        if (TryParse(normalized.AsSpan(), out var value, out unrecognizedWord))
+        if (TryParseWithinRange(normalized, negative, out var value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
@@ -90,15 +90,36 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
         return false;
     }
 
+    bool TryParseWithinRange(string text, bool negative, out long value, out string? unrecognizedWord)
+    {
+        try
+        {
+            return TryParse(text.AsSpan(), negative, out value, out unrecognizedWord);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            unrecognizedWord = text;
+            return false;
+        }
+    }
+
+    // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+    static long AddWithinRange(long total, long remainder, bool negative) =>
+        negative && unchecked(total + remainder) == long.MinValue
+            ? long.MinValue
+            : checked(total + remainder);
+
     /// <summary>
     /// Parses a positional number after the input has been normalized and ordinal markers have
     /// been stripped.
     /// </summary>
     /// <param name="text">The normalized text to parse.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the token or fragment that was not recognized.</param>
     /// <returns><c>true</c> if the text was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParse(ReadOnlySpan<char> text, out long value, out string? unrecognizedWord)
+    bool TryParse(ReadOnlySpan<char> text, bool negative, out long value, out string? unrecognizedWord)
     {
         if (text.IsEmpty)
         {
@@ -111,20 +132,21 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
         // token is one rune wide. That keeps multi-character locales on the more general tokenizer.
         if (profile.HasSingleCharacterTokens)
         {
-            return TryParseSingleCharacter(text, out value, out unrecognizedWord);
+            return TryParseSingleCharacter(text, negative, out value, out unrecognizedWord);
         }
 
-        return TryParseMultiCharacter(text, out value, out unrecognizedWord);
+        return TryParseMultiCharacter(text, negative, out value, out unrecognizedWord);
     }
 
     /// <summary>
     /// Parses a positional number when every token is a single character.
     /// </summary>
     /// <param name="text">The normalized text to parse.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the token or fragment that was not recognized.</param>
     /// <returns><c>true</c> if the text was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseSingleCharacter(ReadOnlySpan<char> text, out long value, out string? unrecognizedWord)
+    bool TryParseSingleCharacter(ReadOnlySpan<char> text, bool negative, out long value, out string? unrecognizedWord)
     {
         long total = 0;
         long section = 0;
@@ -180,7 +202,7 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
             return false;
         }
 
-        value = checked(total + section + number);
+        value = AddWithinRange(total, checked(section + number), negative);
         unrecognizedWord = null;
         return true;
     }
@@ -189,10 +211,11 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
     /// Parses a positional number when tokens can span multiple characters.
     /// </summary>
     /// <param name="text">The normalized text to parse.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the token or fragment that was not recognized.</param>
     /// <returns><c>true</c> if the text was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseMultiCharacter(ReadOnlySpan<char> text, out long value, out string? unrecognizedWord)
+    bool TryParseMultiCharacter(ReadOnlySpan<char> text, bool negative, out long value, out string? unrecognizedWord)
     {
         long total = 0;
         long section = 0;
@@ -253,7 +276,7 @@ internal class EastAsianPositionalWordsToNumberConverter(EastAsianPositionalWord
             }
         }
 
-        value = checked(total + section + number);
+        value = AddWithinRange(total, checked(section + number), negative);
         unrecognizedWord = null;
         return true;
     }
