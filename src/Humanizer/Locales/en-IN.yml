@@ -60,3 +60,7 @@ surfaces:
         neel: 10000000000000
         padma: 1000000000000000
         shankh: 100000000000000000
+      negativePrefixes:
+        - 'minus '
+        - 'negative '
+        - '(negative) '
