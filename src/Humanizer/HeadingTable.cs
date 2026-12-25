@@ -10,11 +10,16 @@ sealed class HeadingTable(string[] full, string[] shortForms)
             ? shortForms[index]
             : full[index];
 
-    public bool TryParseAbbreviated(string value, CultureInfo culture, out double heading)
+    // Some locales have abbreviations that differ only by case, such as "Go" and "GO" in Welsh.
+    public bool TryParseAbbreviated(string value, CultureInfo culture, out double heading) =>
+        TryParseAbbreviated(value, culture, CompareOptions.None, out heading) ||
+        TryParseAbbreviated(value, culture, CompareOptions.IgnoreCase, out heading);
+
+    bool TryParseAbbreviated(string value, CultureInfo culture, CompareOptions options, out double heading)
     {
         for (var index = 0; index < shortForms.Length; index++)
         {
-            if (culture.CompareInfo.Compare(value, shortForms[index], CompareOptions.IgnoreCase) == 0)
+            if (culture.CompareInfo.Compare(value, shortForms[index], options) == 0)
             {
                 heading = index * 22.5;
                 return true;

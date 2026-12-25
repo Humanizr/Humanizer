@@ -257,6 +257,17 @@ public class WelshLocaleParityTests
         Assert.Equal(expected, angle.ToHeading(HeadingStyle.Full));
     }
 
+    [Fact]
+    public void AbbreviatedDirections_RoundTrip()
+    {
+        for (var angle = 0.0; angle < 360; angle += 22.5)
+        {
+            Assert.Equal(angle, angle.ToHeading(HeadingStyle.Abbreviated, Cy).FromAbbreviatedHeading(Cy));
+        }
+
+        Assert.Equal(270, "go".FromAbbreviatedHeading(Cy));
+    }
+
     [Theory]
     [InlineData(0.0, "G")]
     [InlineData(45.0, "GDd")]
