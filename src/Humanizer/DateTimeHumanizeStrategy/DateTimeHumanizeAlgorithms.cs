@@ -139,7 +139,9 @@ static class DateTimeHumanizeAlgorithms
         var tense = input > comparisonBase ? Tense.Future : Tense.Past;
         var ts = new TimeSpan(Math.Abs(comparisonBase.Ticks - input.Ticks));
 
-        var sameMonth = comparisonBase.Date.AddMonths(tense == Tense.Future ? 1 : -1) == input.Date;
+        var months = tense == Tense.Future ? 1 : -1;
+        var sameMonth = AreInAdjacentMonths(comparisonBase.Year, comparisonBase.Month, input.Year, input.Month, months) &&
+            comparisonBase.Date.AddMonths(months) == input.Date;
 
         var days = Math.Abs((input.Date - comparisonBase.Date).Days);
 
@@ -161,7 +163,9 @@ static class DateTimeHumanizeAlgorithms
         var diffDays = Math.Abs(comparisonBase.DayNumber - input.DayNumber);
         var ts = new TimeSpan(diffDays, 0, 0, 0);
 
-        var sameMonth = comparisonBase.AddMonths(tense == Tense.Future ? 1 : -1) == input;
+        var months = tense == Tense.Future ? 1 : -1;
+        var sameMonth = AreInAdjacentMonths(comparisonBase.Year, comparisonBase.Month, input.Year, input.Month, months) &&
+            comparisonBase.AddMonths(months) == input;
 
         var days = Math.Abs(input.DayNumber - comparisonBase.DayNumber);
 
@@ -188,6 +192,10 @@ static class DateTimeHumanizeAlgorithms
         return DefaultHumanize(ts, true, 0, tense, culture);
     }
 #endif
+
+    // AddMonths throws when the result is outside the supported range, so only call it when the target month exists.
+    static bool AreInAdjacentMonths(int baseYear, int baseMonth, int year, int month, int months) =>
+        (year - baseYear) * 12 + month - baseMonth == months;
 
     static string DefaultHumanize(TimeSpan ts, bool sameMonth, int days, Tense tense, CultureInfo? culture)
     {
