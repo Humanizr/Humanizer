@@ -34,6 +34,9 @@ public class ToStringTests
     [InlineData(1048166.4, "#,##0", "1 MB")]
     [InlineData(1048575, "0.#####", "1023.99902 KB")]
     [InlineData(1048575, "KB", "1024 KB")]
+    [InlineData(1047552, "P0", "102,300% KB")]
+    [InlineData(-1048575, "0;'-'", "- KB")]
+    [InlineData(-1048575, "0;-0", "-1 MB")]
     public void PromotesTheUnitWhenTheValueRoundsUpToIt(double bytes, string? format, string expected) =>
         Assert.Equal(expected, ByteSize.FromBytes(bytes).ToString(format));
 

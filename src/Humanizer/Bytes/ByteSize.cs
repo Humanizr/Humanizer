@@ -507,8 +507,11 @@ public struct ByteSize(double byteSize) :
         return Math.Abs(value) is >= BytesInKilobyte - 1 and < BytesInKilobyte &&
             !format.Contains('%') &&
             !format.Contains('‰') &&
+            !(IsStandardNumericFormat(format) && format[0] is 'P' or 'p') &&
             TryGetDisplayedCount(value, format, provider, out var displayed) &&
-            Math.Abs(displayed) >= BytesInKilobyte
+            Math.Abs(displayed) >= BytesInKilobyte &&
+            // A section with only literal text shows the same output for every value.
+            value.ToString(format, provider) != (value / 2).ToString(format, provider)
             ? FromBytes(Math.Sign(value) * (Bytes / value) * BytesInKilobyte)
             : this;
     }
