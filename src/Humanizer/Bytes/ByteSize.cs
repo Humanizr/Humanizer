@@ -493,10 +493,24 @@ public struct ByteSize(double byteSize) :
             provider = LocaleNumberFormattingOverrides.GetFormattingNumberFormat(culture);
         }
 
+        var size = PromoteRoundedUnit("0.##", provider);
         return string.Concat(
-            LargestWholeNumberValue.ToString("0.##", provider),
+            size.LargestWholeNumberValue.ToString("0.##", provider),
             " ",
-            GetLargestWholeNumberSymbol(culture));
+            size.GetLargestWholeNumberSymbol(culture));
+    }
+
+    // 1023.999 KB is displayed as "1 MB" instead of "1024 KB".
+    readonly ByteSize PromoteRoundedUnit(string format, IFormatProvider provider)
+    {
+        var value = LargestWholeNumberValue;
+        return Math.Abs(value) is >= BytesInKilobyte - 1 and < BytesInKilobyte &&
+            !format.Contains('%') &&
+            !format.Contains('‰') &&
+            TryGetDisplayedCount(value, format, provider, out var displayed) &&
+            Math.Abs(displayed) >= BytesInKilobyte
+            ? FromBytes(Math.Sign(value) * (Bytes / value) * BytesInKilobyte)
+            : this;
     }
 
     public readonly string ToString(string? format) =>
@@ -620,7 +634,8 @@ public struct ByteSize(double byteSize) :
             return output(Bits);
         }
 
-        var formattedLargeWholeNumberValue = LargestWholeNumberValue.ToString(format, provider);
+        var size = PromoteRoundedUnit(format, provider);
+        var formattedLargeWholeNumberValue = size.LargestWholeNumberValue.ToString(format, provider);
 
         formattedLargeWholeNumberValue = formattedLargeWholeNumberValue.Equals(string.Empty)
             ? "0"
@@ -629,7 +644,7 @@ public struct ByteSize(double byteSize) :
         return string.Concat(
             formattedLargeWholeNumberValue,
             " ",
-            toSymbol ? GetLargestWholeNumberSymbol(culture) : GetLargestWholeNumberFullWord(culture));
+            toSymbol ? size.GetLargestWholeNumberSymbol(culture) : size.GetLargestWholeNumberFullWord(culture));
     }
 
     /// <summary>
