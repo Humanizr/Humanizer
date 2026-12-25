@@ -735,6 +735,15 @@ public class ByteSizeUnitSystemTests
         Assert.Throws<ArgumentOutOfRangeException>(() => ByteSize.TryParseWithUnitSystem("1 B", (ByteSizeUnitSystem)99, out _));
     }
 
+    [Theory]
+    [InlineData(ByteSizeUnitSystem.DecimalSi)]
+    [InlineData(ByteSizeUnitSystem.BinaryIec)]
+    public void RejectsFractionalBitsThatRoundToIntegers(ByteSizeUnitSystem unitSystem)
+    {
+        Assert.False(ByteSize.TryParseWithUnitSystem("1e-30 b", unitSystem, CultureInfo.InvariantCulture, out _));
+        Assert.False(ByteSize.TryParseWithUnitSystem("9223372036854775807.00000000001 b", unitSystem, CultureInfo.InvariantCulture, out _));
+    }
+
     [Fact]
     public void ParsesExactBitRange()
     {
