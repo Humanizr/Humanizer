@@ -51,7 +51,7 @@ internal class PrefixedTensScaleWordsToNumberConverter(PrefixedTensScaleWordsToN
 
         var value = default(long);
         if (long.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out parsedValue) ||
-            TryParseCardinal(normalized, out value))
+            TryParseCardinal(normalized, negative, out value))
         {
             if (parsedValue == default && value != default)
             {
@@ -78,7 +78,7 @@ internal class PrefixedTensScaleWordsToNumberConverter(PrefixedTensScaleWordsToN
     /// <param name="word">The normalized phrase to parse.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string word, out long value)
+    bool TryParseCardinal(string word, bool negative, out long value)
     {
         if (string.IsNullOrEmpty(word))
         {
@@ -92,7 +92,8 @@ internal class PrefixedTensScaleWordsToNumberConverter(PrefixedTensScaleWordsToN
         }
 
         var remainingWork = (long)word.Length * 32L;
-        return TryParseCardinal(word.AsSpan(), 0, ref remainingWork, out value);
+        return TryParseCardinal(word.AsSpan(), 0, ref remainingWork, out value) &&
+            (negative || value != long.MinValue);
     }
 
     /// <summary>
@@ -193,7 +194,10 @@ internal class PrefixedTensScaleWordsToNumberConverter(PrefixedTensScaleWordsToN
 
             try
             {
-                value = checked(scaledValue + remainder);
+                // At the top level, let the magnitude of long.MinValue wrap; negation leaves it unchanged.
+                value = depth == 0 && unchecked(scaledValue + remainder) == long.MinValue
+                    ? long.MinValue
+                    : checked(scaledValue + remainder);
                 return true;
             }
             catch (OverflowException)

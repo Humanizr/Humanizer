@@ -66,7 +66,7 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
         }
 
         if (profile.OrdinalMap.TryGetValue(normalized, out var value) ||
-            TryParsePhraseWithinRange(normalized, out value, out unrecognizedWord))
+            TryParsePhraseWithinRange(normalized, negative, out value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
@@ -82,11 +82,11 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
         return false;
     }
 
-    bool TryParsePhraseWithinRange(string words, out long value, out string? unrecognizedWord)
+    bool TryParsePhraseWithinRange(string words, bool negative, out long value, out string? unrecognizedWord)
     {
         try
         {
-            return TryParsePhrase(words, out value, out unrecognizedWord);
+            return TryParsePhrase(words, negative, out value, out unrecognizedWord);
         }
         catch (OverflowException)
         {
@@ -100,10 +100,11 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
     /// Parses a tokenized phrase where scales and hundreds may appear as standalone words.
     /// </summary>
     /// <param name="words">The normalized phrase to parse.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the first token that could not be parsed.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParsePhrase(string words, out long value, out string? unrecognizedWord)
+    bool TryParsePhrase(string words, bool negative, out long value, out string? unrecognizedWord)
     {
         if (!words.Contains(' '))
         {
@@ -133,7 +134,7 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
 
             if (tokenValue >= 1000)
             {
-                total = checked(total + checked((current == 0 ? 1 : current) * tokenValue));
+                total = AddWithinRange(total, checked((current == 0 ? 1 : current) * tokenValue), negative);
                 current = 0;
             }
             else if (tokenValue == 100)
@@ -146,8 +147,17 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
             }
         }
 
-        value = checked(total + current);
+        value = AddWithinRange(total, current, negative);
         return true;
+    }
+
+    // Represents the magnitude of long.MinValue as long.MinValue, which negation leaves unchanged.
+    static long AddWithinRange(long total, long value, bool negative)
+    {
+        var magnitude = unchecked((ulong)total) + (ulong)value;
+        return negative && magnitude == (ulong)long.MaxValue + 1
+            ? long.MinValue
+            : checked((long)magnitude);
     }
 
     /// <summary>
