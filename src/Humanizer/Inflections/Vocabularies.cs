@@ -108,6 +108,11 @@ public static class Vocabularies
         "zirconium",
     ];
 
+    const string NounsTakingEs =
+        "abacus|airbus|alias|apparatus|atlas|bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
+        "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+
     internal static Vocabulary BuildDefault()
     {
         var _default = new Vocabulary(buildingDefault: true);
@@ -116,7 +121,7 @@ public static class Vocabularies
         _default.AddPlural("s$", "s");
         _default.AddPlural("(ax|test)is$", "$1es");
         _default.AddPlural("(vir|alumn|fung|cact|foc|radi|stimul|syllab|nucle)us$", "$1i");
-        _default.AddPlural("(alias|bias|iris|status|campus|apparatus|virus|walrus|trellis|octopus|hippopotamus)$", "$1es");
+        _default.AddPlural($"({NounsTakingEs})$", "$1es");
         _default.AddPlural("(buffal|tomat|volcan|ech|embarg|her|mosquit|potat|torped|vet)o$", "$1oes");
         _default.AddPlural("([dti])um$", "$1a");
         _default.AddPlural("sis$", "ses");
@@ -153,7 +158,8 @@ public static class Vocabularies
         _default.AddSingular("((?<![a-z])ax|(?-i:(?<=[A-Za-z])Ax)|cris|test)es$", "$1is");
         _default.AddSingular("(octop|vir|alumn|fung|cact|foc|hippopotam|radi|stimul|syllab|nucle)i$", "$1us");
         _default.AddSingular("(octop)odes$", "$1us");
-        _default.AddSingular("(alias|bias|iris|status|campus|apparatus|virus|walrus|trellis|octopus|hippopotamus)es$", "$1");
+        _default.AddSingular("(alumn|cact|foc|fung|nucle|radi|stimul|syllab)uses$", "$1us");
+        _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
         _default.AddSingular("(matr|d)ices$", "$1ix");
         _default.AddSingular("(spand)ices$", "$1ex");

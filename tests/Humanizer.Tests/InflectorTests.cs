@@ -149,6 +149,44 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("bonus", "bonuses")]
+    [InlineData("Bonus", "Bonuses")]
+    [InlineData("BONUS", "BONUSES")]
+    [InlineData("gas", "gases")]
+    [InlineData("natural gas", "natural gases")]
+    [InlineData("canvas", "canvases")]
+    [InlineData("atlas", "atlases")]
+    [InlineData("census", "censuses")]
+    [InlineData("circus", "circuses")]
+    [InlineData("genius", "geniuses")]
+    [InlineData("surplus", "surpluses")]
+    [InlineData("minibus", "minibuses")]
+    [InlineData("thesaurus", "thesauruses")]
+    [InlineData("pelvis", "pelvises")]
+    [InlineData("rhinoceros", "rhinoceroses")]
+    public void InflectsRegularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("cactuses", "cactus")]
+    [InlineData("focuses", "focus")]
+    [InlineData("stimuluses", "stimulus")]
+    [InlineData("menus", "menu")]
+    [InlineData("gurus", "guru")]
+    [InlineData("yogas", "yoga")]
+    [InlineData("pizzas", "pizza")]
+    [InlineData("taxis", "taxi")]
+    public void SingularizeWordsEndingInVowelAndS(string plural, string singular) =>
+        Assert.Equal(singular, plural.Singularize());
+
+    [Theory]
     [InlineData("tires", "tires")]
     [InlineData("body", "bodies")]
     [InlineData("traxxas", "traxxas")]
