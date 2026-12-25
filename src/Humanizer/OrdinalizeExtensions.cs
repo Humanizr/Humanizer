@@ -485,8 +485,7 @@ public static class OrdinalizeExtensions
                 continue;
             }
 
-            builder ??= new System.Text.StringBuilder(numberString.Length);
-            builder.Append(numberString, 0, i);
+            builder ??= new System.Text.StringBuilder(numberString, 0, i, numberString.Length);
         }
 
         return builder?.ToString() ?? numberString;
