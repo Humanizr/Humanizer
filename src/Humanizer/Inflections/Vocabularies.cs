@@ -142,6 +142,8 @@ public static class Vocabularies
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
         _default.AddSingular("([dti])a$", "$1um");
+        _default.AddSingular("(?<![a-z])(agenda|armada|beta|cicada|coda|delta|eta|fiesta|iota|pagoda|panda|pasta|quota|rota|siesta|soda|sonata|theta|veranda|vista|zeta)$", "$1");
+        _default.AddSingular("(cafeteria|cantata|encyclopa?edia|gardenia|magnolia|mania|militia|pizzeria|regatta|toccata|topia|vendetta)$", "$1");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
         _default.AddSingular("(him|her|it|my|one)selves$", "$1self");

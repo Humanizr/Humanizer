@@ -212,4 +212,11 @@ public class ToQuantityTests
 
     internal static StringComparer GetStringComparer(CultureInfo culture) =>
         StringComparer.Create(culture, false);
+
+    [Theory]
+    [InlineData("quota", 1, "1 quota")]
+    [InlineData("quota", 2, "2 quotas")]
+    [InlineData("quotas", 1, "1 quota")]
+    public void ToQuantityKeepsSingularNounsEndingInA(string word, int quantity, string expected) =>
+        Assert.Equal(expected, word.ToQuantity(quantity));
 }
