@@ -313,6 +313,44 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("quota", "quotas")]
+    [InlineData("Quota", "Quotas")]
+    [InlineData("QUOTA", "QUOTAS")]
+    [InlineData("panda", "pandas")]
+    [InlineData("red panda", "red pandas")]
+    [InlineData("agenda", "agendas")]
+    [InlineData("pasta", "pastas")]
+    [InlineData("soda", "sodas")]
+    [InlineData("beta", "betas")]
+    [InlineData("delta", "deltas")]
+    [InlineData("encyclopedia", "encyclopedias")]
+    [InlineData("encyclopaedia", "encyclopaedias")]
+    [InlineData("cafeteria", "cafeterias")]
+    [InlineData("militia", "militias")]
+    public void InflectsSingularNounsEndingInDaTaAndIa(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("data", "datum")]
+    [InlineData("media", "medium")]
+    [InlineData("addenda", "addendum")]
+    [InlineData("bacteria", "bacterium")]
+    [InlineData("strata", "stratum")]
+    [InlineData("errata", "erratum")]
+    public void SingularizeKeepsLatinPlurals(string plural, string singular)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("spandices", "spandex")]
     [InlineData("Spandices", "Spandex")]
     [InlineData("SPANDICES", "SPANDEX")]
