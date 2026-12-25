@@ -1443,12 +1443,22 @@ public struct ByteSize(double byteSize) :
                 }
                 else
                 {
+                    if (!IsSupportedUnitValue(number, 1))
+                    {
+                        return false;
+                    }
+
                     result = FromBytes(number);
                 }
 
                 break;
 
             case KilobyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInKilobyte))
+                {
+                    return false;
+                }
+
                 result = FromKilobytes(number);
                 break;
 
@@ -1462,6 +1472,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case MegabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInMegabyte))
+                {
+                    return false;
+                }
+
                 result = FromMegabytes(number);
                 break;
 
@@ -1475,6 +1490,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case GigabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInGigabyte))
+                {
+                    return false;
+                }
+
                 result = FromGigabytes(number);
                 break;
 
@@ -1488,6 +1508,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case TerabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInTerabyte))
+                {
+                    return false;
+                }
+
                 result = FromTerabytes(number);
                 break;
 
