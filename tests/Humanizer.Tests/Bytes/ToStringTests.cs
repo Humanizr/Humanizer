@@ -23,6 +23,34 @@
 [UseCulture("en")]
 public class ToStringTests
 {
+    [Theory]
+    [InlineData(1048575, null, "1 MB")]
+    [InlineData(-1048575, null, "-1 MB")]
+    [InlineData(1073741823, null, "1 GB")]
+    [InlineData(1023.999, null, "1 KB")]
+    [InlineData(1047552, null, "1023 KB")]
+    [InlineData(1048166.4, "0", "1 MB")]
+    [InlineData(1048166.4, "0.0", "1023.6 KB")]
+    [InlineData(1048166.4, "#,##0", "1 MB")]
+    [InlineData(1048575, "0.#####", "1023.99902 KB")]
+    [InlineData(1048575, "KB", "1024 KB")]
+    [InlineData(1047552, "P0", "102,300% KB")]
+    [InlineData(-1048575, "0;'-'", "- KB")]
+    [InlineData(-1048575, "0;-0", "-1 MB")]
+    public void PromotesTheUnitWhenTheValueRoundsUpToIt(double bytes, string? format, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(bytes).ToString(format));
+
+    [Fact]
+    public void PromotesTheUnitInEveryDefaultFormat()
+    {
+        var size = ByteSize.FromBytes(1048575);
+
+        Assert.Equal("1 MB", size.ToString());
+        Assert.Equal("1 MB", size.Humanize());
+        Assert.Equal("1 megabyte", size.ToFullWords());
+        Assert.Equal("KB", size.LargestWholeNumberSymbol);
+    }
+
     [Fact]
     public void ReturnsLargestMetricSuffix() =>
         Assert.Equal("10.5 KB", ByteSize.FromKilobytes(10.5).ToString());
