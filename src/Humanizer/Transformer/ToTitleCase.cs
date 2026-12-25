@@ -6,7 +6,10 @@ partial class ToTitleCase : ICulturedStringTransformer
         Transform(input, CultureInfo.CurrentCulture);
 
     // Apostrophes, the Catalan middle dot, Armenian intonation marks and format characters join letters but never start or end a word.
-    private const string WordPart = $@"(?:[\w\p{{M}}]|{SupplementaryLetter})*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{{Cf}}]+(?:[\w\p{{M}}]|{SupplementaryLetter})+)*";
+    private const string WordPart = $@"{WordCharacter}*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{{Cf}}]+{WordCharacter}+)*";
+
+    // \uDB40 starts the supplementary variation selectors.
+    private const string WordCharacter = $@"(?:[\w\p{{M}}]|{SupplementaryLetter}|\uDB40[\uDC00-\uDFFF])";
 
     // \w never matches surrogates. These ranges leave out the emoji planes.
     private const string SupplementaryLetter = @"[\uD800-\uD83B\uD840-\uD888][\uDC00-\uDFFF]";

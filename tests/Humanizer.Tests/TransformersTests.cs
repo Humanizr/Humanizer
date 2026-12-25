@@ -43,6 +43,7 @@ public class TransformersTests
     [InlineData("d'aujourd’hui", "D'aujourd’hui")]
     [InlineData("l'a\u093Ebc", "L'a\u093Ebc")]
     [InlineData("a\U00010428b", "A\U00010428b")]
+    [InlineData("a\U000E0100b", "A\U000E0100b")]
     [InlineData("\U00020000a b", "\U00020000a B")]
     public void TransformToTitleCaseKeepsMarksInsideWords(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
