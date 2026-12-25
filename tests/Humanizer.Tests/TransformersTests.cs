@@ -40,6 +40,10 @@ public class TransformersTests
     [InlineData("cafe\u0301 ole\u0301", "Cafe\u0301 Ole\u0301")]
     [InlineData("soft\u00ADhyphen", "Soft\u00ADhyphen")]
     [InlineData("élan’s end", "Élan’s End")]
+    [InlineData("d'aujourd’hui", "D'aujourd’hui")]
+    [InlineData("l'a\u093Ebc", "L'a\u093Ebc")]
+    [InlineData("a\U00010428b", "A\U00010428b")]
+    [InlineData("\U00020000a b", "\U00020000a B")]
     public void TransformToTitleCaseKeepsMarksInsideWords(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
 
