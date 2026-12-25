@@ -52,7 +52,7 @@ public static class WordsToNumberExtension
     /// This is the recommended method when the input may be invalid.
     /// </remarks>
     public static bool TryToNumber(this string words, out long parsedNumber, CultureInfo culture)
-        => Configurator.GetWordsToNumberConverter(culture).TryConvert(words, out parsedNumber);
+        => words.TryToNumber(out parsedNumber, culture, out _);
 
     /// <summary>
     /// Attempts to convert a spelled-out number string to its numeric representation and reports the
@@ -77,6 +77,16 @@ public static class WordsToNumberExtension
     /// first token that could not be recognized.
     /// </remarks>
     public static bool TryToNumber(this string words, out long parsedNumber, CultureInfo culture, out string? unrecognizedWord)
-        => Configurator.GetWordsToNumberConverter(culture).TryConvert(words, out parsedNumber, out unrecognizedWord);
+    {
+        // Converters throw for blank input because Convert has no other way to report it.
+        if (words is not null && string.IsNullOrWhiteSpace(words))
+        {
+            parsedNumber = default;
+            unrecognizedWord = words;
+            return false;
+        }
+
+        return Configurator.GetWordsToNumberConverter(culture).TryConvert(words!, out parsedNumber, out unrecognizedWord);
+    }
 
 }

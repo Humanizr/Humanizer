@@ -5,6 +5,25 @@ namespace Humanizer.Tests;
 [UseCulture("en-US")]
 public class WordsToNumberTests_US
 {
+    [Theory]
+    [InlineData("en", "")]
+    [InlineData("en", " ")]
+    [InlineData("de", "\t")]
+    [InlineData("fr", "  ")]
+    [InlineData("ja", "\u3000")]
+    [InlineData("cy", " ")]
+    public void TryToNumberReturnsFalseForBlankInput(string cultureName, string words)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.False(words.TryToNumber(out var number, culture));
+        Assert.Equal(0, number);
+        Assert.False(words.TryToNumber(out number, culture, out var unrecognizedWord));
+        Assert.Equal(0, number);
+        Assert.Equal(words, unrecognizedWord);
+        Assert.Throws<ArgumentException>(() => words.ToNumber(culture));
+    }
+
     [Fact]
     public void SupportsLongRangeValues_US()
     {
