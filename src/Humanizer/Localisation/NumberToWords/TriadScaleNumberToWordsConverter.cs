@@ -201,6 +201,10 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
             if (!string.IsNullOrEmpty(scale.OrdinalCompactionMatch))
             {
                 words = words.Replace(scale.OrdinalCompactionMatch, scale.OrdinalCompactionReplacement);
+                if (scale.CountUsesFinalAccent)
+                {
+                    words = DropCountFinalAccent(words, scale.OrdinalCompactionReplacement);
+                }
             }
 
             if (scale.RemoveLeadingOneOnExactOrdinal && (ulong)number == scale.Value)
@@ -224,6 +228,23 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
     }
 
     /// <summary>
+    /// Restores the plain unit word where compaction joined an accented count to its scale: the
+    /// accent marks a word-final stress, so "centotré milioni" becomes "centotremilionesimo".
+    /// </summary>
+    string DropCountFinalAccent(string words, string joinedScale)
+    {
+        for (var unit = 1; unit < profile.UnitsFinalAccent.Length; unit++)
+        {
+            if (profile.UnitsFinalAccent[unit] != profile.UnitsMap[unit])
+            {
+                words = words.Replace(profile.UnitsFinalAccent[unit] + joinedScale, profile.UnitsMap[unit] + joinedScale);
+            }
+        }
+
+        return words;
+    }
+
+    /// <summary>
     /// Converts a single triad.
     /// </summary>
     string ConvertTriad(int number, bool thisIsLastSet)
@@ -244,7 +265,11 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
 
         if (tensAndUnits <= 9)
         {
-            words += profile.UnitsMap[tensAndUnits];
+            // A unit after a hundreds word ends a compound ("centotré"), so it takes the same
+            // final accent as one after a tens word ("ventitré").
+            words += thisIsLastSet && hundreds > 0 && units == 3
+                ? profile.UnitsFinalAccent[units]
+                : profile.UnitsMap[units];
         }
         else if (tensAndUnits <= 19)
         {
