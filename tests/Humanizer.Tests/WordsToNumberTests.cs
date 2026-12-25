@@ -2040,6 +2040,7 @@ public class WordsToNumberTests_BareAffixes
     [InlineData("zh-Hans", "负第", "负第")]
     [InlineData("zh-Hans", " 负 第 ", "负 第")]
     [InlineData("zh-Hant", "负", "负")]
+    [InlineData("zh-Hant", "負", "負")]
     [InlineData("zh-Hant", "第", "第")]
     [InlineData("ja", "マイナス", "マイナス")]
     [InlineData("ko", "마이너스", "마이너스")]

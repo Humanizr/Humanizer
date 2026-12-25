@@ -278,7 +278,7 @@ surfaces:
     words:
       engine: 'east-asian-grouped'
       zeroWord: '零'
-      negativePrefix: '负 '
+      negativePrefix: '負 '
       ordinalPrefix: '第 '
       digitWords:
         - '零'
@@ -296,8 +296,8 @@ surfaces:
         2: '百'
         3: '千'
       largeUnits:
-        1: '万'
-        2: '亿'
+        1: '萬'
+        2: '億'
         3: '兆'
         4: '京'
       omitOneBeforeTen: true
@@ -311,6 +311,7 @@ surfaces:
       decimalMarker: '點'
       engine: 'east-asian-positional'
       negativePrefixes:
+        - '負'
         - '负'
       ordinalPrefix: '第'
       digits:
@@ -329,7 +330,9 @@ surfaces:
         '百': 100
         '千': 1000
       largeUnits:
+        '萬': 10000
         '万': 10000
+        '億': 100000000
         '亿': 100000000
         '兆': 1000000000000
         '京': 10000000000000000

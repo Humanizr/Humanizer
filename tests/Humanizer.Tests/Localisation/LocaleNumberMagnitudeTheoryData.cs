@@ -197,7 +197,7 @@ public static class LocaleNumberMagnitudeTheoryData
         { "zh-Hans", 1001L, "一千零一" },
         { "zh-Hans", 1000001L, "一百万零一" },
         { "zh-Hant", 1001L, "一千零一" },
-        { "zh-Hant", 1000001L, "一百万零一" },
+        { "zh-Hant", 1000001L, "一百萬零一" },
         { "zu-ZA", 1001L, "kanye inkulungwane kanye" },
         { "zu-ZA", 1000001L, "kanye isigidi kanye" },
 
@@ -579,8 +579,8 @@ public static class LocaleNumberMagnitudeTheoryData
         { "zh-CN", 6067823149088L, "六兆零六百七十八亿二千三百一十四万九千零八十八" },
         { "zh-Hans", 1001000001L, "十亿零一百万零一" },
         { "zh-Hans", 4325010007018L, "四兆三千二百五十亿一千万七千零一十八" },
-        { "zh-Hant", 1001000001L, "十亿零一百万零一" },
-        { "zh-Hant", 4325010007018L, "四兆三千二百五十亿一千万七千零一十八" },
+        { "zh-Hant", 1001000001L, "十億零一百萬零一" },
+        { "zh-Hant", 4325010007018L, "四兆三千二百五十億一千萬七千零一十八" },
         { "zu-ZA", 1001000001L, "kanye ibhiliyoni kanye isigidi kanye" },
         { "zu-ZA", 4325010007018L, "kune itriliyoni kuthathu ikhulu na amashumi amabili kuhlanu ibhiliyoni ishumi isigidi isikhombisa inkulungwane ishumi nesishiyagalombili" },
 
