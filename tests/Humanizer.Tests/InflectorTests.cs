@@ -211,6 +211,55 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("calorie", "calories")]
+    [InlineData("Calorie", "Calories")]
+    [InlineData("CALORIE", "CALORIES")]
+    [InlineData("kilocalorie", "kilocalories")]
+    [InlineData("pie", "pies")]
+    [InlineData("magpie", "magpies")]
+    [InlineData("lie", "lies")]
+    [InlineData("necktie", "neckties")]
+    [InlineData("selfie", "selfies")]
+    [InlineData("hoodie", "hoodies")]
+    [InlineData("brownie", "brownies")]
+    [InlineData("birdie", "birdies")]
+    [InlineData("genie", "genies")]
+    [InlineData("prairie", "prairies")]
+    [InlineData("ache", "aches")]
+    [InlineData("headache", "headaches")]
+    [InlineData("niche", "niches")]
+    [InlineData("moustache", "moustaches")]
+    [InlineData("avalanche", "avalanches")]
+    [InlineData("canoe", "canoes")]
+    [InlineData("oboe", "oboes")]
+    [InlineData("tiptoe", "tiptoes")]
+    public void InflectsNounsEndingInIeCheAndOe(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("flies", "fly")]
+    [InlineData("families", "family")]
+    [InlineData("copies", "copy")]
+    [InlineData("chippies", "chippy")]
+    [InlineData("bodies", "body")]
+    [InlineData("progenies", "progeny")]
+    [InlineData("navies", "navy")]
+    [InlineData("beaches", "beach")]
+    [InlineData("coaches", "coach")]
+    [InlineData("spinaches", "spinach")]
+    [InlineData("volcanoes", "volcano")]
+    [InlineData("hoboes", "hobo")]
+    public void SingularizeKeepsRegularIesChesAndOesWords(string plural, string singular) =>
+        Assert.Equal(singular, plural.Singularize());
+
+    [Theory]
     [InlineData("arrives", "arrive")]
     [InlineData("drives", "drive")]
     [InlineData("curves", "curve")]

@@ -168,7 +168,10 @@ public static class Vocabularies
         _default.AddSingular("(buz|blit|walt)zes$", "$1z");
         _default.AddSingular("(alumn|alg|larv|vertebr)ae$", "$1a");
         _default.AddSingular("(criteri|phenomen)a$", "$1on");
-        _default.AddSingular("([b|r|c]ook|room|smooth)ies$", "$1ie");
+        _default.AddSingular("([b|r|c]ook|room|smooth|brown|calor|coter|hood|junk|magp|menager|neckt|newb|pix|prair|rever|self|sort|talk|vegg)ies$", "$1ie");
+        _default.AddSingular("(?<![a-z])(aunt|bean|bird|bowt|budg|coll|cut|d|food|freeb|gen|goal|group|hipp|l|p|sweet|tech|v)ies$", "$1ie");
+        _default.AddSingular("(?<![a-z])(ache|canoe|oboe)s$", "$1");
+        _default.AddSingular("((back|belly|ear|head|heart|stomach|tooth)ache|avalanche|cliche|cr[eè]che|moustache|mustache|niche|psyche|quiche|tiptoe)s$", "$1");
 
         _default.AddIrregular("person", "people");
         _default.AddIrregular("man", "men");
