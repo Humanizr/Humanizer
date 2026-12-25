@@ -279,6 +279,29 @@ public class InflectorTests
         Assert.Equal(expected, plural.Singularize());
 
     [Theory]
+    [InlineData("stomach", "stomachs")]
+    [InlineData("monarch", "monarchs")]
+    [InlineData("Patriarch", "Patriarchs")]
+    [InlineData("EPOCH", "EPOCHS")]
+    [InlineData("eunuch", "eunuchs")]
+    [InlineData("loch", "lochs")]
+    [InlineData("tech", "techs")]
+    [InlineData("biotech", "biotechs")]
+    [InlineData("mongoose", "mongooses")]
+    [InlineData("arch", "arches")]
+    [InlineData("march", "marches")]
+    [InlineData("branch", "branches")]
+    public void InflectsNounsWithRegularPlurals(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("octopuses", "octopus")]
     [InlineData("octopi", "octopus")]
     [InlineData("octopodes", "octopus")]
