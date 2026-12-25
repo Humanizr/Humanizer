@@ -2,6 +2,13 @@
 public class ToQuantityTests
 {
     [Theory]
+    [InlineData("bonus", 1, "1 bonus")]
+    [InlineData("bonus", 2, "2 bonuses")]
+    [InlineData("gases", 1, "1 gas")]
+    public void ToQuantityKeepsTheFinalSOfSingularNouns(string word, int quantity, string expected) =>
+        Assert.Equal(expected, word.ToQuantity(quantity));
+
+    [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
     [InlineData("case", -1, "-1 case")]
