@@ -201,6 +201,10 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
             if (!string.IsNullOrEmpty(scale.OrdinalCompactionMatch))
             {
                 words = words.Replace(scale.OrdinalCompactionMatch, scale.OrdinalCompactionReplacement);
+                if (scale.CountUsesFinalAccent)
+                {
+                    words = DropCountFinalAccent(words, scale.OrdinalCompactionReplacement);
+                }
             }
 
             if (scale.RemoveLeadingOneOnExactOrdinal && (ulong)number == scale.Value)
@@ -221,6 +225,23 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
         return string.IsNullOrEmpty(exactOrdinalSuffix)
             ? words
             : words + exactOrdinalSuffix;
+    }
+
+    /// <summary>
+    /// Restores the plain unit word where compaction joined an accented count to its scale: the
+    /// accent marks a word-final stress, so "centotré milioni" becomes "centotremilionesimo".
+    /// </summary>
+    string DropCountFinalAccent(string words, string joinedScale)
+    {
+        for (var unit = 1; unit < profile.UnitsFinalAccent.Length; unit++)
+        {
+            if (profile.UnitsFinalAccent[unit] != profile.UnitsMap[unit])
+            {
+                words = words.Replace(profile.UnitsFinalAccent[unit] + joinedScale, profile.UnitsMap[unit] + joinedScale);
+            }
+        }
+
+        return words;
     }
 
     /// <summary>
