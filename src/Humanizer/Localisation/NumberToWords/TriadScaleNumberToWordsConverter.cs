@@ -138,7 +138,7 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
         }
 
         words = words[..^1];
-        words = ApplyOrdinalVowelRestoration(words, (int)(magnitude % 10));
+        words = ApplyOrdinalVowelRestoration(words, (int)(magnitude % 100));
         words = ApplyExactScaleOrdinalTransforms(words, magnitude);
         words += profile.CommonOrdinalStem + GetOrdinalGenderSuffix(gender);
         return number < 0 ? profile.MinusWord + " " + words : words;
@@ -172,10 +172,10 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
         gender == GrammaticalGender.Feminine ? profile.FeminineOrdinalSuffix : profile.MasculineOrdinalSuffix;
 
     /// <summary>
-    /// Restores the final vowel for specific ordinal units.
+    /// Restores the final vowel for specific ordinal units. Teens are single words that drop it.
     /// </summary>
-    string ApplyOrdinalVowelRestoration(string words, int lastUnit) =>
-        lastUnit switch
+    string ApplyOrdinalVowelRestoration(string words, int lastTwoDigits) =>
+        (lastTwoDigits is > 10 and < 20 ? 0 : lastTwoDigits % 10) switch
         {
             3 => words + profile.OrdinalUnit3RestoredVowel,
             6 => words + profile.OrdinalUnit6RestoredVowel,
