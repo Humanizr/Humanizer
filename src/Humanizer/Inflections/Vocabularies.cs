@@ -130,6 +130,7 @@ public static class Vocabularies
         _default.AddPlural("(hive)$", "$1s");
         _default.AddPlural("([^aeiouy]|qu)y$", "$1ies");
         _default.AddPlural("(x|ch|ss|sh)$", "$1es");
+        _default.AddPlural("(czech|epoch|eunuch|(?<![a-z])loch|(hier|matri|mon|olig|patri|tetr)arch|stomach|tech)$", "$1s");
         _default.AddPlural("(matr|vert|ind|d)(ix|ex)$", "$1ices");
         _default.AddPlural("(^[m|l])ouse$", "$1ice");
         _default.AddPlural("^(ox)$", "$1en");
@@ -182,6 +183,7 @@ public static class Vocabularies
         _default.AddIrregular("glove", "gloves");
         _default.AddIrregular("move", "moves");
         _default.AddIrregular("goose", "geese");
+        _default.AddIrregular("mongoose", "mongooses");
         _default.AddIrregular("wave", "waves");
         _default.AddIrregular("foot", "feet");
         _default.AddIrregular("tooth", "teeth");
