@@ -391,7 +391,7 @@ surfaces:
           singular: 'un miliardo '
           plural: 'miliardi'
           countToScaleJoiner: ' '
-          countUsesFinalAccent: false
+          countUsesFinalAccent: true
           appendTrailingSpace: true
           ordinalCompactionMatch: ' miliard'
           ordinalCompactionReplacement: 'miliard'

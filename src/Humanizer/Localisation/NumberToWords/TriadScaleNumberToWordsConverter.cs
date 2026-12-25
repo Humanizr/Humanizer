@@ -244,7 +244,11 @@ class TriadScaleNumberToWordsConverter(TriadScaleNumberToWordsConverter.Profile 
 
         if (tensAndUnits <= 9)
         {
-            words += profile.UnitsMap[tensAndUnits];
+            // A unit after a hundreds word ends a compound ("centotré"), so it takes the same
+            // final accent as one after a tens word ("ventitré").
+            words += thisIsLastSet && hundreds > 0 && units == 3
+                ? profile.UnitsFinalAccent[units]
+                : profile.UnitsMap[units];
         }
         else if (tensAndUnits <= 19)
         {
