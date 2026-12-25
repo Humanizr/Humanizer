@@ -218,6 +218,7 @@ public class InflectorTests
     [InlineData("yeoman", "yeomen")]
     [InlineData("ironman", "ironmen")]
     [InlineData("triggerman", "triggermen")]
+    [InlineData("tenorman", "tenormen")]
     public void PluralizeCompoundsOfMan(string singular, string plural) =>
         Assert.Equal(plural, singular.Pluralize());
 
