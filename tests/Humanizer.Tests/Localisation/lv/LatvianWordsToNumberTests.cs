@@ -1,0 +1,26 @@
+namespace Humanizer.Tests.Localisation.lv;
+
+[UseCulture("lv")]
+public class LatvianWordsToNumberTests
+{
+    [Theory]
+    [InlineData("nulle", 0)]
+    [InlineData("miljards", 1_000_000_000)]
+    [InlineData("divi miljardi", 2_000_000_000)]
+    [InlineData("minus pieci", -5)]
+    [InlineData("mīnus pieci", -5)]
+    public void ToNumber(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData(1_000_000_001)]
+    [InlineData(21_000_000_000)]
+    [InlineData(345_678_901_234)]
+    [InlineData(2_003_004_005_006)]
+    [InlineData(long.MaxValue)]
+    public void ToNumberReadsWhatToWordsWrites(long number)
+    {
+        Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
+        Assert.Equal(-number, (-number).ToWords().ToNumber(CultureInfo.CurrentCulture));
+    }
+}
