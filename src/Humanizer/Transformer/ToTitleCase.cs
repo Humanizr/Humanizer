@@ -5,7 +5,16 @@ partial class ToTitleCase : ICulturedStringTransformer
     public string Transform(string input) =>
         Transform(input, CultureInfo.CurrentCulture);
 
-    private const string WordPattern = @"(\w|[^\u0000-\u007F])+'?\w*";
+    // Apostrophes, the Catalan middle dot, Armenian intonation marks and format characters join letters but never start or end a word.
+    private const string WordPart = $@"{WordCharacter}*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{{Cf}}]+{WordCharacter}+)*";
+
+    // \uDB40 starts the supplementary variation selectors.
+    private const string WordCharacter = $@"(?:[\w\p{{M}}]|{SupplementaryLetter}|\uDB40[\uDC00-\uDFFF])";
+
+    // \w never matches surrogates. These ranges leave out the emoji planes.
+    private const string SupplementaryLetter = @"[\uD800-\uD83B\uD840-\uD888][\uDC00-\uDFFF]";
+
+    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordPart})?";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(WordPattern)]
