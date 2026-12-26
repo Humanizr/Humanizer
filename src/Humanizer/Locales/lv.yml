@@ -97,6 +97,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mēneši'
+                    singular: 'mēnesis'
               provenance:
                 - 'cldr48'
             year:
@@ -107,6 +108,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'gadi'
+                    singular: 'gads'
 
               provenance:
                 - 'cldr48'

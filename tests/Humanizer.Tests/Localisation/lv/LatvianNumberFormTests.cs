@@ -21,4 +21,13 @@ public class LatvianNumberFormTests
     [InlineData(111, TimeUnit.Day, "111 dienas")]
     public void DurationUsesTheFormThatMatchesTheNumber(int count, TimeUnit unit, string expected) =>
         Assert.Equal(expected, Configurator.Formatters.ResolveForCulture(new("lv")).TimeSpanHumanize(unit, count));
+
+    [Theory]
+    [InlineData(21, TimeUnit.Day, "21 diena")]
+    [InlineData(147, TimeUnit.Week, "21 nedēļa")]
+    [InlineData(640, TimeUnit.Month, "21 mēnesis")]
+    [InlineData(7671, TimeUnit.Year, "21 gads")]
+    [InlineData(4019, TimeUnit.Year, "11 gadi")]
+    public void NominativeUsesTheFormThatMatchesTheNumber(int days, TimeUnit maxUnit, string expected) =>
+        Assert.Equal(expected, TimeSpan.FromDays(days).HumanizeWithCase(GrammaticalCase.Nominative, maxUnit: maxUnit));
 }
