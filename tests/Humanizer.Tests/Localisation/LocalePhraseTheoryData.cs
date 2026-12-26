@@ -2981,7 +2981,7 @@ static class LocalePhraseTheoryData
         { "lt", 19, TimeUnit.Millisecond, "19 milisekundžių" },
         { "lt", 21, TimeUnit.Millisecond, "21 milisekundė" },
         { "mt", 3, TimeUnit.Day, "3 jiem" },
-        { "mt", 3, TimeUnit.Hour, "3 siegħat" },
+        { "mt", 3, TimeUnit.Hour, "3 sigħat" },
         { "mt", 3, TimeUnit.Minute, "3 minuti" },
         { "mt", 3, TimeUnit.Second, "3 sekondi" },
         { "mt", 3, TimeUnit.Millisecond, "3 millisekondi" },
