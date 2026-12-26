@@ -445,14 +445,14 @@ surfaces:
             default: 'βδομάδες'
       month:
         single:
-          numeric: '1 μήνα'
+          numeric: '1 μήνας'
           words: 'ένας μήνας'
         multiple:
           forms:
             default: 'μήνες'
       year:
         single:
-          numeric: '1 χρόνο'
+          numeric: '1 χρόνος'
           words: 'ένα έτος'
         multiple:
           forms:
