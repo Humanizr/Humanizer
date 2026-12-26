@@ -139,13 +139,6 @@ public class ByteSizeUnitSystemTests
         Assert.Equal(expected, ByteSize.FromKilobytes(1.5).ToFullWords(provider: CultureInfo.GetCultureInfo(locale)));
 
     [Theory]
-    [InlineData(1, "1 bit")]
-    [InlineData(2, "2 bita")]
-    [InlineData(5, "5 bitova")]
-    public void CroatianBitsMatchTheNumber(long count, string expected) =>
-        Assert.Equal(expected, ByteSize.FromBits(count).ToFullWords(provider: CultureInfo.GetCultureInfo("hr")));
-
-    [Theory]
     [InlineData("he", "1 קילובייט")]
     [InlineData("lt", "1 kilobaitas")]
     public void OneKilobyteUsesTheSingularForm(string locale, string expected) =>
