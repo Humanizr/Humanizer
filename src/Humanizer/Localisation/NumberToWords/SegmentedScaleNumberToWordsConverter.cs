@@ -14,9 +14,12 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
 
     /// <inheritdoc/>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true) =>
-        Convert(number, gender == GrammaticalGender.Feminine
-            ? SegmentedScaleVariant.Pluralized
-            : null);
+        Convert(number, gender switch
+        {
+            GrammaticalGender.Feminine => SegmentedScaleVariant.Pluralized,
+            GrammaticalGender.Masculine => SegmentedScaleVariant.Masculine,
+            _ => null
+        });
 
     /// <inheritdoc/>
     public override string Convert(long number, WordForm wordForm, GrammaticalGender gender, bool addAnd = true) =>
@@ -134,9 +137,12 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
         SegmentedScaleVariant? terminalVariant = null)
     {
         var effectiveVariant = terminalVariant ?? variant;
-        var units = effectiveVariant == SegmentedScaleVariant.Pluralized
-            ? profile.UnitsPluralized
-            : profile.UnitsDefault;
+        var units = effectiveVariant switch
+        {
+            SegmentedScaleVariant.Pluralized => profile.UnitsPluralized,
+            SegmentedScaleVariant.Masculine => profile.UnitsMasculine,
+            _ => profile.UnitsDefault
+        };
         if (number < (ulong)units.Length)
         {
             return units[(int)number];
@@ -163,7 +169,7 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
             var count = number / scaleValue;
             var remainder = number % scaleValue;
             var scaleText = count == 1
-                ? scale.Singular
+                ? scale.GetSingular(terminalVariant)
                 : ConvertCore(count, scale.CountVariant) + " " + scale.Plural;
 
             if (remainder == 0)
@@ -211,9 +217,12 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
             return profile.ExactOneHundredWord;
         }
 
-        var hundredsMap = variant == SegmentedScaleVariant.Pluralized
-            ? profile.HundredsPluralized
-            : profile.HundredsDefault;
+        var hundredsMap = variant switch
+        {
+            SegmentedScaleVariant.Pluralized => profile.HundredsPluralized,
+            SegmentedScaleVariant.Masculine => profile.HundredsMasculine,
+            _ => profile.HundredsDefault
+        };
         var hundredsWord = hundredsMap[hundreds];
         if (remainder == 0)
         {
@@ -238,7 +247,9 @@ enum SegmentedScaleVariant
     /// <summary>Uses the default segment lexicon.</summary>
     Default,
     /// <summary>Uses the pluralized segment lexicon.</summary>
-    Pluralized
+    Pluralized,
+    /// <summary>Uses the masculine lexicon.</summary>
+    Masculine
 }
 
 /// <summary>
@@ -251,9 +262,11 @@ enum SegmentedScaleVariant
 /// <param name="exactOneHundredWord">The exact word for one hundred.</param>
 /// <param name="unitsDefault">The default unit lexicon.</param>
 /// <param name="unitsPluralized">The pluralized unit lexicon used by some segments.</param>
+/// <param name="unitsMasculine">The masculine unit lexicon.</param>
 /// <param name="tensMap">The tens lexicon.</param>
 /// <param name="hundredsDefault">The default hundred lexicon.</param>
 /// <param name="hundredsPluralized">The pluralized hundred lexicon.</param>
+/// <param name="hundredsMasculine">The masculine hundred lexicon.</param>
 /// <param name="scales">The descending scale rows used during decomposition.</param>
 /// <param name="maximumOrdinal">The largest ordinal value supported by the profile.</param>
 /// <param name="ordinalMap">Exact ordinal overrides keyed by value.</param>
@@ -265,9 +278,11 @@ sealed class SegmentedScaleNumberToWordsProfile(
     string exactOneHundredWord,
     string[] unitsDefault,
     string[] unitsPluralized,
+    string[] unitsMasculine,
     string[] tensMap,
     string[] hundredsDefault,
     string[] hundredsPluralized,
+    string[] hundredsMasculine,
     SegmentedScale[] scales,
     int maximumOrdinal,
     FrozenDictionary<int, string> ordinalMap)
@@ -286,12 +301,16 @@ sealed class SegmentedScaleNumberToWordsProfile(
     public string[] UnitsDefault { get; } = unitsDefault;
     /// <summary>Gets the pluralized unit lexicon used by certain segments.</summary>
     public string[] UnitsPluralized { get; } = unitsPluralized;
+    /// <summary>Gets the masculine unit lexicon.</summary>
+    public string[] UnitsMasculine { get; } = unitsMasculine;
     /// <summary>Gets the tens lexicon.</summary>
     public string[] TensMap { get; } = tensMap;
     /// <summary>Gets the default hundred lexicon.</summary>
     public string[] HundredsDefault { get; } = hundredsDefault;
     /// <summary>Gets the pluralized hundred lexicon.</summary>
     public string[] HundredsPluralized { get; } = hundredsPluralized;
+    /// <summary>Gets the masculine hundred lexicon.</summary>
+    public string[] HundredsMasculine { get; } = hundredsMasculine;
     /// <summary>Gets the descending scale rows used during decomposition.</summary>
     public SegmentedScale[] Scales { get; } = scales;
     /// <summary>Gets the largest ordinal value supported by the profile.</summary>
@@ -309,10 +328,24 @@ sealed class SegmentedScaleNumberToWordsProfile(
 /// <param name="CountVariant">The variant used when rendering the count.</param>
 /// <param name="SingularRemainderVariant">The variant used when a singular scale has a remainder.</param>
 /// <param name="PluralRemainderVariant">The variant used when a plural scale has a remainder.</param>
+/// <param name="SingularFeminine">The feminine singular scale name.</param>
+/// <param name="SingularMasculine">The masculine singular scale name.</param>
 readonly record struct SegmentedScale(
     long Value,
     string Singular,
     string Plural,
     SegmentedScaleVariant CountVariant,
     SegmentedScaleVariant SingularRemainderVariant,
-    SegmentedScaleVariant PluralRemainderVariant);
+    SegmentedScaleVariant PluralRemainderVariant,
+    string SingularFeminine,
+    string SingularMasculine)
+{
+    /// <summary>Gets the singular scale name that agrees with the requested gender.</summary>
+    public string GetSingular(SegmentedScaleVariant? variant) =>
+        variant switch
+        {
+            SegmentedScaleVariant.Pluralized => SingularFeminine,
+            SegmentedScaleVariant.Masculine => SingularMasculine,
+            _ => Singular
+        };
+}

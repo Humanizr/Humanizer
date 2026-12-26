@@ -764,9 +764,11 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "exactOneHundredWord", null, null, null, null, null, null),
                             Member("string-array", "unitsDefault", null, null, null, null, null, null),
                             Member("string-array", "unitsPluralized", null, null, null, null, null, null),
+                            Member("string-array", "unitsMasculine", null, null, null, null, null, null),
                             Member("string-array", "tensMap", null, null, null, null, null, null),
                             Member("string-array", "hundredsDefault", null, null, null, null, null, null),
                             Member("string-array", "hundredsPluralized", null, null, null, null, null, null),
+                            Member("string-array", "hundredsMasculine", null, null, null, null, null, null),
                             ScaleMember(
                                 "scales",
                                 "segmented-scale-array",

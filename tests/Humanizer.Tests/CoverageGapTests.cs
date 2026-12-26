@@ -2821,10 +2821,12 @@ public class CoverageGapTests
             "one hundred",
             units,
             pluralUnits,
+            units,
             tens,
             hundreds,
             pluralHundreds,
-            [new(1000, "thousand", "thousands", SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Default)],
+            hundreds,
+            [new(1000, "thousand", "thousands", SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Default, "thousand", "thousand")],
             100,
             new Dictionary<int, string>
             {

@@ -6,10 +6,18 @@ public class GreekNumberToWordsTests
     static readonly CultureInfo El = new("el");
 
     [Theory]
-    [InlineData(900, GrammaticalGender.Masculine, "εννιακόσια")]
+    [InlineData(900, GrammaticalGender.Masculine, "εννιακόσιοι")]
     [InlineData(900, GrammaticalGender.Feminine, "εννιακόσιες")]
     [InlineData(900, GrammaticalGender.Neuter, "εννιακόσια")]
-    [InlineData(1900, GrammaticalGender.Feminine, "χίλια εννιακόσιες")]
+    [InlineData(1900, GrammaticalGender.Feminine, "χίλιες εννιακόσιες")]
+    [InlineData(1900, GrammaticalGender.Masculine, "χίλιοι εννιακόσιοι")]
+    [InlineData(1900, GrammaticalGender.Neuter, "χίλια εννιακόσια")]
+    [InlineData(1, GrammaticalGender.Feminine, "μία")]
+    [InlineData(1, GrammaticalGender.Masculine, "ένας")]
+    [InlineData(3, GrammaticalGender.Masculine, "τρεις")]
+    [InlineData(13, GrammaticalGender.Masculine, "δεκατρείς")]
+    [InlineData(24, GrammaticalGender.Masculine, "είκοσι τέσσερις")]
+    [InlineData(2_001, GrammaticalGender.Masculine, "δύο χιλιάδες ένας")]
     public void ToWords_UsesRequestedGender(int number, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToWords(gender, El));
 
@@ -46,6 +54,34 @@ public class GreekNumberToWordsTests
     [Fact]
     public void ToOrdinalWords_IsMasculineByDefault() =>
         Assert.Equal("δεύτερος", 2.ToOrdinalWords(El));
+
+    [Theory]
+    [InlineData(21_000, "είκοσι μία χιλιάδες")]
+    [InlineData(1_000_003, "ένα εκατομμύριο τρία")]
+    [InlineData(1_000_200, "ένα εκατομμύριο διακόσια")]
+    public void ToWords_AgreesWithTheScaleNoun(int number, string expected) =>
+        Assert.Equal(expected, number.ToWords(El));
+
+    [Theory]
+    [InlineData(GrammaticalGender.Masculine)]
+    [InlineData(GrammaticalGender.Feminine)]
+    [InlineData(GrammaticalGender.Neuter)]
+    public void ToNumber_ReadsEveryGender(GrammaticalGender gender)
+    {
+        for (var number = 0; number < 2000; number++)
+        {
+            Assert.Equal(number, number.ToWords(gender, El).ToNumber(El));
+        }
+    }
+
+#if NET6_0_OR_GREATER
+    [Theory]
+    [InlineData(13, "μία το απόγευμα")]
+    [InlineData(15, "τρεις το απόγευμα")]
+    [InlineData(16, "τέσσερις το απόγευμα")]
+    public void ToClockNotation_AgreesWithTheHour(int hour, string expected) =>
+        Assert.Equal(expected, new TimeOnly(hour, 0).ToClockNotation());
+#endif
 
     [Fact]
     public void ToWords_UsesDefaultGender() =>
