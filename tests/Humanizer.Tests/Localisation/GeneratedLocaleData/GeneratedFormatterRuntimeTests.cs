@@ -55,7 +55,7 @@ public class GeneratedFormatterRuntimeTests
 
         Assert.Equal("இப்போது", formatter.DateHumanize_Now());
         Assert.Equal("ஒருபோதும் இல்லை", formatter.DateHumanize_Never());
-        Assert.Equal("2 நாட்கள் முன்", formatter.DateHumanize(TimeUnit.Day, Tense.Past, 2));
+        Assert.Equal("2 நாட்களுக்கு முன்", formatter.DateHumanize(TimeUnit.Day, Tense.Past, 2));
         Assert.Equal("2 நாட்களில்", formatter.DateHumanize(TimeUnit.Day, Tense.Future, 2));
         Assert.Equal("2 நாட்கள்", formatter.TimeSpanHumanize(TimeUnit.Day, 2));
         Assert.Equal("ஒரு நாள்", formatter.TimeSpanHumanize(TimeUnit.Day, 1, toWords: true));
