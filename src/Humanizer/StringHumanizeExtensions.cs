@@ -9,7 +9,14 @@ namespace Humanizer;
 /// </summary>
 public static partial class StringHumanizeExtensions
 {
-    const string PascalCaseWordPartsPattern = @"((\p{Lu}\p{M}*)?(\p{Ll}\p{M}*)+|[0-9]+(?:\.[0-9]+)?(\p{Ll}\p{M}*)*|(\p{Lu}\p{M}*)+(?![\p{Ll}\p{M}])|(\p{Lo}\p{M}*)+)[,;]?|&";
+    // Combining marks, modifier letters and the supplementary variation selectors, which start with \uDB40.
+    const string Modifiers = @"([\p{M}\p{Lm}]|\uDB40[\uDD00-\uDDEF])*";
+
+    // Regex categories never match surrogates. These ranges leave out the emoji planes.
+    const string UncasedLetter = @"([\p{Lo}\p{Lm}\p{Nl}]|[\uD800-\uD83B\uD840-\uD8BF][\uDC00-\uDFFF])";
+
+    const string PascalCaseWordPartsPattern =
+        $@"((\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)?(\p{{Ll}}{Modifiers})*|(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(PascalCaseWordPartsPattern, RegexOptions.IgnorePatternWhitespace | RegexOptions.ExplicitCapture)]
@@ -48,13 +55,13 @@ public static partial class StringHumanizeExtensions
             .Select(match =>
             {
                 var value = match.Value;
-                return value.All(IsUpperOrMark) &&
+                return value.All(IsUpperOrModifier) &&
                        (value.Count(char.IsUpper) > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
                     ? value
                     : value.ToLower();
             }));
 
-        if (result.All(c => c is ' ' or '&' || IsUpperOrMark(c)) && result.Contains(' '))
+        if (result.All(c => c is ' ' or '&' || IsUpperOrModifier(c)) && result.Contains(' '))
         {
             result = result.ToLower();
         }
@@ -78,9 +85,9 @@ public static partial class StringHumanizeExtensions
             : result;
     }
 
-    static bool IsUpperOrMark(char c) =>
+    static bool IsUpperOrModifier(char c) =>
         char.IsUpper(c) ||
-        char.GetUnicodeCategory(c) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark;
+        char.GetUnicodeCategory(c) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.ModifierLetter;
 
     static string FromPascalCase(string input) =>
         TryFromAsciiPascalCase(input, out var result)

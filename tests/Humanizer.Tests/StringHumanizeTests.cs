@@ -46,13 +46,28 @@ public class StringHumanizeTests
     [InlineData("A\u20DD", "A\u20DD")]
     [InlineData("fooA\u20DD", "Foo a\u20DD")]
     [InlineData("A\u20DD\u05D0", "A\u20DD \u05D0")]
-    [InlineData("A\u20DD\u02B0", "A\u20DD")]
-    [InlineData("AB\u02B0", "AB")]
+    [InlineData("A\u20DD\u02B0", "A\u20DD\u02B0")]
+    [InlineData("AB\u02B0", "AB\u02B0")]
     [InlineData("A\u05D0", "A \u05D0")]
     [InlineData("AB\u05D0", "AB \u05D0")]
     [InlineData("fooE\u0301Bar", "Foo e\u0301 bar")]
     [InlineData("foo\u00C9Bar", "Foo \u00E9 bar")]
     public void HumanizeKeepsCombiningMarks(string input, string expectedResult) =>
+        Assert.Equal(expectedResult, input.Humanize());
+
+    [Theory]
+    [InlineData("データ", "データ")]
+    [InlineData("サーバー_エラー", "サーバー エラー")]
+    [InlineData("人々", "人々")]
+    [InlineData("二〇二四年", "二〇二四年")]
+    [InlineData("ต่างๆ", "ต่างๆ")]
+    [InlineData("O\u02BBzbek", "O\u02BBzbek")]
+    [InlineData("\U00020BB7野家", "\U00020BB7野家")]
+    [InlineData("葛\U000E0100城", "葛\U000E0100城")]
+    [InlineData("صفحة٣", "صفحة ٣")]
+    [InlineData("page１２", "Page １２")]
+    [InlineData("done🎉now", "Done now")]
+    public void HumanizeKeepsLettersAndDigitsOfEveryScript(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 
     [Theory]
