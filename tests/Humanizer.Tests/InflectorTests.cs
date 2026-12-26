@@ -406,6 +406,8 @@ public class InflectorTests
     [InlineData("criteriums", "criterium")]
     [InlineData("spandexes", "spandex")]
     [InlineData("spandices", "spandex")]
+    [InlineData("cortices", "cortex")]
+    [InlineData("vortices", "vortex")]
     [InlineData("himselves", "himself")]
     [InlineData("herselves", "herself")]
     [InlineData("itselves", "itself")]
@@ -542,6 +544,45 @@ public class InflectorTests
     public void SingularizeKeepsLatinPlurals(string plural, string singular)
     {
         Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("quartz", "quartzes")]
+    [InlineData("Quartz", "Quartzes")]
+    [InlineData("klutz", "klutzes")]
+    [InlineData("blintz", "blintzes")]
+    [InlineData("waltz", "waltzes")]
+    [InlineData("buzz", "buzzes")]
+    [InlineData("topaz", "topazes")]
+    [InlineData("mezze", "mezzes")]
+    [InlineData("jazz", "jazzes")]
+    [InlineData("quiz", "quizzes")]
+    [InlineData("whiz", "whizzes")]
+    [InlineData("fez", "fezzes")]
+    [InlineData("size", "sizes")]
+    [InlineData("bronze", "bronzes")]
+    [InlineData("megahertz", "megahertz")]
+    [InlineData("AZ", "AZS")]
+    public void InflectsNounsEndingInZ(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("codex", "codices")]
+    public void InflectsLatinNounsEndingInEx(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
         Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
     }
 

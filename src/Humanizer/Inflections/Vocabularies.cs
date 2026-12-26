@@ -140,8 +140,9 @@ public static class Vocabularies
         _default.AddPlural("(matr|vert|ind|d)(ix|ex)$", "$1ices");
         _default.AddPlural("(^[m|l])ouse$", "$1ice");
         _default.AddPlural("^(ox)$", "$1en");
-        _default.AddPlural("(quiz)$", "$1zes");
-        _default.AddPlural("(buz|blit|walt)z$", "$1zes");
+        _default.AddPlural("([a-z][aeilnortuz])z$", "$1zes");
+        _default.AddPlural("(quiz|whiz|(?<![a-z])fez)$", "$1zes");
+        _default.AddPlural("(hertz)$", "$1");
         _default.AddPlural("(alumn|alg|larv|vertebr)a$", "$1ae");
         _default.AddPlural("(criteri|phenomen)on$", "$1a");
 
@@ -170,10 +171,10 @@ public static class Vocabularies
         _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
         _default.AddSingular("(matr|d)ices$", "$1ix");
-        _default.AddSingular("(spand)ices$", "$1ex");
+        _default.AddSingular("(cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
-        _default.AddSingular("(quiz)zes$", "$1");
-        _default.AddSingular("(buz|blit|walt)zes$", "$1z");
+        _default.AddSingular("((?<!me)zz|tz|topaz)es$", "$1");
+        _default.AddSingular("(quiz|whiz|(?<![a-z])fez)zes$", "$1");
         _default.AddSingular("(alumn|alg|larv|vertebr)ae$", "$1a");
         _default.AddSingular("(criteri|phenomen)a$", "$1on");
         _default.AddSingular("([b|r|c]ook|room|smooth|brown|calor|coter|hood|junk|magp|menager|neckt|newb|pix|prair|rever|self|sort|talk|vegg)ies$", "$1ie");
