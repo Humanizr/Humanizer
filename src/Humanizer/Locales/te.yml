@@ -711,98 +711,98 @@ surfaces:
           single: 'ఒక మిల్లీసెకను క్రితం'
           multiple:
             forms:
-              default: 'మిల్లీసెకన్లు'
+              default: 'మిల్లీసెకన్ల'
             afterCount: 'క్రితం'
         second:
           single: 'ఒక సెకను క్రితం'
           multiple:
             forms:
-              default: 'సెకన్లు'
+              default: 'సెకన్ల'
             afterCount: 'క్రితం'
         minute:
           single: 'ఒక నిమిషం క్రితం'
           multiple:
             forms:
-              default: 'నిమిషాలు'
+              default: 'నిమిషాల'
             afterCount: 'క్రితం'
         hour:
           single: 'ఒక గంట క్రితం'
           multiple:
             forms:
-              default: 'గంటలు'
+              default: 'గంటల'
             afterCount: 'క్రితం'
         day:
           single: 'నిన్న'
           multiple:
             forms:
-              default: 'రోజులు'
+              default: 'రోజుల'
             afterCount: 'క్రితం'
         week:
           single: 'ఒక వారం క్రితం'
           multiple:
             forms:
-              default: 'వారాలు'
+              default: 'వారాల'
             afterCount: 'క్రితం'
         month:
           single: 'ఒక నెల క్రితం'
           multiple:
             forms:
-              default: 'నెలలు'
+              default: 'నెలల'
             afterCount: 'క్రితం'
         year:
           single: 'ఒక సంవత్సరం క్రితం'
           multiple:
             forms:
-              default: 'సంవత్సరాలు'
+              default: 'సంవత్సరాల'
             afterCount: 'క్రితం'
       future:
         millisecond:
           single: 'ఒక మిల్లీసెకను తర్వాత'
           multiple:
             forms:
-              default: 'మిల్లీసెకన్లు'
+              default: 'మిల్లీసెకన్ల'
             afterCount: 'తర్వాత'
         second:
           single: 'ఒక సెకను తర్వాత'
           multiple:
             forms:
-              default: 'సెకన్లు'
+              default: 'సెకన్ల'
             afterCount: 'తర్వాత'
         minute:
           single: 'ఒక నిమిషం తర్వాత'
           multiple:
             forms:
-              default: 'నిమిషాలు'
+              default: 'నిమిషాల'
             afterCount: 'తర్వాత'
         hour:
           single: 'ఒక గంట తర్వాత'
           multiple:
             forms:
-              default: 'గంటలు'
+              default: 'గంటల'
             afterCount: 'తర్వాత'
         day:
           single: 'రేపు'
           multiple:
             forms:
-              default: 'రోజులు'
+              default: 'రోజుల'
             afterCount: 'తర్వాత'
         week:
           single: 'ఒక వారం తర్వాత'
           multiple:
             forms:
-              default: 'వారాలు'
+              default: 'వారాల'
             afterCount: 'తర్వాత'
         month:
           single: 'ఒక నెల తర్వాత'
           multiple:
             forms:
-              default: 'నెలలు'
+              default: 'నెలల'
             afterCount: 'తర్వాత'
         year:
           single: 'ఒక సంవత్సరం తర్వాత'
           multiple:
             forms:
-              default: 'సంవత్సరాలు'
+              default: 'సంవత్సరాల'
             afterCount: 'తర్వాత'
     duration:
       zero: 'సమయం లేదు'

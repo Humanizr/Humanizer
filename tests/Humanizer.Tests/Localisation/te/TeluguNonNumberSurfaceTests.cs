@@ -17,10 +17,10 @@ public class TeluguNonNumberSurfaceTests
     [Theory]
     [InlineData(1, TimeUnit.Day, Tense.Past, "నిన్న")]
     [InlineData(1, TimeUnit.Day, Tense.Future, "రేపు")]
-    [InlineData(2, TimeUnit.Day, Tense.Past, "2 రోజులు క్రితం")]
-    [InlineData(2, TimeUnit.Day, Tense.Future, "2 రోజులు తర్వాత")]
+    [InlineData(2, TimeUnit.Day, Tense.Past, "2 రోజుల క్రితం")]
+    [InlineData(2, TimeUnit.Day, Tense.Future, "2 రోజుల తర్వాత")]
     [InlineData(1, TimeUnit.Hour, Tense.Past, "ఒక గంట క్రితం")]
-    [InlineData(2, TimeUnit.Hour, Tense.Future, "2 గంటలు తర్వాత")]
+    [InlineData(2, TimeUnit.Hour, Tense.Future, "2 గంటల తర్వాత")]
     [InlineData(0, TimeUnit.Second, Tense.Future, "ఇప్పుడే")]
     public void RelativeDatePhrases_UseTeluguOutput(int count, TimeUnit unit, Tense tense, string expected)
     {
