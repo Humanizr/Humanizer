@@ -928,9 +928,26 @@ public struct ByteSize(double byteSize) :
 
         var result = new StringBuilder(format.Length);
         var quote = '\0';
+        var skipped = false;
         for (var index = 0; index < format.Length; index++)
         {
             var character = format[index];
+            var isKept = quote == '\0' &&
+                (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';' ||
+                 (character is 'E' or 'e' &&
+                  index + 1 < format.Length &&
+                  format[index + 1] is '+' or '-' or '0'));
+            if (!isKept)
+            {
+                skipped = true;
+            }
+            else if (skipped)
+            {
+                // An empty literal stands for the removed text, so that "E0 00" doesn't turn into the standard format "E000".
+                result.Append("''");
+                skipped = false;
+            }
+
             if (quote != '\0')
             {
                 if (character == '\\')
@@ -959,25 +976,22 @@ public struct ByteSize(double byteSize) :
                 continue;
             }
 
-            if (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';')
+            if (isKept)
             {
                 result.Append(character);
-                continue;
-            }
-
-            if (character is 'E' or 'e' &&
-                index + 1 < format.Length &&
-                format[index + 1] is '+' or '-' or '0')
-            {
-                result.Append(character);
-                if (format[index + 1] is '+' or '-')
+                if (character is 'E' or 'e' && format[index + 1] is '+' or '-')
                 {
                     result.Append(format[++index]);
                 }
             }
         }
 
-        return result.Length == 0 ? "0.##" : result.ToString();
+        if (result.Length == 0)
+        {
+            return "0.##";
+        }
+
+        return skipped ? result.Append("''").ToString() : result.ToString();
     }
 
     static bool IsStandardNumericFormat(string format)

@@ -108,6 +108,12 @@ public class ToFullWordsTests
     public void UnitAgreesWithTheDisplayedNumber(double bytes, string? format, string expected) =>
         Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords(format));
 
+    [Theory]
+    [InlineData("E0 00")]
+    [InlineData("'~'E0")]
+    public void RemovedTextDoesNotCreateAStandardFormat(string format) =>
+        Assert.Equal(1.06.ToString(format + " ", CultureInfo.CurrentCulture) + "bytes", ByteSize.FromBytes(1.06).ToFullWords(format + " B"));
+
     [Fact]
     public void DisplayedNumberKeepsItsSignForCustomFormatters() =>
         Assert.Equal("-1 -1", ByteSize.FromBytes(-1025).ToFullWords("0;-0", new CultureInfo("en-BZ")));
