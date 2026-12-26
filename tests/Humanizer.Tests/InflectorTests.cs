@@ -568,6 +568,8 @@ public class InflectorTests
     [InlineData("quiz", "quizzes")]
     [InlineData("whiz", "whizzes")]
     [InlineData("fez", "fezzes")]
+    [InlineData("BlueFez", "BlueFezzes")]
+    [InlineData("frieze", "friezes")]
     [InlineData("size", "sizes")]
     [InlineData("bronze", "bronzes")]
     [InlineData("megahertz", "megahertz")]
