@@ -3669,8 +3669,8 @@
           "via": "nb"
         },
         "phrases": {
-          "kind": "via",
-          "via": "nb"
+          "kind": "own",
+          "via": null
         },
         "inflection": {
           "kind": "own",
