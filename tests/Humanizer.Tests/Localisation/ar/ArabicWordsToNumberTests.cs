@@ -18,4 +18,19 @@ public class ArabicWordsToNumberTests
             Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
         }
     }
+
+    [Theory]
+    [InlineData("إحدى عشرة", 11)]
+    [InlineData("احدى عشرة", 11)]
+    public void ToNumberReadsFeminineEleven(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
+
+    [Fact]
+    public void ToNumberReadsTheFeminineWordsToWordsWrites()
+    {
+        for (var number = 0; number < 2_000; number++)
+        {
+            Assert.Equal(number, number.ToWords(GrammaticalGender.Feminine).ToNumber(CultureInfo.CurrentCulture));
+        }
+    }
 }
