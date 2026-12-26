@@ -536,7 +536,9 @@ public struct ByteSize(double byteSize) :
         string unitText(DataUnit unit, double value, string numericFormat) =>
             cultureFormatter.DataUnitHumanize(
                 unit,
-                !toSymbol && TryGetDisplayedCount(value, numericFormat, provider, out var displayed)
+                !toSymbol &&
+                (TryParseFormattedCount(value, numericFormat, provider, out var displayed) ||
+                 TryGetDisplayedCount(value, numericFormat, provider, out displayed))
                     ? Math.Sign(value) * (double)Math.Abs(displayed)
                     : value,
                 toSymbol);
@@ -839,7 +841,15 @@ public struct ByteSize(double byteSize) :
         IFormatProvider formatProvider,
         out decimal count)
     {
-        var numericFormat = SanitizeNumericFormat(format);
+        return TryParseFormattedCount(value, SanitizeNumericFormat(format), formatProvider, out count);
+    }
+
+    static bool TryParseFormattedCount(
+        double value,
+        string numericFormat,
+        IFormatProvider formatProvider,
+        out decimal count)
+    {
         var text = value.ToString(numericFormat, formatProvider);
         return TryParseDisplayedCount(
                    text,
@@ -948,7 +958,6 @@ public struct ByteSize(double byteSize) :
         }
 
         var result = new StringBuilder(format.Length);
-        var literalDigits = new StringBuilder();
         var quote = '\0';
         var skipped = false;
         for (var index = 0; index < format.Length; index++)
@@ -959,6 +968,7 @@ public struct ByteSize(double byteSize) :
                 if (character is '\'' or '"')
                 {
                     quote = character;
+                    skipped = true;
                     continue;
                 }
 
@@ -967,7 +977,13 @@ public struct ByteSize(double byteSize) :
                      index + 1 < format.Length &&
                      format[index + 1] is '+' or '-' or '0'))
                 {
-                    AppendLiteral();
+                    // An empty literal stands for removed text, so that "E0 00" doesn't turn into the standard format "E000".
+                    if (skipped)
+                    {
+                        result.Append("''");
+                        skipped = false;
+                    }
+
                     result.Append(character);
                     if (character is 'E' or 'e' && format[index + 1] is '+' or '-')
                     {
@@ -979,33 +995,14 @@ public struct ByteSize(double byteSize) :
 
                 if (character == '\\')
                 {
-                    if (++index == format.Length)
-                    {
-                        break;
-                    }
-
-                    character = format[index];
+                    index++;
                 }
             }
             else if (character == quote)
             {
                 quote = '\0';
-                continue;
             }
 
-            if (character is >= '0' and <= '9')
-            {
-                literalDigits.Append(character);
-                continue;
-            }
-
-            // Digits followed by other text belong to the number only if they directly follow it.
-            if (!skipped && result.Length > 0)
-            {
-                AppendLiteral();
-            }
-
-            literalDigits.Clear();
             skipped = true;
         }
 
@@ -1014,25 +1011,7 @@ public struct ByteSize(double byteSize) :
             return "0.##";
         }
 
-        if (skipped)
-        {
-            literalDigits.Clear();
-        }
-
-        AppendLiteral();
-        return result.ToString();
-
-        // Literal digits next to the placeholders are part of the displayed number. An empty literal stands for
-        // removed text, so that "E0 00" doesn't turn into the standard format "E000".
-        void AppendLiteral()
-        {
-            if (skipped || literalDigits.Length > 0)
-            {
-                result.Append('\'').Append(literalDigits).Append('\'');
-                literalDigits.Clear();
-                skipped = false;
-            }
-        }
+        return skipped ? result.Append("''").ToString() : result.ToString();
     }
 
     static bool IsStandardNumericFormat(string format)

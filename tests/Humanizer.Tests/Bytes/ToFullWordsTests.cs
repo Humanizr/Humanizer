@@ -104,6 +104,8 @@ public class ToFullWordsTests
     [InlineData(1048575, null, "1 megabyte")]
     [InlineData(1, "0.0 B", "1.0 byte")]
     [InlineData(1, "P0 B", "P1 byte")]
+    [InlineData(1, "P0B", "P1byte")]
+    [InlineData(10, "0'.'0 B", "1.0 byte")]
     [InlineData(1, "'1'0 B", "11 bytes")]
     [InlineData(1, "\\10 B", "11 bytes")]
     [InlineData(1, "0'1' B", "11 bytes")]
@@ -116,6 +118,7 @@ public class ToFullWordsTests
 
     [Theory]
     [InlineData("E0 00")]
+    [InlineData("E0")]
     [InlineData("'~'E0")]
     public void RemovedTextDoesNotCreateAStandardFormat(string format) =>
         Assert.Equal(1.06.ToString(format + " ", CultureInfo.CurrentCulture) + "bytes", ByteSize.FromBytes(1.06).ToFullWords(format + " B"));
@@ -125,6 +128,13 @@ public class ToFullWordsTests
     [InlineData("0.0 B", "0.0 0")]
     public void CountBelowDecimalPrecisionIsNotZero(string format, string expected) =>
         Assert.Equal(expected, ByteSize.FromBytes(1e-30).ToFullWords(format, new CultureInfo("en-BZ")));
+
+    [Fact]
+    public void LiteralDigitsDoNotChangeTheUnit()
+    {
+        Assert.Equal("1001 B", ByteSize.FromBytes(1).Format(ByteSizeUnitSystem.DecimalSi, "'100'0", CultureInfo.InvariantCulture));
+        Assert.Equal("21023 KB", ByteSize.FromKilobytes(1023).ToString("'2'0", CultureInfo.InvariantCulture));
+    }
 
     [Fact]
     public void DisplayedNumberKeepsItsSignForCustomFormatters() =>
