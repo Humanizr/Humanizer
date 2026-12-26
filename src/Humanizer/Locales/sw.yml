@@ -35,49 +35,49 @@ surfaces:
           multiple:
             forms:
               default: 'milisekunde'
-            template: '{count} milisekunde zilizopita'
+            template: 'milisekunde {count} zilizopita'
         second:
           single: 'sekunde 1 iliyopita'
           multiple:
             forms:
               default: 'sekunde'
-            template: '{count} sekunde zilizopita'
+            template: 'sekunde {count} zilizopita'
         minute:
           single: 'dakika 1 iliyopita'
           multiple:
             forms:
               default: 'dakika'
-            template: '{count} dakika zilizopita'
+            template: 'dakika {count} zilizopita'
         hour:
           single: 'saa 1 iliyopita'
           multiple:
             forms:
               default: 'saa'
-            template: '{count} saa zilizopita'
+            template: 'saa {count} zilizopita'
         day:
           single: 'jana'
           multiple:
             forms:
               default: 'siku'
-            template: '{count} siku zilizopita'
+            template: 'siku {count} zilizopita'
         week:
           single: 'wiki 1 iliyopita'
           multiple:
             forms:
               default: 'wiki'
-            template: '{count} wiki zilizopita'
+            template: 'wiki {count} zilizopita'
         month:
           single: 'mwezi 1 uliopita'
           multiple:
             forms:
               default: 'miezi'
-            template: '{count} miezi iliyopita'
+            template: 'miezi {count} iliyopita'
         year:
           single: 'mwaka 1 uliopita'
           multiple:
             forms:
               default: 'miaka'
-            template: '{count} miaka iliyopita'
+            template: 'miaka {count} iliyopita'
       future:
         millisecond:
           single: 'baada ya milisekunde 1'

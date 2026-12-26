@@ -6,10 +6,16 @@ public class SwahiliRelativeDateTests
     [Theory]
     [InlineData(1, TimeUnit.Day, Tense.Past, "jana")]
     [InlineData(1, TimeUnit.Day, Tense.Future, "kesho")]
-    [InlineData(2, TimeUnit.Day, Tense.Past, "2 siku zilizopita")]
+    [InlineData(2, TimeUnit.Day, Tense.Past, "siku 2 zilizopita")]
     [InlineData(2, TimeUnit.Day, Tense.Future, "baada ya siku 2")]
+    [InlineData(5, TimeUnit.Millisecond, Tense.Past, "milisekunde 5 zilizopita")]
+    [InlineData(5, TimeUnit.Second, Tense.Past, "sekunde 5 zilizopita")]
+    [InlineData(5, TimeUnit.Minute, Tense.Past, "dakika 5 zilizopita")]
+    [InlineData(5, TimeUnit.Hour, Tense.Past, "saa 5 zilizopita")]
+    [InlineData(5, TimeUnit.Week, Tense.Past, "wiki 5 zilizopita")]
+    [InlineData(5, TimeUnit.Year, Tense.Past, "miaka 5 iliyopita")]
     [InlineData(1, TimeUnit.Month, Tense.Past, "mwezi 1 uliopita")]
-    [InlineData(2, TimeUnit.Month, Tense.Past, "2 miezi iliyopita")]
+    [InlineData(2, TimeUnit.Month, Tense.Past, "miezi 2 iliyopita")]
     [InlineData(0, TimeUnit.Second, Tense.Future, "sasa")]
     public void DateHumanize_UsesSwahiliPhrases(int count, TimeUnit unit, Tense tense, string expected)
     {
