@@ -314,6 +314,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
                 CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                _ when decimal.Truncate(count) != count => profile.DataUnitNonIntegralForm,
                 _ => FormatterNumberForm.Default
             },
             FormatterNumberDetectorKind.Slovenian => category switch

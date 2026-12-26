@@ -29,4 +29,21 @@ public class RussianDataUnitTests
     [InlineData(5, "5 гигабайт")]
     public void LargerUnitsUseTheFormThatMatchesTheNumber(double count, string expected) =>
         Assert.Equal(expected, ByteSize.FromGigabytes(count).ToFullWords());
+
+    [Theory]
+    [InlineData(0.5, "0,5 килобайта")]
+    [InlineData(-1.5, "-1,5 килобайта")]
+    [InlineData(1.5, "1,5 килобайта")]
+    [InlineData(5.5, "5,5 килобайта")]
+    [InlineData(21.5, "21,5 килобайта")]
+    [InlineData(1.001, "1 килобайт")]
+    [InlineData(4.999, "5 килобайт")]
+    public void FractionsUseTheGenitiveSingular(double count, string expected) =>
+        Assert.Equal(expected, ByteSize.FromKilobytes(count).ToFullWords("0.## KB"));
+
+    [Theory]
+    [InlineData(1500, "1,5 килобайта")]
+    [InlineData(5000, "5 килобайт")]
+    public void FractionsUseTheGenitiveSingularInDecimalUnits(double bytes, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(bytes).FormatFullWords(ByteSizeUnitSystem.DecimalSi));
 }

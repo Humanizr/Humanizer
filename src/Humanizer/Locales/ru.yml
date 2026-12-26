@@ -701,6 +701,7 @@ surfaces:
   formatter:
     engine: 'profiled'
     dataUnitDetector: 'russian'
+    dataUnitNonIntegralForm: 'paucal'
     pluralRule: 'russian'
     timeUnitGenders:
       millisecond: 'feminine'
