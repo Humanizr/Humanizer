@@ -471,6 +471,8 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунде'
+              paucal: 'милисекунде'
             beforeCount: 'пре'
         second:
           single: 'пре секунде'
@@ -512,6 +514,8 @@ surfaces:
           multiple:
             forms:
               default: 'недеља'
+              singular: 'недеље'
+              paucal: 'недеље'
             beforeCount: 'пре'
         month:
           single: 'пре месец дана'
@@ -539,13 +543,15 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунду'
+              paucal: 'милисекунде'
             beforeCount: 'за'
         second:
           single: 'за секунду'
           multiple:
             forms:
               default: 'секунди'
-              singular: 'секунде'
+              singular: 'секунду'
               dual: 'секунде'
               paucal: 'секунде'
               plural: 'секунде'
@@ -555,13 +561,15 @@ surfaces:
           multiple:
             forms:
               default: 'минута'
+              singular: 'минут'
+              paucal: 'минута'
             beforeCount: 'за'
         hour:
           single: 'за сат времена'
           multiple:
             forms:
               default: 'сати'
-              singular: 'сата'
+              singular: 'сат'
               dual: 'сата'
               paucal: 'сата'
               plural: 'сата'
@@ -571,6 +579,8 @@ surfaces:
           multiple:
             forms:
               default: 'дана'
+              singular: 'дан'
+              paucal: 'дана'
             beforeCount: 'за'
           template:
             name: 'two'
@@ -580,13 +590,15 @@ surfaces:
           multiple:
             forms:
               default: 'недеља'
+              singular: 'недељу'
+              paucal: 'недеље'
             beforeCount: 'за'
         month:
           single: 'за месец дана'
           multiple:
             forms:
               default: 'месеци'
-              singular: 'месеца'
+              singular: 'месец'
               dual: 'месеца'
               paucal: 'месеца'
               plural: 'месеца'
@@ -596,7 +608,7 @@ surfaces:
           multiple:
             forms:
               default: 'година'
-              singular: 'године'
+              singular: 'годину'
               dual: 'године'
               paucal: 'године'
               plural: 'године'
@@ -612,7 +624,7 @@ surfaces:
         multiple:
           forms:
             default: 'милисекунди'
-            singular: 'милисекунде'
+            singular: 'милисекунда'
             dual: 'милисекунде'
             paucal: 'милисекунде'
             plural: 'милисекунде'
@@ -623,7 +635,7 @@ surfaces:
         multiple:
           forms:
             default: 'секунди'
-            singular: 'секунде'
+            singular: 'секунда'
             dual: 'секунде'
             paucal: 'секунде'
             plural: 'секунде'
@@ -634,6 +646,8 @@ surfaces:
         multiple:
           forms:
             default: 'минута'
+            singular: 'минут'
+            paucal: 'минута'
       hour:
         single:
           numeric: '1 сат'
@@ -641,7 +655,7 @@ surfaces:
         multiple:
           forms:
             default: 'сати'
-            singular: 'сата'
+            singular: 'сат'
             dual: 'сата'
             paucal: 'сата'
             plural: 'сата'
@@ -652,6 +666,8 @@ surfaces:
         multiple:
           forms:
             default: 'дана'
+            singular: 'дан'
+            paucal: 'дана'
       week:
         single:
           numeric: '1 недеља'
@@ -659,7 +675,7 @@ surfaces:
         multiple:
           forms:
             default: 'недеља'
-            singular: 'недеље'
+            singular: 'недеља'
             dual: 'недеље'
             paucal: 'недеље'
             plural: 'недеље'
@@ -670,7 +686,7 @@ surfaces:
         multiple:
           forms:
             default: 'месеци'
-            singular: 'месеца'
+            singular: 'месец'
             dual: 'месеца'
             paucal: 'месеца'
             plural: 'месеца'
@@ -681,7 +697,7 @@ surfaces:
         multiple:
           forms:
             default: 'година'
-            singular: 'године'
+            singular: 'година'
             dual: 'године'
             paucal: 'године'
             plural: 'године'

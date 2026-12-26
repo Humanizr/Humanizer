@@ -471,6 +471,8 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekunde'
+              paucal: 'milisekunde'
             beforeCount: 'pre'
         second:
           single: 'pre sekund'
@@ -512,6 +514,8 @@ surfaces:
           multiple:
             forms:
               default: 'nedelja'
+              singular: 'nedelje'
+              paucal: 'nedelje'
             beforeCount: 'pre'
         month:
           single: 'pre mesec dana'
@@ -539,13 +543,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekundu'
+              paucal: 'milisekunde'
             beforeCount: 'za'
         second:
           single: 'za sekund'
           multiple:
             forms:
               default: 'sekundi'
-              singular: 'sekunde'
+              singular: 'sekundu'
               dual: 'sekunde'
               paucal: 'sekunde'
               plural: 'sekunde'
@@ -555,13 +561,15 @@ surfaces:
           multiple:
             forms:
               default: 'minuta'
+              singular: 'minut'
+              paucal: 'minuta'
             beforeCount: 'za'
         hour:
           single: 'za sat vremena'
           multiple:
             forms:
               default: 'sati'
-              singular: 'sata'
+              singular: 'sat'
               dual: 'sata'
               paucal: 'sata'
               plural: 'sata'
@@ -571,6 +579,8 @@ surfaces:
           multiple:
             forms:
               default: 'dana'
+              singular: 'dan'
+              paucal: 'dana'
             beforeCount: 'za'
           template:
             name: 'two'
@@ -580,13 +590,15 @@ surfaces:
           multiple:
             forms:
               default: 'nedelja'
+              singular: 'nedelju'
+              paucal: 'nedelje'
             beforeCount: 'za'
         month:
           single: 'za mesec dana'
           multiple:
             forms:
               default: 'meseci'
-              singular: 'meseca'
+              singular: 'mesec'
               dual: 'meseca'
               paucal: 'meseca'
               plural: 'meseca'
@@ -596,7 +608,7 @@ surfaces:
           multiple:
             forms:
               default: 'godina'
-              singular: 'godine'
+              singular: 'godinu'
               dual: 'godine'
               paucal: 'godine'
               plural: 'godine'
@@ -612,7 +624,7 @@ surfaces:
         multiple:
           forms:
             default: 'milisekundi'
-            singular: 'milisekunde'
+            singular: 'milisekunda'
             dual: 'milisekunde'
             paucal: 'milisekunde'
             plural: 'milisekunde'
@@ -623,7 +635,7 @@ surfaces:
         multiple:
           forms:
             default: 'sekundi'
-            singular: 'sekunde'
+            singular: 'sekunda'
             dual: 'sekunde'
             paucal: 'sekunde'
             plural: 'sekunde'
@@ -634,6 +646,8 @@ surfaces:
         multiple:
           forms:
             default: 'minuta'
+            singular: 'minut'
+            paucal: 'minuta'
       hour:
         single:
           numeric: '1 sat'
@@ -641,7 +655,7 @@ surfaces:
         multiple:
           forms:
             default: 'sati'
-            singular: 'sata'
+            singular: 'sat'
             dual: 'sata'
             paucal: 'sata'
             plural: 'sata'
@@ -652,6 +666,8 @@ surfaces:
         multiple:
           forms:
             default: 'dana'
+            singular: 'dan'
+            paucal: 'dana'
       week:
         single:
           numeric: '1 nedelja'
@@ -659,7 +675,7 @@ surfaces:
         multiple:
           forms:
             default: 'nedelja'
-            singular: 'nedelje'
+            singular: 'nedelja'
             dual: 'nedelje'
             paucal: 'nedelje'
             plural: 'nedelje'
@@ -670,7 +686,7 @@ surfaces:
         multiple:
           forms:
             default: 'meseci'
-            singular: 'meseca'
+            singular: 'mesec'
             dual: 'meseca'
             paucal: 'meseca'
             plural: 'meseca'
@@ -681,7 +697,7 @@ surfaces:
         multiple:
           forms:
             default: 'godina'
-            singular: 'godine'
+            singular: 'godina'
             dual: 'godine'
             paucal: 'godine'
             plural: 'godine'

@@ -472,7 +472,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         {
             FormatterNumberDetectorKind.Between2And4Paucal or FormatterNumberDetectorKind.SouthSlavic => form switch
             {
-                FormatterNumberForm.Paucal => forms.Paucal ?? forms.Singular ?? forms.Dual ?? forms.Plural ?? forms.Default,
+                FormatterNumberForm.Paucal => forms.Paucal ?? forms.Default,
                 FormatterNumberForm.Dual => forms.Dual ?? forms.Singular ?? forms.Paucal ?? forms.Default,
                 _ => forms.Resolve(form)
             },
