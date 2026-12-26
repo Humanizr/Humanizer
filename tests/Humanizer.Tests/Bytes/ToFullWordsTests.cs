@@ -149,6 +149,10 @@ public class ToFullWordsTests
     }
 
     [Fact]
+    public void ZeroWithALiteralDigitUsesTheDisplayedNumber() =>
+        Assert.Equal("1 1", ByteSize.FromBytes(0).ToFullWords("'1'# B", new CultureInfo("en-BZ")));
+
+    [Fact]
     public void DisplayedNumberKeepsItsSignForCustomFormatters() =>
         Assert.Equal("-1 -1", ByteSize.FromBytes(-1025).ToFullWords("0;-0", new CultureInfo("en-BZ")));
 }

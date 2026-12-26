@@ -537,7 +537,7 @@ public struct ByteSize(double byteSize) :
             cultureFormatter.DataUnitHumanize(
                 unit,
                 !toSymbol && TryGetCountWithLiterals(value, numericFormat, provider, out var displayed)
-                    ? Math.Sign(value) * (double)Math.Abs(displayed)
+                    ? (double)(value < 0 ? -Math.Abs(displayed) : Math.Abs(displayed))
                     : value,
                 toSymbol);
 
