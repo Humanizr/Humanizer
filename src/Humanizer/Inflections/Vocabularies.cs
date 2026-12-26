@@ -109,9 +109,9 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
-        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
-        "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|caucus|census|chorus|circus|citrus|colossus|consensus|crocus|discus|exodus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|isthmus|lotus|mantis|metropolis|minibus|nautilus|nexus|nimbus|octopus|omnibus|pancreas|pelvis|platypus|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Opus|Plus)))(?:opus|plus)|" +
+        "prospectus|rhinoceros|ruckus|sinus|status|stylus|surplus|terminus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
 
     // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
     const string LatinNounsEndingInIum =
@@ -208,6 +208,8 @@ public static class Vocabularies
         _default.AddIrregular("criterium", "criteriums"); // Note: not the same as criterion
         _default.AddIrregular("spandex", "spandexes");
         _default.AddPlural("(octopi|hippopotami|premia|stadia|podia|ultimata|condominia|euphonia|harmonia)$", "$1");
+        _default.AddIrregular("corpus", "corpora");
+        _default.AddIrregular("genus", "genera");
         _default.AddIrregular("database", "databases");
         _default.AddIrregular("zombie", "zombies");
         _default.AddIrregular("personnel", "personnel");
@@ -279,6 +281,10 @@ public static class Vocabularies
         _default.AddUncountable("apparatus");
         _default.AddUncountable("chassis");
         _default.AddUncountable("debris");
+        _default.AddUncountable("chaos");
+        _default.AddUncountable("cosmos");
+        _default.AddUncountable("rendezvous");
+        _default.AddUncountable("tennis");
 
         //Fix 1132
         _default.AddUncountable("metadata");

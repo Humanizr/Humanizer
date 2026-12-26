@@ -595,6 +595,38 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("caucus", "caucuses")]
+    [InlineData("colossus", "colossuses")]
+    [InlineData("exodus", "exoduses")]
+    [InlineData("isthmus", "isthmuses")]
+    [InlineData("mantis", "mantises")]
+    [InlineData("metropolis", "metropolises")]
+    [InlineData("nimbus", "nimbuses")]
+    [InlineData("opus", "opuses")]
+    [InlineData("plus", "pluses")]
+    [InlineData("ruckus", "ruckuses")]
+    [InlineData("terminus", "terminuses")]
+    [InlineData("corpus", "corpora")]
+    [InlineData("genus", "genera")]
+    [InlineData("chaos", "chaos")]
+    [InlineData("cosmos", "cosmos")]
+    [InlineData("rendezvous", "rendezvous")]
+    [InlineData("tennis", "tennis")]
+    [InlineData("Genus", "Genera")]
+    [InlineData("octopus", "octopuses")]
+    [InlineData("MagnumOpus", "MagnumOpuses")]
+    [InlineData("surplus", "surpluses")]
+    public void InflectsSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("spandices", "spandex")]
     [InlineData("Spandices", "Spandex")]
     [InlineData("SPANDICES", "SPANDEX")]
