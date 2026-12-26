@@ -118,7 +118,7 @@ public class ByteSizeUnitSystemTests
         Assert.Equal("2 مێگابایتs", ByteSize.FromMegabytes(2).ToFullWords("0 MB", kurdish));
 
         var lithuanian = CultureInfo.GetCultureInfo("lt");
-        Assert.Equal("2 gigabaitass", ByteSize.FromGigabytes(2).ToFullWords("0 GB", lithuanian));
+        Assert.Equal("2 gigabaitai", ByteSize.FromGigabytes(2).ToFullWords("0 GB", lithuanian));
 
         var ukrainian = CultureInfo.GetCultureInfo("uk");
         var zero = new ByteSize(0);
@@ -129,6 +129,27 @@ public class ByteSizeUnitSystemTests
         Assert.Equal("0 гігабайт", zero.ToFullWords("0 GB", ukrainian));
         Assert.Equal("0 терабайт", zero.ToFullWords("0 TB", ukrainian));
     }
+
+    [Theory]
+    [InlineData("hi", "1.5 किलोबाइट")]
+    [InlineData("fi", "1,5 kilotavua")]
+    [InlineData("it", "1,5 kilobyte")]
+    [InlineData("sw", "1.5 kilobaiti")]
+    public void FullWordsDoNotGetAnEnglishPluralSuffix(string locale, string expected) =>
+        Assert.Equal(expected, ByteSize.FromKilobytes(1.5).ToFullWords(provider: CultureInfo.GetCultureInfo(locale)));
+
+    [Theory]
+    [InlineData(1, "1 bit")]
+    [InlineData(2, "2 bita")]
+    [InlineData(5, "5 bitova")]
+    public void CroatianBitsMatchTheNumber(long count, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBits(count).ToFullWords(provider: CultureInfo.GetCultureInfo("hr")));
+
+    [Theory]
+    [InlineData("he", "1 קילובייט")]
+    [InlineData("lt", "1 kilobaitas")]
+    public void OneKilobyteUsesTheSingularForm(string locale, string expected) =>
+        Assert.Equal(expected, ByteSize.FromKilobytes(1).ToFullWords(provider: CultureInfo.GetCultureInfo(locale)));
 
     [Theory]
     [InlineData(ByteSizeUnitSystem.DecimalSi, "MB", "megabytes")]

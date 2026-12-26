@@ -703,6 +703,8 @@ surfaces:
       bit:
         forms:
           default: 'bitova'
+          singular: 'bit'
+          paucal: 'bita'
         symbol: 'b'
       byte:
         forms:
