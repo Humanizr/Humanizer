@@ -4952,7 +4952,7 @@ static class LocaleNumberTheoryData
         { "sk", 1, GrammaticalGender.Feminine, "jedna" },
         { "sk", 1, GrammaticalGender.Neuter, "jedno" },
         { "sk", 2, GrammaticalGender.Feminine, "dve" },
-        { "sk", 2, GrammaticalGender.Neuter, "dva" },
+        { "sk", 2, GrammaticalGender.Neuter, "dve" },
         { "sk", 21, GrammaticalGender.Feminine, "dvadsať jedna" },
         { "sk", 21, GrammaticalGender.Neuter, "dvadsať jedno" },
         { "sl", 1, GrammaticalGender.Feminine, "ena" },
