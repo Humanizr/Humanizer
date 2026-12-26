@@ -91,4 +91,18 @@ public class ToFullWordsTests
             FormatterNumberForm.Many,
             ProfiledFormatter.DetectNumberForm(int.MinValue, FormatterNumberDetectorKind.ArabicCardinal));
     }
+
+    [Theory]
+    [InlineData(1025, null, "1 kilobyte")]
+    [InlineData(-1025, null, "-1 kilobyte")]
+    [InlineData(1025, "KB", "1 kilobyte")]
+    [InlineData(1500, "0 KB", "1 kilobyte")]
+    [InlineData(1536, null, "1.5 kilobytes")]
+    [InlineData(1536, "0.0 KB", "1.5 kilobytes")]
+    [InlineData(2049, null, "2 kilobytes")]
+    [InlineData(1048577, null, "1 megabyte")]
+    [InlineData(1048575, null, "1 megabyte")]
+    [InlineData(1, "0.0 B", "1.0 byte")]
+    public void UnitAgreesWithTheDisplayedNumber(double bytes, string? format, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords(format));
 }

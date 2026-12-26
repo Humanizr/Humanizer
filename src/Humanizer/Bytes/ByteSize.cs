@@ -217,48 +217,20 @@ public struct ByteSize(double byteSize) :
 
     public readonly string LargestWholeNumberFullWord => GetLargestWholeNumberFullWord();
 
-    public readonly string GetLargestWholeNumberFullWord(IFormatProvider? provider = null)
-    {
-        var cultureFormatter = Configurator.GetFormatter(provider as CultureInfo);
+    public readonly string GetLargestWholeNumberFullWord(IFormatProvider? provider = null) =>
+        Configurator.GetFormatter(provider as CultureInfo)
+            .DataUnitHumanize(LargestWholeNumberUnit, LargestWholeNumberValue, toSymbol: false);
 
-        // Absolute value is used to deal with negative values
-        if (Math.Abs(Exabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Exabyte, Exabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Petabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Petabyte, Petabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Terabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Terabyte, Terabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Gigabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Gigabyte, Gigabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Megabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Megabyte, Megabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Kilobytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Kilobyte, Kilobytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Bytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Byte, Bytes, toSymbol: false);
-        }
-
-        return cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol: false);
-    }
+    // Absolute values are used to deal with negative sizes
+    readonly DataUnit LargestWholeNumberUnit =>
+        Math.Abs(Exabytes) >= 1 ? DataUnit.Exabyte :
+        Math.Abs(Petabytes) >= 1 ? DataUnit.Petabyte :
+        Math.Abs(Terabytes) >= 1 ? DataUnit.Terabyte :
+        Math.Abs(Gigabytes) >= 1 ? DataUnit.Gigabyte :
+        Math.Abs(Megabytes) >= 1 ? DataUnit.Megabyte :
+        Math.Abs(Kilobytes) >= 1 ? DataUnit.Kilobyte :
+        Math.Abs(Bytes) >= 1 ? DataUnit.Byte :
+        DataUnit.Bit;
 
     public readonly double LargestWholeNumberValue
     {
@@ -559,82 +531,91 @@ public struct ByteSize(double byteSize) :
 
         var cultureFormatter = Configurator.GetFormatter(culture);
 
+        // The word must agree with the number as displayed: 1025 bytes is "1 kilobyte", not "1 kilobytes".
+        string unitText(DataUnit unit, double value, string numericFormat) =>
+            cultureFormatter.DataUnitHumanize(
+                unit,
+                !toSymbol && TryGetDisplayedCount(value, numericFormat.Trim(), provider, out var displayed)
+                    ? (double)displayed
+                    : value,
+                toSymbol);
+
         if (has(PebibyteSymbol))
         {
-            format = replace(format, PebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Pebibyte, Pebibytes, toSymbol));
+            format = replace(format, PebibyteSymbol, unitText(DataUnit.Pebibyte, Pebibytes, replace(format, PebibyteSymbol, string.Empty)));
             return output(Pebibytes);
         }
 
         if (has(TebibyteSymbol))
         {
-            format = replace(format, TebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Tebibyte, Tebibytes, toSymbol));
+            format = replace(format, TebibyteSymbol, unitText(DataUnit.Tebibyte, Tebibytes, replace(format, TebibyteSymbol, string.Empty)));
             return output(Tebibytes);
         }
 
         if (has(GibibyteSymbol))
         {
-            format = replace(format, GibibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Gibibyte, Gibibytes, toSymbol));
+            format = replace(format, GibibyteSymbol, unitText(DataUnit.Gibibyte, Gibibytes, replace(format, GibibyteSymbol, string.Empty)));
             return output(Gibibytes);
         }
 
         if (has(MebibyteSymbol))
         {
-            format = replace(format, MebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Mebibyte, Mebibytes, toSymbol));
+            format = replace(format, MebibyteSymbol, unitText(DataUnit.Mebibyte, Mebibytes, replace(format, MebibyteSymbol, string.Empty)));
             return output(Mebibytes);
         }
 
         if (has(KibibyteSymbol))
         {
-            format = replace(format, KibibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Kibibyte, Kibibytes, toSymbol));
+            format = replace(format, KibibyteSymbol, unitText(DataUnit.Kibibyte, Kibibytes, replace(format, KibibyteSymbol, string.Empty)));
             return output(Kibibytes);
         }
 
         if (has(ExabyteSymbol))
         {
-            format = replace(format, ExabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Exabyte, Exabytes, toSymbol));
+            format = replace(format, ExabyteSymbol, unitText(DataUnit.Exabyte, Exabytes, replace(format, ExabyteSymbol, string.Empty)));
             return output(Exabytes);
         }
 
         if (has(PetabyteSymbol))
         {
-            format = replace(format, PetabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Petabyte, Petabytes, toSymbol));
+            format = replace(format, PetabyteSymbol, unitText(DataUnit.Petabyte, Petabytes, replace(format, PetabyteSymbol, string.Empty)));
             return output(Petabytes);
         }
 
         if (has(TerabyteSymbol))
         {
-            format = replace(format, TerabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Terabyte, Terabytes, toSymbol));
+            format = replace(format, TerabyteSymbol, unitText(DataUnit.Terabyte, Terabytes, replace(format, TerabyteSymbol, string.Empty)));
             return output(Terabytes);
         }
 
         if (has(GigabyteSymbol))
         {
-            format = replace(format, GigabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Gigabyte, Gigabytes, toSymbol));
+            format = replace(format, GigabyteSymbol, unitText(DataUnit.Gigabyte, Gigabytes, replace(format, GigabyteSymbol, string.Empty)));
             return output(Gigabytes);
         }
 
         if (has(MegabyteSymbol))
         {
-            format = replace(format, MegabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Megabyte, Megabytes, toSymbol));
+            format = replace(format, MegabyteSymbol, unitText(DataUnit.Megabyte, Megabytes, replace(format, MegabyteSymbol, string.Empty)));
             return output(Megabytes);
         }
 
         if (has(KilobyteSymbol))
         {
-            format = replace(format, KilobyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Kilobyte, Kilobytes, toSymbol));
+            format = replace(format, KilobyteSymbol, unitText(DataUnit.Kilobyte, Kilobytes, replace(format, KilobyteSymbol, string.Empty)));
             return output(Kilobytes);
         }
 
         // Byte and Bit symbol look must be case-sensitive
         if (format.Contains(ByteSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(ByteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Byte, Bytes, toSymbol));
+            format = format.Replace(ByteSymbol, unitText(DataUnit.Byte, Bytes, format.Replace(ByteSymbol, string.Empty)));
             return output(Bytes);
         }
 
         if (format.Contains(BitSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(BitSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol));
+            format = format.Replace(BitSymbol, unitText(DataUnit.Bit, Bits, format.Replace(BitSymbol, string.Empty)));
             return output(Bits);
         }
 
@@ -648,7 +629,9 @@ public struct ByteSize(double byteSize) :
         return string.Concat(
             formattedLargeWholeNumberValue,
             " ",
-            toSymbol ? size.GetLargestWholeNumberSymbol(culture) : size.GetLargestWholeNumberFullWord(culture));
+            toSymbol
+                ? size.GetLargestWholeNumberSymbol(culture)
+                : unitText(size.LargestWholeNumberUnit, size.LargestWholeNumberValue, format));
     }
 
     /// <summary>
