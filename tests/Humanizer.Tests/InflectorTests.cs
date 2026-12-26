@@ -182,6 +182,7 @@ public class InflectorTests
     [InlineData("AirportTaxi", "AirportTaxis")]
     [InlineData("maxi", "maxis")]
     [InlineData("phobia", "phobias")]
+    [InlineData("PHOBIA", "PHOBIAS")]
     [InlineData("cumbia", "cumbias")]
     [InlineData("tibia", "tibias")]
     [InlineData("daiquiri", "daiquiris")]
@@ -210,6 +211,20 @@ public class InflectorTests
         Assert.Equal(plural, singular.Pluralize());
         Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
         Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+    }
+
+    [Theory]
+    [InlineData("RightAxes", "RightAxis")]
+    [InlineData("TAxes", "TAxis")]
+    [InlineData("biases", "bias")]
+    [InlineData("SelectionBiases", "SelectionBias")]
+    [InlineData("DCBiases", "DCBias")]
+    [InlineData("irises", "iris")]
+    [InlineData("QuIrises", "QuIris")]
+    public void SingularizeKeepsTheSOfNounsEndingInIsAndAs(string plural, string singular)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
     }
 
     [Theory]

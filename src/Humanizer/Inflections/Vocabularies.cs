@@ -109,8 +109,8 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=B)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
-        "genius|hiatus|hibiscus|hippopotamus|(?<!qu)iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
         "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
 
     internal static Vocabulary BuildDefault()
