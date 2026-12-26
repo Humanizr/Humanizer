@@ -166,12 +166,28 @@ partial class ToTitleCase : ICulturedStringTransformer
                 continue;
             }
 
-            builder[word.Index] = textInfo.ToUpper(input[word.Index]);
-            OverwriteLowercase(builder, input, word.Index + 1, word.Length - 1, textInfo);
+            var end = word.Index + word.Length;
+            var first = word.Index;
+            while (first < end && CharUnicodeInfo.GetUnicodeCategory(input, first) is UnicodeCategory.ModifierLetter)
+            {
+                first += CharacterLength(input, first);
+            }
+
+            if (first == end)
+            {
+                continue;
+            }
+
+            var length = CharacterLength(input, first);
+            Overwrite(builder, first, textInfo.ToUpper(input.Substring(first, length)));
+            OverwriteLowercase(builder, input, first + length, end - first - length, textInfo);
         }
 
         return builder.ToString();
     }
+
+    static int CharacterLength(string input, int index) =>
+        char.IsSurrogatePair(input, index) ? 2 : 1;
 
     static void OverwriteLowercase(StringBuilder builder, string input, int index, int length, TextInfo textInfo)
     {

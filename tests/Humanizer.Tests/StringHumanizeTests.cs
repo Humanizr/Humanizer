@@ -203,6 +203,8 @@ public class StringHumanizeTests
     [InlineData("mühldorfer_STRAẞE_23", "Mühldorfer STRAẞE 23")]
     [InlineData("CAN RETURN TITLE CASE", "Can Return Title Case")]
     [InlineData("Enable & Disable", "Enable & Disable")]
+    [InlineData("\u02BBolelo", "\u02BBOlelo")]
+    [InlineData("\U00010400\U00010429\U00010401\U00010429", "\U00010400\U00010429 \U00010401\U00010429")]
     public void CanHumanizeIntoTitleCase(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize(LetterCasing.Title));
 
