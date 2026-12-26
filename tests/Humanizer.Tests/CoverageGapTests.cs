@@ -3243,6 +3243,8 @@ public class CoverageGapTests
             CreateSouthSlavicHundreds(),
             "one-f",
             "two-f",
+            null,
+            null,
             string.Empty,
             " ",
             CreatePluralizedOrdinalUnits(),
