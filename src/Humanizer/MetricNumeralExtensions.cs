@@ -550,6 +550,7 @@ public static class MetricNumeralExtensions
     /// <returns>A number in a Metric representation</returns>
     static string BuildMetricRepresentation(double input, int exponent, MetricNumeralFormats? formats, int? decimals)
     {
+        exponent = Math.Max(exponent, -Symbols[1].Count);
         var number = input * Math.Pow(1000, -exponent);
         if (decimals.HasValue)
         {
