@@ -244,6 +244,40 @@ public class WelshLocaleParityTests
 #endif
 
     [Theory]
+    [InlineData(5, "pump")]
+    [InlineData(6, "chwech")]
+    [InlineData(500, "pum cant")]
+    [InlineData(505, "pum cant a pump")]
+    [InlineData(600, "chwe chant")]
+    [InlineData(5_000, "pum mil")]
+    [InlineData(6_000, "chwe mil")]
+    [InlineData(25_000, "dau ddeg pum mil")]
+    [InlineData(36_000, "tri deg chwe mil")]
+    [InlineData(5_000_000, "pum miliwn")]
+    [InlineData(6_000_000, "chwe miliwn")]
+    [InlineData(5_000_000_000, "pum biliwn")]
+    [InlineData(16_000_000_000_000, "un deg chwe thriliwn")]
+    [InlineData(5_000_000_000_000_000_000, "pum cwintiliwn")]
+    public void FiveAndSixAreShortenedBeforeAScale(long number, string expected)
+    {
+        Assert.Equal(expected, number.ToWords(Cy));
+        Assert.Equal(number, expected.ToNumber(Cy));
+    }
+
+    [Theory]
+    [InlineData("pump cant", 500)]
+    [InlineData("pump cant a pump", 505)]
+    [InlineData("pump mil", 5_000)]
+    [InlineData("dau ddeg pump mil", 25_000)]
+    [InlineData("chwech mil", 6_000)]
+    [InlineData("un miliwn pump mil", 1_005_000)]
+    [InlineData("chwech miliwn", 6_000_000)]
+    [InlineData("un deg chwech triliwn", 16_000_000_000_000)]
+    [InlineData("pump cwintiliwn", 5_000_000_000_000_000_000)]
+    public void ToNumberStillReadsTheFullFormsBeforeAScale(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(Cy));
+
+    [Theory]
     [InlineData(0.0, "gogledd")]
     [InlineData(45.0, "gogledd-ddwyrain")]
     [InlineData(90.0, "dwyrain")]
