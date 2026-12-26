@@ -532,90 +532,91 @@ public struct ByteSize(double byteSize) :
         var cultureFormatter = Configurator.GetFormatter(culture);
 
         // The word must agree with the number as displayed: 1025 bytes is "1 kilobyte", not "1 kilobytes".
+        // An empty literal replaces the unit symbol in numericFormat, so that "P0 B" doesn't turn into the standard format "P0".
         string unitText(DataUnit unit, double value, string numericFormat) =>
             cultureFormatter.DataUnitHumanize(
                 unit,
-                !toSymbol && TryGetDisplayedCount(value, numericFormat.Trim(), provider, out var displayed)
-                    ? (double)displayed
+                !toSymbol && TryGetDisplayedCount(value, numericFormat, provider, out var displayed)
+                    ? Math.Sign(value) * (double)Math.Abs(displayed)
                     : value,
                 toSymbol);
 
         if (has(PebibyteSymbol))
         {
-            format = replace(format, PebibyteSymbol, unitText(DataUnit.Pebibyte, Pebibytes, replace(format, PebibyteSymbol, string.Empty)));
+            format = replace(format, PebibyteSymbol, unitText(DataUnit.Pebibyte, Pebibytes, replace(format, PebibyteSymbol, "''")));
             return output(Pebibytes);
         }
 
         if (has(TebibyteSymbol))
         {
-            format = replace(format, TebibyteSymbol, unitText(DataUnit.Tebibyte, Tebibytes, replace(format, TebibyteSymbol, string.Empty)));
+            format = replace(format, TebibyteSymbol, unitText(DataUnit.Tebibyte, Tebibytes, replace(format, TebibyteSymbol, "''")));
             return output(Tebibytes);
         }
 
         if (has(GibibyteSymbol))
         {
-            format = replace(format, GibibyteSymbol, unitText(DataUnit.Gibibyte, Gibibytes, replace(format, GibibyteSymbol, string.Empty)));
+            format = replace(format, GibibyteSymbol, unitText(DataUnit.Gibibyte, Gibibytes, replace(format, GibibyteSymbol, "''")));
             return output(Gibibytes);
         }
 
         if (has(MebibyteSymbol))
         {
-            format = replace(format, MebibyteSymbol, unitText(DataUnit.Mebibyte, Mebibytes, replace(format, MebibyteSymbol, string.Empty)));
+            format = replace(format, MebibyteSymbol, unitText(DataUnit.Mebibyte, Mebibytes, replace(format, MebibyteSymbol, "''")));
             return output(Mebibytes);
         }
 
         if (has(KibibyteSymbol))
         {
-            format = replace(format, KibibyteSymbol, unitText(DataUnit.Kibibyte, Kibibytes, replace(format, KibibyteSymbol, string.Empty)));
+            format = replace(format, KibibyteSymbol, unitText(DataUnit.Kibibyte, Kibibytes, replace(format, KibibyteSymbol, "''")));
             return output(Kibibytes);
         }
 
         if (has(ExabyteSymbol))
         {
-            format = replace(format, ExabyteSymbol, unitText(DataUnit.Exabyte, Exabytes, replace(format, ExabyteSymbol, string.Empty)));
+            format = replace(format, ExabyteSymbol, unitText(DataUnit.Exabyte, Exabytes, replace(format, ExabyteSymbol, "''")));
             return output(Exabytes);
         }
 
         if (has(PetabyteSymbol))
         {
-            format = replace(format, PetabyteSymbol, unitText(DataUnit.Petabyte, Petabytes, replace(format, PetabyteSymbol, string.Empty)));
+            format = replace(format, PetabyteSymbol, unitText(DataUnit.Petabyte, Petabytes, replace(format, PetabyteSymbol, "''")));
             return output(Petabytes);
         }
 
         if (has(TerabyteSymbol))
         {
-            format = replace(format, TerabyteSymbol, unitText(DataUnit.Terabyte, Terabytes, replace(format, TerabyteSymbol, string.Empty)));
+            format = replace(format, TerabyteSymbol, unitText(DataUnit.Terabyte, Terabytes, replace(format, TerabyteSymbol, "''")));
             return output(Terabytes);
         }
 
         if (has(GigabyteSymbol))
         {
-            format = replace(format, GigabyteSymbol, unitText(DataUnit.Gigabyte, Gigabytes, replace(format, GigabyteSymbol, string.Empty)));
+            format = replace(format, GigabyteSymbol, unitText(DataUnit.Gigabyte, Gigabytes, replace(format, GigabyteSymbol, "''")));
             return output(Gigabytes);
         }
 
         if (has(MegabyteSymbol))
         {
-            format = replace(format, MegabyteSymbol, unitText(DataUnit.Megabyte, Megabytes, replace(format, MegabyteSymbol, string.Empty)));
+            format = replace(format, MegabyteSymbol, unitText(DataUnit.Megabyte, Megabytes, replace(format, MegabyteSymbol, "''")));
             return output(Megabytes);
         }
 
         if (has(KilobyteSymbol))
         {
-            format = replace(format, KilobyteSymbol, unitText(DataUnit.Kilobyte, Kilobytes, replace(format, KilobyteSymbol, string.Empty)));
+            format = replace(format, KilobyteSymbol, unitText(DataUnit.Kilobyte, Kilobytes, replace(format, KilobyteSymbol, "''")));
             return output(Kilobytes);
         }
 
         // Byte and Bit symbol look must be case-sensitive
         if (format.Contains(ByteSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(ByteSymbol, unitText(DataUnit.Byte, Bytes, format.Replace(ByteSymbol, string.Empty)));
+            format = format.Replace(ByteSymbol, unitText(DataUnit.Byte, Bytes, format.Replace(ByteSymbol, "''")));
             return output(Bytes);
         }
 
         if (format.Contains(BitSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(BitSymbol, unitText(DataUnit.Bit, Bits, format.Replace(BitSymbol, string.Empty)));
+            format = format.Replace(BitSymbol, unitText(DataUnit.Bit, Bits, format.Replace(BitSymbol, "''")));
             return output(Bits);
         }
 

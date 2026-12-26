@@ -103,6 +103,12 @@ public class ToFullWordsTests
     [InlineData(1048577, null, "1 megabyte")]
     [InlineData(1048575, null, "1 megabyte")]
     [InlineData(1, "0.0 B", "1.0 byte")]
+    [InlineData(1, "P0 B", "P1 byte")]
+    [InlineData(1, "v0 B", "v1 byte")]
     public void UnitAgreesWithTheDisplayedNumber(double bytes, string? format, string expected) =>
         Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords(format));
+
+    [Fact]
+    public void DisplayedNumberKeepsItsSignForCustomFormatters() =>
+        Assert.Equal("-1 -1", ByteSize.FromBytes(-1025).ToFullWords("0;-0", new CultureInfo("en-BZ")));
 }
