@@ -1281,7 +1281,7 @@ static class LocaleCoverageData
             { "so", "shalay", "2 maalmood" },
             { "ha", "jiya", "kwanaki 2" },
             { "yo", "àná", "ọjọ́ 2" },
-            { "cy", "ddoe", "2 diwrnod" },
+            { "cy", "ddoe", "2 ddiwrnod" },
                     { "hi", "कल", "2 दिन" },
                     { "ne", "हिजो", "2 दिन" },
                     { "or", "ଗତକାଲି", "2 ଦିନ" },

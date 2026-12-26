@@ -779,6 +779,7 @@ surfaces:
           multiple:
             forms:
               default: 'tedni'
+              dual: 'tednoma'
             beforeCount: 'pred'
         month:
           single: 'pred enim mesecem'
@@ -849,6 +850,8 @@ surfaces:
           multiple:
             forms:
               default: 'tednov'
+              dual: 'tedna'
+              paucal: 'tedne'
             beforeCount: 'čez'
         month:
           single: 'čez en mesec'

@@ -390,91 +390,91 @@ surfaces:
       never: 'ஒருபோதும் இல்லை'
       past:
         millisecond:
-          single: '1 மில்லிவிநாடி முன்'
+          single: '1 மில்லிவிநாடிக்கு முன்'
           multiple:
             forms:
-              default: 'மில்லிவிநாடிகள்'
+              default: 'மில்லிவிநாடிகளுக்கு'
             afterCount: 'முன்'
         second:
-          single: '1 வினாடி முன்'
+          single: '1 வினாடிக்கு முன்'
           multiple:
             forms:
-              default: 'வினாடிகள்'
+              default: 'வினாடிகளுக்கு'
             afterCount: 'முன்'
         minute:
-          single: '1 நிமிடம் முன்'
+          single: '1 நிமிடத்திற்கு முன்'
           multiple:
             forms:
-              default: 'நிமிடங்கள்'
+              default: 'நிமிடங்களுக்கு'
             afterCount: 'முன்'
         hour:
-          single: '1 மணி முன்'
+          single: '1 மணிநேரம் முன்'
           multiple:
             forms:
-              default: 'மணிகள்'
+              default: 'மணிநேரம்'
             afterCount: 'முன்'
         day:
           single: 'நேற்று'
           multiple:
             forms:
-              default: 'நாட்கள்'
+              default: 'நாட்களுக்கு'
             afterCount: 'முன்'
         week:
-          single: '1 வாரம் முன்'
+          single: '1 வாரத்திற்கு முன்'
           multiple:
             forms:
-              default: 'வாரங்கள்'
+              default: 'வாரங்களுக்கு'
             afterCount: 'முன்'
         month:
-          single: '1 மாதம் முன்'
+          single: '1 மாதத்துக்கு முன்'
           multiple:
             forms:
-              default: 'மாதங்கள்'
+              default: 'மாதங்களுக்கு'
             afterCount: 'முன்'
         year:
-          single: '1 ஆண்டு முன்'
+          single: '1 ஆண்டிற்கு முன்'
           multiple:
             forms:
-              default: 'ஆண்டுகள்'
+              default: 'ஆண்டுகளுக்கு'
             afterCount: 'முன்'
       future:
         millisecond:
-          single: '1 மில்லிவிநாடி'
+          single: '1 மில்லிவிநாடியில்'
           multiple:
             forms:
               default: 'மில்லிவிநாடிகளில்'
         second:
-          single: '1 வினாடி'
+          single: '1 வினாடியில்'
           multiple:
             forms:
               default: 'வினாடிகளில்'
         minute:
-          single: '1 நிமிடம்'
+          single: '1 நிமிடத்தில்'
           multiple:
             forms:
               default: 'நிமிடங்களில்'
         hour:
-          single: '1 மணி'
+          single: '1 மணிநேரத்தில்'
           multiple:
             forms:
-              default: 'மணிகளில்'
+              default: 'மணிநேரத்தில்'
         day:
           single: 'நாளை'
           multiple:
             forms:
               default: 'நாட்களில்'
         week:
-          single: '1 வாரம்'
+          single: '1 வாரத்தில்'
           multiple:
             forms:
               default: 'வாரங்களில்'
         month:
-          single: '1 மாதம்'
+          single: '1 மாதத்தில்'
           multiple:
             forms:
               default: 'மாதங்களில்'
         year:
-          single: '1 ஆண்டு'
+          single: '1 ஆண்டில்'
           multiple:
             forms:
               default: 'ஆண்டுகளில்'

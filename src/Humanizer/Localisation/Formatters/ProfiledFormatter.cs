@@ -372,6 +372,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
             HasExactDateTwoForm(unit, tense, count);
 
     internal override bool ShouldAppendImplicitDataUnitPluralSuffix(DataUnit dataUnit, double count, FormatterNumberForm form, LocalizedPhraseForms forms, PhraseTemplate? template) =>
+        profile.DataUnitDetector == FormatterNumberDetectorKind.None &&
         base.ShouldAppendImplicitDataUnitPluralSuffix(dataUnit, count, form, forms, template);
 
     internal override bool ShouldAppendImplicitDataUnitPluralSuffixExact(

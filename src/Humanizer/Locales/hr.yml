@@ -473,13 +473,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekundu'
+              paucal: 'milisekunde'
             beforeCount: 'prije'
         second:
           single: 'prije jedne sekunde'
           multiple:
             forms:
               default: 'sekundi'
-              singular: 'sekunde'
+              singular: 'sekundu'
               dual: 'sekunde'
               paucal: 'sekunde'
               plural: 'sekunde'
@@ -489,7 +491,7 @@ surfaces:
           multiple:
             forms:
               default: 'minuta'
-              singular: 'minute'
+              singular: 'minutu'
               dual: 'minute'
               paucal: 'minute'
               plural: 'minute'
@@ -499,7 +501,7 @@ surfaces:
           multiple:
             forms:
               default: 'sati'
-              singular: 'sata'
+              singular: 'sat'
               dual: 'sata'
               paucal: 'sata'
               plural: 'sata'
@@ -509,6 +511,8 @@ surfaces:
           multiple:
             forms:
               default: 'dana'
+              singular: 'dan'
+              paucal: 'dana'
             beforeCount: 'prije'
           template:
             name: 'two'
@@ -518,13 +522,15 @@ surfaces:
           multiple:
             forms:
               default: 'tjedana'
+              singular: 'tjedan'
+              paucal: 'tjedna'
             beforeCount: 'prije'
         month:
           single: 'prije mjesec dana'
           multiple:
             forms:
               default: 'mjeseci'
-              singular: 'mjeseca'
+              singular: 'mjesec'
               dual: 'mjeseca'
               paucal: 'mjeseca'
               plural: 'mjeseca'
@@ -534,7 +540,7 @@ surfaces:
           multiple:
             forms:
               default: 'godina'
-              singular: 'godine'
+              singular: 'godinu'
               dual: 'godine'
               paucal: 'godine'
               plural: 'godine'
@@ -545,13 +551,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekundu'
+              paucal: 'milisekunde'
             beforeCount: 'za'
         second:
           single: 'za jednu sekundu'
           multiple:
             forms:
               default: 'sekundi'
-              singular: 'sekunde'
+              singular: 'sekundu'
               dual: 'sekunde'
               paucal: 'sekunde'
               plural: 'sekunde'
@@ -561,7 +569,7 @@ surfaces:
           multiple:
             forms:
               default: 'minuta'
-              singular: 'minute'
+              singular: 'minutu'
               dual: 'minute'
               paucal: 'minute'
               plural: 'minute'
@@ -571,7 +579,7 @@ surfaces:
           multiple:
             forms:
               default: 'sati'
-              singular: 'sata'
+              singular: 'sat'
               dual: 'sata'
               paucal: 'sata'
               plural: 'sata'
@@ -581,6 +589,8 @@ surfaces:
           multiple:
             forms:
               default: 'dana'
+              singular: 'dan'
+              paucal: 'dana'
             beforeCount: 'za'
           template:
             name: 'two'
@@ -590,13 +600,15 @@ surfaces:
           multiple:
             forms:
               default: 'tjedana'
+              singular: 'tjedan'
+              paucal: 'tjedna'
             beforeCount: 'za'
         month:
           single: 'za mjesec dana'
           multiple:
             forms:
               default: 'mjeseci'
-              singular: 'mjeseca'
+              singular: 'mjesec'
               dual: 'mjeseca'
               paucal: 'mjeseca'
               plural: 'mjeseca'
@@ -606,7 +618,7 @@ surfaces:
           multiple:
             forms:
               default: 'godina'
-              singular: 'godine'
+              singular: 'godinu'
               dual: 'godine'
               paucal: 'godine'
               plural: 'godine'
@@ -622,7 +634,7 @@ surfaces:
         multiple:
           forms:
             default: 'milisekundi'
-            singular: 'milisekunde'
+            singular: 'milisekunda'
             dual: 'milisekunde'
             paucal: 'milisekunde'
             plural: 'milisekunde'
@@ -633,7 +645,7 @@ surfaces:
         multiple:
           forms:
             default: 'sekundi'
-            singular: 'sekunde'
+            singular: 'sekunda'
             dual: 'sekunde'
             paucal: 'sekunde'
             plural: 'sekunde'
@@ -644,7 +656,7 @@ surfaces:
         multiple:
           forms:
             default: 'minuta'
-            singular: 'minute'
+            singular: 'minuta'
             dual: 'minute'
             paucal: 'minute'
             plural: 'minute'
@@ -655,7 +667,7 @@ surfaces:
         multiple:
           forms:
             default: 'sati'
-            singular: 'sata'
+            singular: 'sat'
             dual: 'sata'
             paucal: 'sata'
             plural: 'sata'
@@ -666,6 +678,8 @@ surfaces:
         multiple:
           forms:
             default: 'dana'
+            singular: 'dan'
+            paucal: 'dana'
       week:
         single:
           numeric: '1 tjedan'
@@ -673,7 +687,7 @@ surfaces:
         multiple:
           forms:
             default: 'tjedana'
-            singular: 'tjedna'
+            singular: 'tjedan'
             dual: 'tjedna'
             paucal: 'tjedna'
             plural: 'tjedna'
@@ -684,7 +698,7 @@ surfaces:
         multiple:
           forms:
             default: 'mjeseci'
-            singular: 'mjeseca'
+            singular: 'mjesec'
             dual: 'mjeseca'
             paucal: 'mjeseca'
             plural: 'mjeseca'
@@ -695,7 +709,7 @@ surfaces:
         multiple:
           forms:
             default: 'godina'
-            singular: 'godine'
+            singular: 'godina'
             dual: 'godine'
             paucal: 'godine'
             plural: 'godine'
@@ -703,6 +717,8 @@ surfaces:
       bit:
         forms:
           default: 'bitova'
+          singular: 'bit'
+          paucal: 'bita'
         symbol: 'b'
       byte:
         forms:
