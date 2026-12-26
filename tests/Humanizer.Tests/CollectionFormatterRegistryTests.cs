@@ -7,6 +7,7 @@ public class CollectionFormatterRegistryTests
     [InlineData("bn", "1 ও 2", "1, 2 ও 3")]
     [InlineData("cs", "1 a 2", "1, 2 a 3")]
     [InlineData("el", "1 και 2", "1, 2 και 3")]
+    [InlineData("fa", "1 و 2", "1, 2 و 3")]
     [InlineData("fi", "1 ja 2", "1, 2 ja 3")]
     [InlineData("fil", "1 at 2", "1, 2 at 3")]
     [InlineData("fr", "1 et 2", "1, 2 et 3")]
