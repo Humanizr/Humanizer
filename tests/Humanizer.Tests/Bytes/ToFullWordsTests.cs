@@ -116,6 +116,18 @@ public class ToFullWordsTests
     public void UnitAgreesWithTheDisplayedNumber(double bytes, string? format, string expected) =>
         Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords(format));
 
+    [Fact]
+    public void LiteralDigitsAreReadWithAnExplicitUnitSystem()
+    {
+        var culture = CultureInfo.GetCultureInfo("en-US");
+        Assert.Equal("11 bytes", ByteSize.FromBytes(1).FormatFullWords(ByteSizeUnitSystem.DecimalSi, "'1'0", culture));
+        Assert.Equal("11 bits", ByteSize.FromBits(1).FormatFullWords(ByteSizeUnitSystem.DecimalSi, "'1'0 b", culture));
+    }
+
+    [Fact]
+    public void AttachedUnitDoesNotCreateAStandardFormat() =>
+        Assert.Equal(1.06.ToString("E0''", CultureInfo.CurrentCulture) + "bytes", ByteSize.FromBytes(1.06).ToFullWords("E0B"));
+
     [Theory]
     [InlineData("E0 00")]
     [InlineData("E0")]

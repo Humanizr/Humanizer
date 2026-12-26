@@ -536,9 +536,7 @@ public struct ByteSize(double byteSize) :
         string unitText(DataUnit unit, double value, string numericFormat) =>
             cultureFormatter.DataUnitHumanize(
                 unit,
-                !toSymbol &&
-                (TryParseFormattedCount(value, numericFormat, provider, out var displayed) ||
-                 TryGetDisplayedCount(value, numericFormat, provider, out displayed))
+                !toSymbol && TryGetCountWithLiterals(value, numericFormat, provider, out var displayed)
                     ? Math.Sign(value) * (double)Math.Abs(displayed)
                     : value,
                 toSymbol);
@@ -767,8 +765,8 @@ public struct ByteSize(double byteSize) :
             {
                 var resolvedCountFormat = ReplaceFormatToken(countFormat, "#.##", "0.##");
                 var hasDisplayedCount = unit.DataUnit == DataUnit.Bit
-                    ? TryGetDisplayedCount(Bits, resolvedCountFormat, formatProvider, out var displayedDecimal)
-                    : TryGetDisplayedCount(value, resolvedCountFormat, formatProvider, out displayedDecimal);
+                    ? TryGetCountWithLiterals(Bits, resolvedCountFormat, formatProvider, out var displayedDecimal)
+                    : TryGetCountWithLiterals(value, resolvedCountFormat, formatProvider, out displayedDecimal);
                 if (hasDisplayedCount)
                 {
                     exactPhraseCount = displayedDecimal;
@@ -835,29 +833,34 @@ public struct ByteSize(double byteSize) :
         return string.Concat(value.ToString(ReplaceFormatToken(numericFormat, "#.##", "0.##"), formatProvider), " ", unitText);
     }
 
-    static bool TryGetDisplayedCount(
-        double value,
-        string format,
-        IFormatProvider formatProvider,
-        out decimal count)
+    // Literal digits and separators change the word after the number, but not the choice of the unit.
+    static bool TryGetCountWithLiterals(double value, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseFormattedCount(value.ToString(format, formatProvider), format, formatProvider, out count) ||
+        TryGetDisplayedCount(value, format, formatProvider, out count);
+
+    static bool TryGetCountWithLiterals(long value, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseFormattedCount(value.ToString(format, formatProvider), format, formatProvider, out count) ||
+        TryGetDisplayedCount(value, format, formatProvider, out count);
+
+    static bool TryGetDisplayedCount(double value, string format, IFormatProvider formatProvider, out decimal count)
     {
-        return TryParseFormattedCount(value, SanitizeNumericFormat(format), formatProvider, out count);
+        var numericFormat = SanitizeNumericFormat(format);
+        return TryParseFormattedCount(value.ToString(numericFormat, formatProvider), numericFormat, formatProvider, out count);
     }
 
-    static bool TryParseFormattedCount(
-        double value,
-        string numericFormat,
-        IFormatProvider formatProvider,
-        out decimal count)
+    static bool TryGetDisplayedCount(long value, string format, IFormatProvider formatProvider, out decimal count)
     {
-        var text = value.ToString(numericFormat, formatProvider);
-        return TryParseDisplayedCount(
-                   text,
-                   formatProvider,
-                   IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
-                   out count) &&
-               (count != 0 || !HasNonzeroDigit(text));
+        var numericFormat = SanitizeNumericFormat(format);
+        return TryParseFormattedCount(value.ToString(numericFormat, formatProvider), numericFormat, formatProvider, out count);
     }
+
+    static bool TryParseFormattedCount(string text, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseDisplayedCount(
+            text,
+            formatProvider,
+            IsStandardNumericFormat(format) && format[0] is 'P' or 'p',
+            out count) &&
+        (count != 0 || !HasNonzeroDigit(text));
 
     // Tells a number that decimal rounds to zero, such as 1.0E-30, from a displayed zero.
     static bool HasNonzeroDigit(string text)
@@ -876,20 +879,6 @@ public struct ByteSize(double byteSize) :
         }
 
         return false;
-    }
-
-    static bool TryGetDisplayedCount(
-        long value,
-        string format,
-        IFormatProvider formatProvider,
-        out decimal count)
-    {
-        var numericFormat = SanitizeNumericFormat(format);
-        return TryParseDisplayedCount(
-            value.ToString(numericFormat, formatProvider),
-            formatProvider,
-            IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
-            out count);
     }
 
     static bool TryParseDisplayedCount(
