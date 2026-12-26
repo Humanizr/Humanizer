@@ -175,6 +175,59 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("taxi", "taxis")]
+    [InlineData("Taxi", "Taxis")]
+    [InlineData("TAXI", "TAXIS")]
+    [InlineData("water taxi", "water taxis")]
+    [InlineData("AirportTaxi", "AirportTaxis")]
+    [InlineData("maxi", "maxis")]
+    [InlineData("phobia", "phobias")]
+    [InlineData("PHOBIA", "PHOBIAS")]
+    [InlineData("cumbia", "cumbias")]
+    [InlineData("tibia", "tibias")]
+    [InlineData("daiquiri", "daiquiris")]
+    public void PluralizeKeepsPluralsThatResembleSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, plural.Singularize());
+    }
+
+    [Theory]
+    [InlineData("axis", "axes")]
+    [InlineData("xaxis", "xaxes")]
+    [InlineData("RightAxis", "RightAxes")]
+    [InlineData("TAxis", "TAxes")]
+    [InlineData("mAxis", "mAxes")]
+    [InlineData("BottomAxis", "BottomAxes")]
+    [InlineData("testis", "testes")]
+    [InlineData("bias", "biases")]
+    [InlineData("selection bias", "selection biases")]
+    [InlineData("SelectionBias", "SelectionBiases")]
+    [InlineData("DCBias", "DCBiases")]
+    [InlineData("iris", "irises")]
+    public void PluralizeStillInflectsSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+    }
+
+    [Theory]
+    [InlineData("RightAxes", "RightAxis")]
+    [InlineData("TAxes", "TAxis")]
+    [InlineData("biases", "bias")]
+    [InlineData("SelectionBiases", "SelectionBias")]
+    [InlineData("DCBiases", "DCBias")]
+    [InlineData("irises", "iris")]
+    [InlineData("QuIrises", "QuIris")]
+    public void SingularizeKeepsTheSOfNounsEndingInIsAndAs(string plural, string singular)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("cactuses", "cactus")]
     [InlineData("focuses", "focus")]
     [InlineData("stimuluses", "stimulus")]

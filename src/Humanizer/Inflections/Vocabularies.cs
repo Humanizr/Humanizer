@@ -109,8 +109,8 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
-        "genius|hiatus|hibiscus|hippopotamus|iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
         "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
 
     // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
@@ -125,7 +125,7 @@ public static class Vocabularies
 
         _default.AddPlural("$", "s");
         _default.AddPlural("s$", "s");
-        _default.AddPlural("(ax|test)is$", "$1es");
+        _default.AddPlural("((?<!(?<![a-z])[mt]|(?-i:(?<=[a-z])[MT]))ax|(?-i:Ax)|test)is$", "$1es");
         _default.AddPlural("(vir|alumn|fung|cact|foc|radi|stimul|syllab|nucle)us$", "$1i");
         _default.AddPlural($"({NounsTakingEs})$", "$1es");
         _default.AddPlural("(buffal|tomat|volcan|ech|embarg|her|mosquit|potat|torped|vet)o$", "$1oes");
