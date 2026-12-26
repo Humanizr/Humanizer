@@ -994,7 +994,13 @@ surfaces:
         'vuitantè': 80
         vuitena: 8
         'vuitè': 8
-      ordinalScaleMap: {}
+      ordinalScaleMap:
+        centena: 100
+        'centè': 100
+        milena: 1000
+        'milè': 1000
+        'milionèsim': 1000000
+        'milionèsima': 1000000
       gluedOrdinalScaleSuffixes: {}
 
   ordinal:
