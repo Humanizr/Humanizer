@@ -21,6 +21,7 @@
 //THE SOFTWARE.
 
 using System.Diagnostics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 using static System.Globalization.NumberStyles;
@@ -1726,25 +1727,6 @@ public struct ByteSize(double byteSize) :
         }
 
         const NumberStyles numberStyles = AllowDecimalPoint | AllowThousands | AllowLeadingSign | AllowExponent;
-        if (unitPart.SequenceEqual(BitSymbol))
-        {
-            if (!long.TryParse(
-#if NET
-                numberPart,
-#else
-                numberPart.ToString(),
-#endif
-                numberStyles,
-                formatProvider,
-                out var bits))
-            {
-                return false;
-            }
-
-            result = FromBytesAndBits(bits / (double)BitsInByte, bits);
-            return true;
-        }
-
         if (!double.TryParse(
 #if NET
             numberPart,
@@ -1756,6 +1738,29 @@ public struct ByteSize(double byteSize) :
             out var number))
         {
             return false;
+        }
+
+        if (unitPart.SequenceEqual(BitSymbol))
+        {
+            if (!double.IsFinite(number) ||
+                !BigInteger.TryParse(
+#if NET
+                numberPart,
+#else
+                numberPart.ToString(),
+#endif
+                numberStyles,
+                formatProvider,
+                out var bitCount) ||
+                bitCount < long.MinValue ||
+                bitCount > long.MaxValue)
+            {
+                return false;
+            }
+
+            var bits = (long)bitCount;
+            result = FromBytesAndBits(bits / (double)BitsInByte, bits);
+            return true;
         }
 
         if (unitPart.SequenceEqual(ByteSymbol))
