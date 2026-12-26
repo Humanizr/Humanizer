@@ -5,6 +5,12 @@ public class NorwegianNynorskWordsToNumberTests
 {
     [Theory]
     [InlineData("en billion", 1_000_000_000_000)]
+    [InlineData("ein billion", 1_000_000_000_000)]
+    [InlineData("tjueen", 21)]
+    [InlineData("tjueein", 21)]
+    [InlineData("eitt", 1)]
+    [InlineData("eittusen", 1_000)]
+    [InlineData("to millionar", 2_000_000)]
     [InlineData("totusen billioner", 2_000_000_000_000_000)]
     [InlineData("fem millioner billioner", 5_000_000_000_000_000_000)]
     [InlineData("tre tusen milliarder", 3_000_000_000_000)]
