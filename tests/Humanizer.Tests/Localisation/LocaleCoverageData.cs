@@ -1745,7 +1745,7 @@ static class LocaleCoverageData
             { "sr-Latn", 21, "dvadeset jedan" },
             { "sv", 21, "tjugoett" },
             { "ta", 21, "இருபத்து ஒன்று" },
-            { "th", 21, "ยี่สิบหนึ่ง" },
+            { "th", 21, "ยี่สิบเอ็ด" },
             { "tr", 21, "yirmi bir" },
             { "tk", 21, "ýigrimi bir" },
             { "uk", 21, "двадцять один" },
