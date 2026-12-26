@@ -13,6 +13,23 @@ public class GreekNumberToWordsTests
     public void ToWords_UsesRequestedGender(int number, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToWords(gender, El));
 
+    [Theory]
+    [InlineData(3_000, "τρεις χιλιάδες")]
+    [InlineData(13_000, "δεκατρείς χιλιάδες")]
+    [InlineData(14_000, "δεκατέσσερις χιλιάδες")]
+    [InlineData(23_000, "είκοσι τρεις χιλιάδες")]
+    public void ToWords_AccentsThreeOnlyInsideThirteen(int number, string expected)
+    {
+        Assert.Equal(expected, number.ToWords(El));
+        Assert.Equal(number, expected.ToNumber(El));
+    }
+
+    [Theory]
+    [InlineData(400, "τετρακοσιοστός")]
+    [InlineData(421, "τετρακοσιοστός εικοστός πρώτος")]
+    public void ToOrdinalWords_WritesFourHundredth(int number, string expected) =>
+        Assert.Equal(expected, number.ToOrdinalWords(El));
+
     [Fact]
     public void ToWords_UsesDefaultGender() =>
         Assert.Equal("εννιακόσια", 900.ToWords(El));
