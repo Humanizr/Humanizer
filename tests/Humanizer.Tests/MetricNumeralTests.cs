@@ -142,7 +142,7 @@ public class MetricNumeralTests
     [Fact]
     public void MetricKeepsTheCustomNumberFormatOfEachCulture()
     {
-        foreach (var negativeSign in new[] { "!", "~" })
+        foreach (var negativeSign in new[] { "!", "~", "\u00B5" })
         {
             var culture = new CultureInfo("ar");
             culture.NumberFormat.NegativeSign = negativeSign;
@@ -154,9 +154,18 @@ public class MetricNumeralTests
     }
 
     [Theory]
+    [InlineData("1\u00B5", 1E-6)]
+    [InlineData("1\u03BC", 1E-6)]
+    [InlineData("-2.5 \u00B5", -2.5E-6)]
+    public void FromMetricReadsBothMicroCharacters(string input, double expected) =>
+        Assert.Equal(expected, input.FromMetric(), 15);
+
+    [Theory]
     [InlineData("")]
     [InlineData(" ")]
     [InlineData("\t")]
+    [InlineData("\u00B5")]
+    [InlineData("12\u00B5\u00B5")]
     [InlineData("12yy")]
     [InlineData("-8e")]
     [InlineData("0.12c")]
