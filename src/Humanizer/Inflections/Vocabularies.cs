@@ -113,6 +113,12 @@ public static class Vocabularies
         "genius|hiatus|hibiscus|hippopotamus|iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
         "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
 
+    // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
+    const string LatinNounsEndingInIum =
+        "aquari|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Atri|Cili|Osti)))(?:atri|cili|osti)|auditori|bacteri|collegi|colloqui|compendi|condomini|consorti|crani|crematori|deliri|effluvi|empori|" +
+        "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
+        "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
+
     internal static Vocabulary BuildDefault()
     {
         var _default = new Vocabulary(buildingDefault: true);
@@ -141,9 +147,8 @@ public static class Vocabularies
 
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
-        _default.AddSingular("([dti])a$", "$1um");
-        _default.AddSingular("(?<![a-z])(agenda|armada|beta|cicada|coda|delta|eta|fiesta|iota|pagoda|panda|pasta|quota|rota|siesta|soda|sonata|theta|veranda|vista|zeta)$", "$1");
-        _default.AddSingular("(cafeteria|cantata|encyclopa?edia|gardenia|magnolia|mania|militia|pizzeria|regatta|toccata|topia|vendetta)$", "$1");
+        _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
+        _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
         _default.AddSingular("(him|her|it|my|one)selves$", "$1self");
