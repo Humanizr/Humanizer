@@ -700,7 +700,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
-    dataUnitFallbackTransform: 'trim-trailing-s'
+    dataUnitDetector: 'russian'
     pluralRule: 'russian'
     timeUnitGenders:
       millisecond: 'feminine'
@@ -930,71 +930,105 @@ surfaces:
             dual: 'года'
     dataUnits:
       bit:
-        forms: 'бит'
+        forms:
+          default: 'бит'
+          paucal: 'бита'
         symbol: 'бит'
         template: '{unit}'
       byte:
-        forms: 'байт'
+        forms:
+          default: 'байт'
+          paucal: 'байта'
         symbol: 'Б'
         template: '{unit}'
       kilobyte:
-        forms: 'килобайт'
+        forms:
+          default: 'килобайт'
+          paucal: 'килобайта'
         symbol: 'КБ'
         template: '{unit}'
       megabyte:
-        forms: 'мегабайт'
+        forms:
+          default: 'мегабайт'
+          paucal: 'мегабайта'
         symbol: 'МБ'
         template: '{unit}'
       gigabyte:
-        forms: 'гигабайт'
+        forms:
+          default: 'гигабайт'
+          paucal: 'гигабайта'
         symbol: 'ГБ'
         template: '{unit}'
       terabyte:
-        forms: 'терабайт'
+        forms:
+          default: 'терабайт'
+          paucal: 'терабайта'
         symbol: 'ТБ'
         template: '{unit}'
       decimalKilobyte:
-        forms: 'килобайт'
+        forms:
+          default: 'килобайт'
+          paucal: 'килобайта'
         symbol: 'kB'
         template: '{unit}'
       decimalMegabyte:
-        forms: 'мегабайт'
+        forms:
+          default: 'мегабайт'
+          paucal: 'мегабайта'
         symbol: 'MB'
         template: '{unit}'
       decimalGigabyte:
-        forms: 'гигабайт'
+        forms:
+          default: 'гигабайт'
+          paucal: 'гигабайта'
         symbol: 'GB'
         template: '{unit}'
       decimalTerabyte:
-        forms: 'терабайт'
+        forms:
+          default: 'терабайт'
+          paucal: 'терабайта'
         symbol: 'TB'
         template: '{unit}'
       decimalPetabyte:
-        forms: 'петабайт'
+        forms:
+          default: 'петабайт'
+          paucal: 'петабайта'
         symbol: 'PB'
         template: '{unit}'
       decimalExabyte:
-        forms: 'эксабайт'
+        forms:
+          default: 'эксабайт'
+          paucal: 'эксабайта'
         symbol: 'EB'
         template: '{unit}'
       binaryKibibyte:
-        forms: 'кибибайт'
+        forms:
+          default: 'кибибайт'
+          paucal: 'кибибайта'
         symbol: 'KiB'
         template: '{unit}'
       binaryMebibyte:
-        forms: 'мебибайт'
+        forms:
+          default: 'мебибайт'
+          paucal: 'мебибайта'
         symbol: 'MiB'
         template: '{unit}'
       binaryGibibyte:
-        forms: 'гибибайт'
+        forms:
+          default: 'гибибайт'
+          paucal: 'гибибайта'
         symbol: 'GiB'
         template: '{unit}'
       binaryTebibyte:
-        forms: 'тебибайт'
+        forms:
+          default: 'тебибайт'
+          paucal: 'тебибайта'
         symbol: 'TiB'
         template: '{unit}'
       binaryPebibyte:
-        forms: 'пебибайт'
+        forms:
+          default: 'пебибайт'
+          paucal: 'пебибайта'
         symbol: 'PiB'
         template: '{unit}'
     timeUnits:

@@ -23,6 +23,68 @@ surfaces:
   formatter:
     engine: 'profiled'
     pluralRule: 'singular-plural'
+    exactDateForms:
+      -
+        number: 2
+        form: 'dual'
+        units:
+          - 'millisecond'
+          - 'minute'
+          - 'day'
+          - 'month'
+          - 'year'
+        tenses:
+          - 'past'
+          - 'future'
+      -
+        number: 3
+        form: 'paucal'
+        units:
+          - 'year'
+        tenses:
+          - 'past'
+          - 'future'
+      -
+        number: 4
+        form: 'paucal'
+        units:
+          - 'year'
+        tenses:
+          - 'past'
+          - 'future'
+      -
+        number: 6
+        form: 'paucal'
+        units:
+          - 'year'
+        tenses:
+          - 'past'
+          - 'future'
+    exactTimeSpanForms:
+      -
+        number: 2
+        form: 'dual'
+        units:
+          - 'millisecond'
+          - 'minute'
+          - 'day'
+          - 'month'
+          - 'year'
+      -
+        number: 3
+        form: 'paucal'
+        units:
+          - 'year'
+      -
+        number: 4
+        form: 'paucal'
+        units:
+          - 'year'
+      -
+        number: 6
+        form: 'paucal'
+        units:
+          - 'year'
     dataUnitPluralRule: 'singular-plural'
 
   phrases:
@@ -35,7 +97,8 @@ surfaces:
           multiple:
             forms:
               default: 'milieiliad'
-            template: '{count} milieiliad yn ôl'
+              dual: 'filieiliad'
+            afterCount: 'yn ôl'
         second:
           single: '1 eiliad yn ôl'
           multiple:
@@ -47,7 +110,8 @@ surfaces:
           multiple:
             forms:
               default: 'munud'
-            template: '{count} munud yn ôl'
+              dual: 'funud'
+            afterCount: 'yn ôl'
         hour:
           single: '1 awr yn ôl'
           multiple:
@@ -59,7 +123,8 @@ surfaces:
           multiple:
             forms:
               default: 'diwrnod'
-            template: '{count} diwrnod yn ôl'
+              dual: 'ddiwrnod'
+            afterCount: 'yn ôl'
         week:
           single: '1 wythnos yn ôl'
           multiple:
@@ -71,20 +136,24 @@ surfaces:
           multiple:
             forms:
               default: 'mis'
-            template: '{count} mis yn ôl'
+              dual: 'fis'
+            afterCount: 'yn ôl'
         year:
           single: '1 flwyddyn yn ôl'
           multiple:
             forms:
-              default: 'blwyddyn'
-            template: '{count} blwyddyn yn ôl'
+              default: 'mlynedd'
+              dual: 'flynedd'
+              paucal: 'blynedd'
+            afterCount: 'yn ôl'
       future:
         millisecond:
           single: 'mewn 1 milieiliad'
           multiple:
             forms:
               default: 'milieiliad'
-            template: 'mewn {count} milieiliad'
+              dual: 'filieiliad'
+            beforeCount: 'mewn'
         second:
           single: 'mewn 1 eiliad'
           multiple:
@@ -96,7 +165,8 @@ surfaces:
           multiple:
             forms:
               default: 'munud'
-            template: 'mewn {count} munud'
+              dual: 'funud'
+            beforeCount: 'mewn'
         hour:
           single: 'mewn 1 awr'
           multiple:
@@ -108,7 +178,8 @@ surfaces:
           multiple:
             forms:
               default: 'diwrnod'
-            template: 'mewn {count} diwrnod'
+              dual: 'ddiwrnod'
+            beforeCount: 'mewn'
         week:
           single: 'mewn 1 wythnos'
           multiple:
@@ -120,13 +191,16 @@ surfaces:
           multiple:
             forms:
               default: 'mis'
-            template: 'mewn {count} mis'
+              dual: 'fis'
+            beforeCount: 'mewn'
         year:
           single: 'mewn 1 flwyddyn'
           multiple:
             forms:
-              default: 'blwyddyn'
-            template: 'mewn {count} blwyddyn'
+              default: 'mlynedd'
+              dual: 'flynedd'
+              paucal: 'blynedd'
+            beforeCount: 'mewn'
     duration:
       zero: 'dim amser'
       age:
@@ -138,6 +212,7 @@ surfaces:
         multiple:
           forms:
             default: 'milieiliad'
+            dual: 'filieiliad'
       second:
         single:
           numeric: '1 eiliad'
@@ -152,6 +227,7 @@ surfaces:
         multiple:
           forms:
             default: 'munud'
+            dual: 'funud'
       hour:
         single:
           numeric: '1 awr'
@@ -166,6 +242,7 @@ surfaces:
         multiple:
           forms:
             default: 'diwrnod'
+            dual: 'ddiwrnod'
       week:
         single:
           numeric: '1 wythnos'
@@ -180,13 +257,16 @@ surfaces:
         multiple:
           forms:
             default: 'mis'
+            dual: 'fis'
       year:
         single:
           numeric: '1 flwyddyn'
           words: 'un flwyddyn'
         multiple:
           forms:
-            default: 'blwyddyn'
+            default: 'mlynedd'
+            dual: 'flynedd'
+            paucal: 'blynedd'
     dataUnits:
       bit:
         forms:

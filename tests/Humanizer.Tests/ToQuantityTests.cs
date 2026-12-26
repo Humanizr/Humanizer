@@ -5,6 +5,10 @@ public class ToQuantityTests
     [InlineData("bonus", 1, "1 bonus")]
     [InlineData("bonus", 2, "2 bonuses")]
     [InlineData("gases", 1, "1 gas")]
+    [InlineData("taxis", 1, "1 taxi")]
+    [InlineData("taxis", 2, "2 taxis")]
+    [InlineData("phobias", 1, "1 phobia")]
+    [InlineData("phobias", 2, "2 phobias")]
     public void ToQuantityKeepsTheFinalSOfSingularNouns(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity));
 

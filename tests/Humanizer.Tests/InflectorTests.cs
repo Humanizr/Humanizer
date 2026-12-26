@@ -175,6 +175,59 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("taxi", "taxis")]
+    [InlineData("Taxi", "Taxis")]
+    [InlineData("TAXI", "TAXIS")]
+    [InlineData("water taxi", "water taxis")]
+    [InlineData("AirportTaxi", "AirportTaxis")]
+    [InlineData("maxi", "maxis")]
+    [InlineData("phobia", "phobias")]
+    [InlineData("PHOBIA", "PHOBIAS")]
+    [InlineData("cumbia", "cumbias")]
+    [InlineData("tibia", "tibias")]
+    [InlineData("daiquiri", "daiquiris")]
+    public void PluralizeKeepsPluralsThatResembleSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, plural.Singularize());
+    }
+
+    [Theory]
+    [InlineData("axis", "axes")]
+    [InlineData("xaxis", "xaxes")]
+    [InlineData("RightAxis", "RightAxes")]
+    [InlineData("TAxis", "TAxes")]
+    [InlineData("mAxis", "mAxes")]
+    [InlineData("BottomAxis", "BottomAxes")]
+    [InlineData("testis", "testes")]
+    [InlineData("bias", "biases")]
+    [InlineData("selection bias", "selection biases")]
+    [InlineData("SelectionBias", "SelectionBiases")]
+    [InlineData("DCBias", "DCBiases")]
+    [InlineData("iris", "irises")]
+    public void PluralizeStillInflectsSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+    }
+
+    [Theory]
+    [InlineData("RightAxes", "RightAxis")]
+    [InlineData("TAxes", "TAxis")]
+    [InlineData("biases", "bias")]
+    [InlineData("SelectionBiases", "SelectionBias")]
+    [InlineData("DCBiases", "DCBias")]
+    [InlineData("irises", "iris")]
+    [InlineData("QuIrises", "QuIris")]
+    public void SingularizeKeepsTheSOfNounsEndingInIsAndAs(string plural, string singular)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("cactuses", "cactus")]
     [InlineData("focuses", "focus")]
     [InlineData("stimuluses", "stimulus")]
@@ -428,6 +481,22 @@ public class InflectorTests
     [InlineData("encyclopaedia", "encyclopaedias")]
     [InlineData("cafeteria", "cafeterias")]
     [InlineData("militia", "militias")]
+    [InlineData("lambda", "lambdas")]
+    [InlineData("Lambda", "Lambdas")]
+    [InlineData("LAMBDA", "LAMBDAS")]
+    [InlineData("AzureLambda", "AzureLambdas")]
+    [InlineData("barista", "baristas")]
+    [InlineData("fajita", "fajitas")]
+    [InlineData("enchilada", "enchiladas")]
+    [InlineData("piñata", "piñatas")]
+    [InlineData("propaganda", "propagandas")]
+    [InlineData("hernia", "hernias")]
+    [InlineData("begonia", "begonias")]
+    [InlineData("academia", "academias")]
+    [InlineData("patria", "patrias")]
+    [InlineData("Patria", "Patrias")]
+    [InlineData("magenta", "magentas")]
+    [InlineData("nostalgia", "nostalgias")]
     public void InflectsSingularNounsEndingInDaTaAndIa(string singular, string plural)
     {
         Assert.Equal(plural, singular.Pluralize());
@@ -445,9 +514,66 @@ public class InflectorTests
     [InlineData("bacteria", "bacterium")]
     [InlineData("strata", "stratum")]
     [InlineData("errata", "erratum")]
+    [InlineData("substrata", "substratum")]
+    [InlineData("memoranda", "memorandum")]
+    [InlineData("referenda", "referendum")]
+    [InlineData("quanta", "quantum")]
+    [InlineData("dicta", "dictum")]
+    [InlineData("LeftAtria", "LeftAtrium")]
+    [InlineData("CellCilia", "CellCilium")]
+    [InlineData("LegalDicta", "LegalDictum")]
+    [InlineData("ostia", "ostium")]
+    [InlineData("paramecia", "paramecium")]
+    [InlineData("arboreta", "arboretum")]
+    [InlineData("momenta", "momentum")]
+    [InlineData("aquaria", "aquarium")]
+    [InlineData("atria", "atrium")]
+    [InlineData("auditoria", "auditorium")]
+    [InlineData("compendia", "compendium")]
+    [InlineData("consortia", "consortium")]
+    [InlineData("crania", "cranium")]
+    [InlineData("epithelia", "epithelium")]
+    [InlineData("gymnasia", "gymnasium")]
+    [InlineData("millennia", "millennium")]
+    [InlineData("moratoria", "moratorium")]
+    [InlineData("pseudopodia", "pseudopodium")]
+    [InlineData("symposia", "symposium")]
+    [InlineData("SocialMedia", "SocialMedium")]
     public void SingularizeKeepsLatinPlurals(string plural, string singular)
     {
         Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("caucus", "caucuses")]
+    [InlineData("colossus", "colossuses")]
+    [InlineData("exodus", "exoduses")]
+    [InlineData("isthmus", "isthmuses")]
+    [InlineData("mantis", "mantises")]
+    [InlineData("metropolis", "metropolises")]
+    [InlineData("nimbus", "nimbuses")]
+    [InlineData("opus", "opuses")]
+    [InlineData("plus", "pluses")]
+    [InlineData("ruckus", "ruckuses")]
+    [InlineData("terminus", "terminuses")]
+    [InlineData("corpus", "corpora")]
+    [InlineData("genus", "genera")]
+    [InlineData("chaos", "chaos")]
+    [InlineData("cosmos", "cosmos")]
+    [InlineData("rendezvous", "rendezvous")]
+    [InlineData("tennis", "tennis")]
+    [InlineData("Genus", "Genera")]
+    [InlineData("octopus", "octopuses")]
+    [InlineData("MagnumOpus", "MagnumOpuses")]
+    [InlineData("surplus", "surpluses")]
+    public void InflectsSingularNounsEndingInS(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
         Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
     }
 

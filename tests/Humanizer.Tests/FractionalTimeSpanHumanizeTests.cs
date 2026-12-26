@@ -256,7 +256,7 @@ public class FractionalTimeSpanHumanizeTests
     [InlineData("ga", 7, "7 soicind")]
     [InlineData("ga", 11, "11 soicind")]
     [InlineData("ig", 1.5, "sekọnd 1.5")]
-    [InlineData("hr", 1.1, "1,1 sekunde")]
+    [InlineData("hr", 1.1, "1,1 sekunda")]
     [InlineData("hr", 1.2, "1,2 sekunde")]
     [InlineData("hr", 1.5, "1,5 sekundi")]
     [InlineData("lt", 11, "11 sekundžių")]
