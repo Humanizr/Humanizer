@@ -111,11 +111,12 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
         SegmentedScaleVariant? terminalVariant = null)
     {
         var effectiveVariant = terminalVariant ?? variant;
-        if (number < 13)
+        var units = effectiveVariant == SegmentedScaleVariant.Pluralized
+            ? profile.UnitsPluralized
+            : profile.UnitsDefault;
+        if (number < (ulong)units.Length)
         {
-            return (effectiveVariant == SegmentedScaleVariant.Pluralized
-                ? profile.UnitsPluralized
-                : profile.UnitsDefault)[(int)number];
+            return units[(int)number];
         }
 
         if (number < 100)
