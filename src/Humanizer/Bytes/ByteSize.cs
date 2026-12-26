@@ -840,11 +840,32 @@ public struct ByteSize(double byteSize) :
         out decimal count)
     {
         var numericFormat = SanitizeNumericFormat(format);
+        var text = value.ToString(numericFormat, formatProvider);
         return TryParseDisplayedCount(
-            value.ToString(numericFormat, formatProvider),
-            formatProvider,
-            IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
-            out count);
+                   text,
+                   formatProvider,
+                   IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
+                   out count) &&
+               (count != 0 || !HasNonzeroDigit(text));
+    }
+
+    // Tells a number that decimal rounds to zero, such as 1.0E-30, from a displayed zero.
+    static bool HasNonzeroDigit(string text)
+    {
+        foreach (var character in text)
+        {
+            if (character is 'E' or 'e')
+            {
+                return false;
+            }
+
+            if (character is >= '1' and <= '9')
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     static bool TryGetDisplayedCount(
@@ -927,63 +948,65 @@ public struct ByteSize(double byteSize) :
         }
 
         var result = new StringBuilder(format.Length);
+        var literalDigits = new StringBuilder();
         var quote = '\0';
         var skipped = false;
         for (var index = 0; index < format.Length; index++)
         {
             var character = format[index];
-            var isKept = quote == '\0' &&
-                (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';' ||
-                 (character is 'E' or 'e' &&
-                  index + 1 < format.Length &&
-                  format[index + 1] is '+' or '-' or '0'));
-            if (!isKept)
+            if (quote == '\0')
             {
-                skipped = true;
-            }
-            else if (skipped)
-            {
-                // An empty literal stands for the removed text, so that "E0 00" doesn't turn into the standard format "E000".
-                result.Append("''");
-                skipped = false;
-            }
-
-            if (quote != '\0')
-            {
-                if (character == '\\')
+                if (character is '\'' or '"')
                 {
-                    index++;
+                    quote = character;
                     continue;
                 }
 
-                if (character == quote)
+                if (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';' ||
+                    (character is 'E' or 'e' &&
+                     index + 1 < format.Length &&
+                     format[index + 1] is '+' or '-' or '0'))
                 {
-                    quote = '\0';
+                    AppendLiteral();
+                    result.Append(character);
+                    if (character is 'E' or 'e' && format[index + 1] is '+' or '-')
+                    {
+                        result.Append(format[++index]);
+                    }
+
+                    continue;
                 }
 
-                continue;
-            }
-
-            if (character is '\'' or '"')
-            {
-                quote = character;
-                continue;
-            }
-
-            if (character == '\\')
-            {
-                index++;
-                continue;
-            }
-
-            if (isKept)
-            {
-                result.Append(character);
-                if (character is 'E' or 'e' && format[index + 1] is '+' or '-')
+                if (character == '\\')
                 {
-                    result.Append(format[++index]);
+                    if (++index == format.Length)
+                    {
+                        break;
+                    }
+
+                    character = format[index];
                 }
             }
+            else if (character == quote)
+            {
+                quote = '\0';
+                continue;
+            }
+
+            if (character is >= '0' and <= '9')
+            {
+                literalDigits.Append(character);
+                continue;
+            }
+
+            // Digits followed by other text belong to the number only if they directly follow it.
+            if (!skipped && result.Length > 0)
+            {
+                AppendLiteral();
+            }
+
+            literalDigits.Clear();
+            skipped = true;
         }
 
         if (result.Length == 0)
@@ -991,7 +1014,25 @@ public struct ByteSize(double byteSize) :
             return "0.##";
         }
 
-        return skipped ? result.Append("''").ToString() : result.ToString();
+        if (skipped)
+        {
+            literalDigits.Clear();
+        }
+
+        AppendLiteral();
+        return result.ToString();
+
+        // Literal digits next to the placeholders are part of the displayed number. An empty literal stands for
+        // removed text, so that "E0 00" doesn't turn into the standard format "E000".
+        void AppendLiteral()
+        {
+            if (skipped || literalDigits.Length > 0)
+            {
+                result.Append('\'').Append(literalDigits).Append('\'');
+                literalDigits.Clear();
+                skipped = false;
+            }
+        }
     }
 
     static bool IsStandardNumericFormat(string format)
@@ -1105,12 +1146,6 @@ public struct ByteSize(double byteSize) :
             if (quote != '\0')
             {
                 result[index] = '\0';
-                if (character == '\\' && ++index < result.Length)
-                {
-                    result[index] = '\0';
-                    continue;
-                }
-
                 if (character == quote)
                 {
                     quote = '\0';
