@@ -1442,7 +1442,7 @@ static class LocaleCoverageData
             { "de", 1, "erste" },
             { "de-CH", 1, "erste" },
             { "de-LI", 1, "erste" },
-            { "el", 1, "πρώτος" },
+            { "el", 1, "πρώτη" },
             { "en", 1, "first" },
             { "en-GB", 1, "first" },
             { "en-IN", 1, "one" },
