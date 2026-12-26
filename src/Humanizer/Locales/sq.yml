@@ -538,6 +538,16 @@ surfaces:
         - 'shtatëqind'
         - 'tetëqind'
         - 'nëntëqind'
+      feminineSubHundredReplacements:
+        3: 'tri'
+        23: 'njëzet e tri'
+        33: 'tridhjetë e tri'
+        43: 'dyzet e tri'
+        53: 'pesëdhjetë e tri'
+        63: 'gjashtëdhjetë e tri'
+        73: 'shtatëdhjetë e tri'
+        83: 'tetëdhjetë e tri'
+        93: 'nëntëdhjetë e tri'
       scales:
         -
           value: 1000000000000000000
@@ -606,6 +616,7 @@ surfaces:
         nje: 1
         dy: 2
         tre: 3
+        tri: 3
         'katër': 4
         kater: 4
         'pesë': 5
@@ -791,8 +802,8 @@ surfaces:
   clock:
     engine: 'phrase-clock'
     hourMode: 'h12'
-    hourGender: 'feminine'
-    minuteGender: 'feminine'
+    hourGender: 'masculine'
+    minuteGender: 'masculine'
     min0: 'ora {hour} {dayPeriod}'
     defaultTemplate: 'ora {hour} e {minutes} {dayPeriod}'
     earlyMorning: 'herët në mëngjes'
