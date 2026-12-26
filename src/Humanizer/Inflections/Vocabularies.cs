@@ -119,6 +119,11 @@ public static class Vocabularies
         "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
         "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
 
+    // Used for both directions, so that a plural in -zes always goes back to the same noun.
+    const string NounsEndingInZ =
+        "(?<!me)zz|[clst]z|(?<!a)dz|[ae]nz|(?<!w)inz|warz|" +
+        "topaz|kameez|khoz|showbiz|soyuz|cruz|iaz|ruiz|(?<![a-z])(?:ort|l)iz|[nñ]oz|(?<!trap|fri|e)ez";
+
     internal static Vocabulary BuildDefault()
     {
         var _default = new Vocabulary(buildingDefault: true);
@@ -140,7 +145,7 @@ public static class Vocabularies
         _default.AddPlural("(matr|vert|ind|d)(ix|ex)$", "$1ices");
         _default.AddPlural("(^[m|l])ouse$", "$1ice");
         _default.AddPlural("^(ox)$", "$1en");
-        _default.AddPlural("(\\p{L}(?!h)\\p{L})z$", "$1zes");
+        _default.AddPlural($@"({NounsEndingInZ})(?<=\p{{L}}{{2}}z)$", "$1es");
         _default.AddPlural("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)$", "$1zes");
         _default.AddPlural("(hertz)$", "$1");
         _default.AddPlural("(alumn|alg|larv|vertebr)a$", "$1ae");
@@ -173,7 +178,7 @@ public static class Vocabularies
         _default.AddSingular("(matr|d)ices$", "$1ix");
         _default.AddSingular("(cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
-        _default.AddSingular("((?<!me)zz|[clst]z|(?<!a)dz|[ae]nz|(?<!w)inz|warz|topaz|kameez|khoz|showbiz|soyuz|cruz|iaz|ruiz|(?<![a-z])(?:ort|l)iz|[nñ]oz|(?<!trap|fri|e)ez)es$", "$1");
+        _default.AddSingular($"({NounsEndingInZ})es$", "$1");
         _default.AddSingular("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)zes$", "$1");
         _default.AddSingular("(alumn|alg|larv|vertebr)ae$", "$1a");
         _default.AddSingular("(criteri|phenomen)a$", "$1on");

@@ -593,6 +593,9 @@ public class InflectorTests
     [InlineData("bronze", "bronzes")]
     [InlineData("megahertz", "megahertz")]
     [InlineData("AZ", "AZS")]
+    [InlineData("Boaz", "Boazs")]
+    [InlineData("Radz", "Radzs")]
+    [InlineData("CustomerOrtiz", "CustomerOrtizs")]
     public void InflectsNounsEndingInZ(string singular, string plural)
     {
         Assert.Equal(plural, singular.Pluralize());
