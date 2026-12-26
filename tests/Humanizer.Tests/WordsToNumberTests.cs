@@ -2032,6 +2032,34 @@ public class WordsToNumberTests_UzbekCyrillic
     }
 }
 
+public class WordsToNumberTests_CatalanOrdinals
+{
+    static readonly CultureInfo Catalan = new("ca");
+
+    [Theory]
+    [InlineData(16)]
+    [InlineData(17)]
+    [InlineData(18)]
+    [InlineData(19)]
+    [InlineData(40)]
+    [InlineData(50)]
+    [InlineData(116)]
+    [InlineData(119)]
+    [InlineData(140)]
+    [InlineData(150)]
+    public void OrdinalWordsRoundTrip(int number)
+    {
+        Assert.Equal(number, number.ToOrdinalWords(GrammaticalGender.Masculine, Catalan).ToNumber(Catalan));
+        Assert.Equal(number, number.ToOrdinalWords(GrammaticalGender.Feminine, Catalan).ToNumber(Catalan));
+    }
+
+    [Theory]
+    [InlineData("quarantaè", 40)]
+    [InlineData("cinquantaena", 50)]
+    public void EarlierSpellingsAreStillRead(string words, int expectedNumber) =>
+        Assert.Equal(expectedNumber, words.ToNumber(Catalan));
+}
+
 public class WordsToNumberTests_BareAffixes
 {
     [Theory]
