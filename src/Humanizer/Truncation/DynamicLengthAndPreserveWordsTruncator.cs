@@ -55,29 +55,14 @@ class DynamicLengthAndPreserveWordsTruncator : ITruncator
             return truncationString;
         }
 
-        // We'll scan backward from the end of the string for a whitespace boundary
-        // such that the substring (after trimming) is no longer than allowedContentLength.
-        var candidateStart = value.Length;
-        for (var i = value.Length - 1; i >= 0; i--)
+        // Start at the earliest suffix that fits and skip any partial word.
+        var start = value.Length - allowedContentLength;
+        while (start < value.Length && !char.IsWhiteSpace(value[start - 1]))
         {
-            if (char.IsWhiteSpace(value[i]))
-            {
-                candidateStart = i + 1;
-                var candidateLength = value.Length - candidateStart;
-                if (candidateLength <= allowedContentLength)
-                {
-                    break;
-                }
-            }
-        }
-        var candidate = value[candidateStart..].TrimStart();
-        // If the candidate word is too long (i.e. would be partial) or empty, return just the delimiter.
-        if (candidate.Length > allowedContentLength || candidate.Length == 0)
-        {
-            return truncationString;
+            start++;
         }
 
-        return truncationString + candidate;
+        return StringHumanizeExtensions.Concat(truncationString.AsSpan(), value.AsSpan(start).TrimStart());
     }
 
     static string TruncateFromRight(string value, int length, string truncationString)
@@ -109,7 +94,7 @@ class DynamicLengthAndPreserveWordsTruncator : ITruncator
         return prefix + truncationString;
     }
 
-    // Any whitespace is a word boundary, as in the backward scan in TruncateFromLeft.
+    // Any whitespace is a word boundary, as in TruncateFromLeft.
     static int LastIndexOfWhiteSpace(string value, int startIndex)
     {
         for (var i = startIndex; i >= 0; i--)
