@@ -22,6 +22,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    pluralRule: 'singular-ending-in-one'
     dataUnitDetector: 'singular-plural'
     dataUnitSuffixes:
       singular: '_Singular'
@@ -47,30 +48,35 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунда'
             beforeCount: 'пред'
         second:
           single: 'пред секунда'
           multiple:
             forms:
               default: 'секунди'
+              singular: 'секунда'
             beforeCount: 'пред'
         minute:
           single: 'пред минута'
           multiple:
             forms:
               default: 'минути'
+              singular: 'минута'
             beforeCount: 'пред'
         hour:
           single: 'пред еден час'
           multiple:
             forms:
               default: 'часа'
+              singular: 'час'
             beforeCount: 'пред'
         day:
           single: 'вчера'
           multiple:
             forms:
               default: 'дена'
+              singular: 'ден'
             beforeCount: 'пред'
           template:
             name: 'two'
@@ -80,12 +86,14 @@ surfaces:
           multiple:
             forms:
               default: 'недели'
+              singular: 'недела'
             beforeCount: 'пред'
         month:
           single: 'пред еден месец'
           multiple:
             forms:
               default: 'месеци'
+              singular: 'месец'
               plural: 'месеца'
             beforeCount: 'пред'
         year:
@@ -93,6 +101,7 @@ surfaces:
           multiple:
             forms:
               default: 'години'
+              singular: 'година'
             beforeCount: 'пред'
       future:
         millisecond:
@@ -100,30 +109,35 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунда'
             beforeCount: 'за'
         second:
           single: 'за секунда'
           multiple:
             forms:
               default: 'секунди'
+              singular: 'секунда'
             beforeCount: 'за'
         minute:
           single: 'за минута'
           multiple:
             forms:
               default: 'минути'
+              singular: 'минута'
             beforeCount: 'за'
         hour:
           single: 'за еден час'
           multiple:
             forms:
               default: 'часа'
+              singular: 'час'
             beforeCount: 'за'
         day:
           single: 'утре'
           multiple:
             forms:
               default: 'дена'
+              singular: 'ден'
             beforeCount: 'за'
           template:
             name: 'two'
@@ -133,12 +147,14 @@ surfaces:
           multiple:
             forms:
               default: 'недели'
+              singular: 'недела'
             beforeCount: 'за'
         month:
           single: 'за еден месец'
           multiple:
             forms:
               default: 'месеци'
+              singular: 'месец'
               plural: 'месеца'
             beforeCount: 'за'
         year:
@@ -146,6 +162,7 @@ surfaces:
           multiple:
             forms:
               default: 'години'
+              singular: 'година'
             beforeCount: 'за'
     duration:
       zero: 'нема време'
@@ -158,6 +175,7 @@ surfaces:
         multiple:
           forms:
             default: 'милисекунди'
+            singular: 'милисекунда'
       second:
         single:
           numeric: '1 секунда'
@@ -165,6 +183,7 @@ surfaces:
         multiple:
           forms:
             default: 'секунди'
+            singular: 'секунда'
       minute:
         single:
           numeric: '1 минута'
@@ -172,6 +191,7 @@ surfaces:
         multiple:
           forms:
             default: 'минути'
+            singular: 'минута'
       hour:
         single:
           numeric: '1 час'
@@ -179,6 +199,7 @@ surfaces:
         multiple:
           forms:
             default: 'часа'
+            singular: 'час'
       day:
         single:
           numeric: '1 ден'
@@ -186,6 +207,7 @@ surfaces:
         multiple:
           forms:
             default: 'дена'
+            singular: 'ден'
       week:
         single:
           numeric: '1 недела'
@@ -193,6 +215,7 @@ surfaces:
         multiple:
           forms:
             default: 'недели'
+            singular: 'недела'
       month:
         single:
           numeric: '1 месец'
@@ -200,6 +223,7 @@ surfaces:
         multiple:
           forms:
             default: 'месеци'
+            singular: 'месец'
             plural: 'месеца'
       year:
         single:
@@ -208,6 +232,7 @@ surfaces:
         multiple:
           forms:
             default: 'години'
+            singular: 'година'
     dataUnits:
       bit:
         forms:
