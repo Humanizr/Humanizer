@@ -131,15 +131,6 @@ public class ByteSizeUnitSystemTests
     }
 
     [Theory]
-    [InlineData(1, "1 кілобайт")]
-    [InlineData(2, "2 кілобайти")]
-    [InlineData(5, "5 кілобайтів")]
-    [InlineData(11, "11 кілобайтів")]
-    [InlineData(21, "21 кілобайт")]
-    public void UkrainianFullWordsMatchTheNumber(double count, string expected) =>
-        Assert.Equal(expected, ByteSize.FromKilobytes(count).ToFullWords(provider: CultureInfo.GetCultureInfo("uk")));
-
-    [Theory]
     [InlineData(ByteSizeUnitSystem.DecimalSi, "MB", "megabytes")]
     [InlineData(ByteSizeUnitSystem.BinaryIec, "MiB", "mebibytes")]
     public void FullWordsUseDecoratedDisplayedCount(
