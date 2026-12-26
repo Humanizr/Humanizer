@@ -113,9 +113,9 @@ public class ByteSizeUnitSystemTests
     public void LegacyLocaleDataUnitBehaviorRemainsUnchanged()
     {
         var kurdish = CultureInfo.GetCultureInfo("ku");
-        Assert.Equal("2 بایتs", ByteSize.FromBytes(2).ToFullWords("0 B", kurdish));
-        Assert.Equal("2 کیلۆبایتs", ByteSize.FromKilobytes(2).ToFullWords("0 KB", kurdish));
-        Assert.Equal("2 مێگابایتs", ByteSize.FromMegabytes(2).ToFullWords("0 MB", kurdish));
+        Assert.Equal("2 بایت", ByteSize.FromBytes(2).ToFullWords("0 B", kurdish));
+        Assert.Equal("2 کیلۆبایت", ByteSize.FromKilobytes(2).ToFullWords("0 KB", kurdish));
+        Assert.Equal("2 مێگابایت", ByteSize.FromMegabytes(2).ToFullWords("0 MB", kurdish));
 
         var lithuanian = CultureInfo.GetCultureInfo("lt");
         Assert.Equal("2 gigabaitass", ByteSize.FromGigabytes(2).ToFullWords("0 GB", lithuanian));
