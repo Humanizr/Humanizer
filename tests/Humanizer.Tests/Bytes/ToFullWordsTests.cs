@@ -91,4 +91,68 @@ public class ToFullWordsTests
             FormatterNumberForm.Many,
             ProfiledFormatter.DetectNumberForm(int.MinValue, FormatterNumberDetectorKind.ArabicCardinal));
     }
+
+    [Theory]
+    [InlineData(1025, null, "1 kilobyte")]
+    [InlineData(-1025, null, "-1 kilobyte")]
+    [InlineData(1025, "KB", "1 kilobyte")]
+    [InlineData(1500, "0 KB", "1 kilobyte")]
+    [InlineData(1536, null, "1.5 kilobytes")]
+    [InlineData(1536, "0.0 KB", "1.5 kilobytes")]
+    [InlineData(2049, null, "2 kilobytes")]
+    [InlineData(1048577, null, "1 megabyte")]
+    [InlineData(1048575, null, "1 megabyte")]
+    [InlineData(1, "0.0 B", "1.0 byte")]
+    [InlineData(1, "P0 B", "P1 byte")]
+    [InlineData(1, "P0B", "P1byte")]
+    [InlineData(10, "0'.'0 B", "1.0 byte")]
+    [InlineData(1, "'1'0 B", "11 bytes")]
+    [InlineData(1, "\\10 B", "11 bytes")]
+    [InlineData(1, "0'1' B", "11 bytes")]
+    [InlineData(1, "'No. 2: '0 B", "No. 2: 1 byte")]
+    [InlineData(1.0001, "'\\'0.0000 B", "\\1.0001 bytes")]
+    [InlineData(1537, "'\\'0.0000 KB", "\\1.5010 kilobytes")]
+    [InlineData(1, "v0 B", "v1 byte")]
+    public void UnitAgreesWithTheDisplayedNumber(double bytes, string? format, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(bytes).ToFullWords(format));
+
+    [Fact]
+    public void LiteralDigitsAreReadWithAnExplicitUnitSystem()
+    {
+        var culture = CultureInfo.GetCultureInfo("en-US");
+        Assert.Equal("11 bytes", ByteSize.FromBytes(1).FormatFullWords(ByteSizeUnitSystem.DecimalSi, "'1'0", culture));
+        Assert.Equal("11 bits", ByteSize.FromBits(1).FormatFullWords(ByteSizeUnitSystem.DecimalSi, "'1'0 b", culture));
+    }
+
+    [Fact]
+    public void AttachedUnitDoesNotCreateAStandardFormat() =>
+        Assert.Equal(1.06.ToString("E0''", CultureInfo.CurrentCulture) + "bytes", ByteSize.FromBytes(1.06).ToFullWords("E0B"));
+
+    [Theory]
+    [InlineData("E0 00")]
+    [InlineData("E0")]
+    [InlineData("'~'E0")]
+    public void RemovedTextDoesNotCreateAStandardFormat(string format) =>
+        Assert.Equal(1.06.ToString(format + " ", CultureInfo.CurrentCulture) + "bytes", ByteSize.FromBytes(1.06).ToFullWords(format + " B"));
+
+    [Theory]
+    [InlineData("0.0E+0 B", "1.0E-30 1E-30")]
+    [InlineData("0.0 B", "0.0 0")]
+    public void CountBelowDecimalPrecisionIsNotZero(string format, string expected) =>
+        Assert.Equal(expected, ByteSize.FromBytes(1e-30).ToFullWords(format, new CultureInfo("en-BZ")));
+
+    [Fact]
+    public void LiteralDigitsDoNotChangeTheUnit()
+    {
+        Assert.Equal("1001 B", ByteSize.FromBytes(1).Format(ByteSizeUnitSystem.DecimalSi, "'100'0", CultureInfo.InvariantCulture));
+        Assert.Equal("21023 KB", ByteSize.FromKilobytes(1023).ToString("'2'0", CultureInfo.InvariantCulture));
+    }
+
+    [Fact]
+    public void ZeroWithALiteralDigitUsesTheDisplayedNumber() =>
+        Assert.Equal("1 1", ByteSize.FromBytes(0).ToFullWords("'1'# B", new CultureInfo("en-BZ")));
+
+    [Fact]
+    public void DisplayedNumberKeepsItsSignForCustomFormatters() =>
+        Assert.Equal("-1 -1", ByteSize.FromBytes(-1025).ToFullWords("0;-0", new CultureInfo("en-BZ")));
 }
