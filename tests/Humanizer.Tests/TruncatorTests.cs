@@ -75,8 +75,21 @@ public class TruncatorTests
     [InlineData("Textual with delimiter length less than truncate length and starting word longer than truncate length to truncation string alone", 4, "…")]
     [InlineData("A Text with delimiter length less than truncate length and the first word fit", 2, "A…")]
     [InlineData("A Text with delimiter length equal to truncate length and the first word fit", 1, "…")]
+    [InlineData("Hello, world foo bar", 6, "Hello,…")]
+    [InlineData("Hello, world foo bar", 5, "…")]
+    [InlineData("Is it (really) true or not", 11, "Is it (really)…")]
+    [InlineData("I don't know them", 5, "I…")]
+    [InlineData("Version 3.5 is out now", 9, "Version…")]
     public void TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicNumberOfCharactersAndPreserveWords));
+
+    [Theory]
+    [InlineData("foo bar (world)", 6, "…(world)")]
+    [InlineData("foo bar (world)", 5, "…")]
+    [InlineData("foo bar \"big world\"", 9, "…\"big world\"")]
+    [InlineData("foo well-known", 6, "…")]
+    public void TruncateFromLeftKeepsPunctuationBeforeAWord(string input, int length, string expected) =>
+        Assert.Equal(expected, input.Truncate(length, "…", Truncator.DynamicNumberOfCharactersAndPreserveWords, TruncateFrom.Left));
 
     [Theory(DisplayName = "07 - TruncateWithTruncationString")]
     [InlineData(null, 10, "...", null)]

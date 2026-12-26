@@ -80,6 +80,12 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
             candidateIndex = value.Length;
         }
 
+        // Punctuation after the last counted character does not use up the allowed count.
+        while (candidateIndex < value.Length && IsPunctuation(value[candidateIndex]))
+        {
+            candidateIndex++;
+        }
+
         // If the candidate index is in the middle of a word, backtrack to last whitespace.
         if (candidateIndex < value.Length && !char.IsWhiteSpace(value[candidateIndex]))
         {
@@ -169,6 +175,12 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
             candidateIndex = 0;
         }
 
+        // Punctuation before the first counted character does not use up the allowed count.
+        while (candidateIndex > 0 && IsPunctuation(value[candidateIndex - 1]))
+        {
+            candidateIndex--;
+        }
+
         // If candidateIndex is in the middle of a word, move forward to the next whitespace.
         if (candidateIndex < value.Length && candidateIndex > 0 && !char.IsWhiteSpace(value[candidateIndex - 1]))
         {
@@ -219,4 +231,7 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
 
         return delimiter + suffix;
     }
+
+    static bool IsPunctuation(char value) =>
+        !char.IsLetterOrDigit(value) && !char.IsWhiteSpace(value);
 }
