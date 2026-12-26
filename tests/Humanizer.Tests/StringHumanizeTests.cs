@@ -71,6 +71,13 @@ public class StringHumanizeTests
     [InlineData("done🎉now", "Done now")]
     [InlineData("Foo\U0001D11EBar", "Foo bar")]
     [InlineData("Foo\U00010100Bar", "Foo bar")]
+    [InlineData("Foo\U0001D6C1Bar", "Foo bar")]
+    [InlineData("Foo\U0001091FBar", "Foo bar")]
+    [InlineData("AB\U000E0100", "AB\U000E0100")]
+    [InlineData("page\U0001D7D9.\U0001D7DA", "Page \U0001D7D9.\U0001D7DA")]
+    [InlineData("\U00010428\U00010429", "\U00010400\U00010429")]
+    [InlineData("\U00010400\U00010429\U00010401\U00010429", "\U00010400\U00010429 \U00010429\U00010429")]
+    [InlineData("&\U00010428", "& \U00010400")]
     public void HumanizeKeepsLettersAndDigitsOfEveryScript(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 

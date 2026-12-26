@@ -9,11 +9,9 @@ namespace Humanizer;
 /// </summary>
 public static partial class StringHumanizeExtensions
 {
-    // Combining marks, modifier letters and the supplementary variation selectors, which start with \uDB40.
-    const string Modifiers = @"([\p{M}\p{Lm}]|\uDB40[\uDD00-\uDDEF])*";
+    const string Modifiers = @"[\p{M}\p{Lm}]*";
 
-    // Regex categories never match surrogates. These ranges leave out the emoji, music and other symbol blocks.
-    const string UncasedLetter = @"([\p{Lo}\p{Lm}\p{Nl}]|\uD800[\uDC00-\uDCFF\uDE00-\uDFFF]|[\uD801-\uD832\uD835\uD837-\uD83B\uD840-\uD8BF][\uDC00-\uDFFF])";
+    const string UncasedLetter = @"[\p{Lo}\p{Lm}\p{Nl}]";
 
     const string PascalCaseWordPartsPattern =
         $@"(\p{{Lm}}*(\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)?(\p{{Ll}}{Modifiers})*|\p{{Lm}}*(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
@@ -48,45 +46,77 @@ public static partial class StringHumanizeExtensions
 
     static string FromPascalCaseRegex(string input)
     {
+        var projected = ProjectSupplementaryCharacters(input);
         var result = string.Join(" ", PascalCaseWordPartsRegex()
-            .Matches(input)
+            .Matches(projected)
             // ReSharper disable once RedundantEnumerableCastCall
             .Cast<Match>()
             .Select(match =>
             {
-                var value = match.Value;
-                return value.All(IsUpperOrModifier) &&
-                       (value.Count(char.IsUpper) > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
+                var value = input.Substring(match.Index, match.Length);
+                return match.Value.All(IsUpperOrModifier) &&
+                       (match.Value.Count(char.IsUpper) > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
                     ? value
                     : value.ToLower();
             }));
 
-        if (result.All(c => c is ' ' or '&' || IsUpperOrModifier(c)) && result.Contains(' '))
+        if (ProjectSupplementaryCharacters(result).All(c => c is ' ' or '&' || IsUpperOrModifier(c)) && result.Contains(' '))
         {
             result = result.ToLower();
         }
 
-        if (result.Length > 0 && IsSkippedBeforeFirstLetter(result[0]))
-        {
-            var firstWordIndex = 1;
-            while (firstWordIndex < result.Length && IsSkippedBeforeFirstLetter(result[firstWordIndex]))
-                firstWordIndex++;
-
-            if (firstWordIndex < result.Length)
-            {
-                var characters = result.ToCharArray();
-                characters[firstWordIndex] = char.ToUpper(characters[firstWordIndex]);
-                return new(characters);
-            }
-        }
-
-        return result.Length > 0
-            ? Concat(char.ToUpper(result[0]), result.AsSpan(1, result.Length - 1))
-            : result;
+        return CapitalizeFirstLetter(result);
     }
 
-    static bool IsSkippedBeforeFirstLetter(char c) =>
-        c is ' ' or '&' || char.GetUnicodeCategory(c) is UnicodeCategory.ModifierLetter;
+    static string CapitalizeFirstLetter(string value)
+    {
+        var projected = ProjectSupplementaryCharacters(value);
+        var index = 0;
+        while (index < value.Length && (projected[index] is ' ' or '&' || char.GetUnicodeCategory(projected[index]) is UnicodeCategory.ModifierLetter))
+        {
+            index++;
+        }
+
+        if (index == value.Length)
+        {
+            return value;
+        }
+
+        var length = char.IsSurrogatePair(value, index) ? 2 : 1;
+        var characters = value.ToCharArray();
+        value.Substring(index, length).ToUpper().CopyTo(0, characters, index, length);
+        return new(characters);
+    }
+
+    // Regex categories and the char methods see a supplementary character as two surrogates. This returns a string of the
+    // same length in which each pair is replaced by two characters that the word pattern treats the same way.
+    static string ProjectSupplementaryCharacters(string input)
+    {
+        char[]? projected = null;
+        for (var i = 0; i < input.Length - 1; i++)
+        {
+            if (!char.IsSurrogatePair(input, i))
+            {
+                continue;
+            }
+
+            projected ??= input.ToCharArray();
+            var (first, second) = CharUnicodeInfo.GetUnicodeCategory(input, i) switch
+            {
+                UnicodeCategory.UppercaseLetter => ('A', '\u0301'),
+                UnicodeCategory.LowercaseLetter => ('a', '\u0301'),
+                UnicodeCategory.ModifierLetter => ('\u02B0', '\u02B0'),
+                UnicodeCategory.OtherLetter or UnicodeCategory.LetterNumber => ('\u05D0', '\u05D0'),
+                UnicodeCategory.DecimalDigitNumber => ('0', '0'),
+                UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark => ('\u0301', '\u0301'),
+                _ => ('\uFFFD', '\uFFFD')
+            };
+            projected[i] = first;
+            projected[++i] = second;
+        }
+
+        return projected == null ? input : new(projected);
+    }
 
     static bool IsUpperOrModifier(char c) =>
         char.IsUpper(c) ||
