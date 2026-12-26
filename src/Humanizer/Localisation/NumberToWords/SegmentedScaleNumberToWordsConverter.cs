@@ -47,7 +47,15 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
     }
 
     /// <inheritdoc/>
-    public override string ConvertToOrdinal(int number)
+    public override string ConvertToOrdinal(int number) =>
+        ConvertToOrdinal(number, GrammaticalGender.Masculine);
+
+    /// <inheritdoc/>
+    public override string ConvertToOrdinal(int number, GrammaticalGender gender, WordForm wordForm) =>
+        ConvertToOrdinal(number, gender);
+
+    /// <inheritdoc/>
+    public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number <= 0 || number > profile.MaximumOrdinal)
         {
@@ -56,7 +64,7 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
 
         if (profile.OrdinalMap.TryGetValue(number, out var exactOrdinal))
         {
-            return exactOrdinal;
+            return SelectGender(exactOrdinal, gender);
         }
 
         var parts = new List<string>(4);
@@ -65,7 +73,7 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
         {
             if (profile.OrdinalMap.TryGetValue(remaining, out var exactRemainderOrdinal))
             {
-                parts.Add(exactRemainderOrdinal);
+                parts.Add(SelectGender(exactRemainderOrdinal, gender));
                 return string.Join(" ", parts);
             }
 
@@ -80,7 +88,7 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
                 return string.Empty;
             }
 
-            parts.Add(ordinalSegment);
+            parts.Add(SelectGender(ordinalSegment, gender));
             remaining %= place;
         }
 
@@ -91,10 +99,25 @@ class SegmentedScaleNumberToWordsConverter(SegmentedScaleNumberToWordsProfile pr
                 return string.Empty;
             }
 
-            parts.Add(terminalOrdinal);
+            parts.Add(SelectGender(terminalOrdinal, gender));
         }
 
         return string.Join(" ", parts);
+    }
+
+    /// <summary>
+    /// Picks the form for the gender from an ordinal entry, which holds one form or "masculine|feminine|neuter".
+    /// </summary>
+    static string SelectGender(string variants, GrammaticalGender gender)
+    {
+        var forms = variants.Split('|');
+        var index = gender switch
+        {
+            GrammaticalGender.Feminine => 1,
+            GrammaticalGender.Neuter => 2,
+            _ => 0
+        };
+        return index < forms.Length ? forms[index] : forms[0];
     }
 
     /// <summary>

@@ -30,6 +30,23 @@ public class GreekNumberToWordsTests
     public void ToOrdinalWords_WritesFourHundredth(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(El));
 
+    [Theory]
+    [InlineData(2, GrammaticalGender.Masculine, "δεύτερος")]
+    [InlineData(2, GrammaticalGender.Feminine, "δεύτερη")]
+    [InlineData(2, GrammaticalGender.Neuter, "δεύτερο")]
+    [InlineData(20, GrammaticalGender.Feminine, "εικοστή")]
+    [InlineData(20, GrammaticalGender.Neuter, "εικοστό")]
+    [InlineData(1_121, GrammaticalGender.Feminine, "χιλιοστή εκατοστή εικοστή πρώτη")]
+    public void ToOrdinalWords_UsesRequestedGender(int number, GrammaticalGender gender, string expected)
+    {
+        Assert.Equal(expected, number.ToOrdinalWords(gender, El));
+        Assert.Equal(expected, number.ToOrdinalWords(gender, WordForm.Normal, El));
+    }
+
+    [Fact]
+    public void ToOrdinalWords_IsMasculineByDefault() =>
+        Assert.Equal("δεύτερος", 2.ToOrdinalWords(El));
+
     [Fact]
     public void ToWords_UsesDefaultGender() =>
         Assert.Equal("εννιακόσια", 900.ToWords(El));
