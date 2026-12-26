@@ -572,6 +572,7 @@ surfaces:
         - 'menys '
       ignoredTokens:
         - 'i'
+      allowTerminalOrdinalToken: true
       ordinalAbbreviationSuffixes:
         - 'r'
         - 'n'
