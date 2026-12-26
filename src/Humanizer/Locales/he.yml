@@ -281,10 +281,12 @@ surfaces:
       kilobyte:
         forms:
           default: 'קילובייטים'
+          singular: 'קילובייט'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'מגהבייטים'
+          singular: 'מגהבייט'
         symbol: 'MB'
       gigabyte:
         forms:
@@ -294,6 +296,7 @@ surfaces:
       terabyte:
         forms:
           default: 'טרהבייטים'
+          singular: 'טרהבייט'
         symbol: 'TB'
       decimalKilobyte:
         forms:
