@@ -16,7 +16,7 @@ public class CollectionFormatterRegistryTests
     [InlineData("hy", "1 և 2", "1, 2 և 3")]
     [InlineData("id", "1 dan 2", "1, 2 dan 3")]
     [InlineData("ko", "1 및 2", "1, 2 및 3")]
-    [InlineData("ku", "1 û 2", "1, 2 û 3")]
+    [InlineData("ku", "1 و 2", "1, 2 و 3")]
     [InlineData("lt", "1 ir 2", "1, 2 ir 3")]
     [InlineData("lv", "1 un 2", "1, 2 un 3")]
     [InlineData("ms", "1 dan 2", "1, 2 dan 3")]
