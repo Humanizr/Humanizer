@@ -99,7 +99,7 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
         }
 
         // Compound tens are rendered as "unit + conjunction + tens" in the dual-form family.
-        return $"{profile.UnitsMap[(int)single]} {profile.Conjunction} {profile.TensMap[(int)numberOfTens]}";
+        return $"{GetTens(single, false, false, gender)} {profile.Conjunction} {profile.TensMap[(int)numberOfTens]}";
     }
 
     string GetHundreds(ulong value, bool usePrefixMap, bool usePrefixMapForLowerValueDigits, GrammaticalGender gender)
@@ -153,7 +153,7 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
 
             var count = value / scaleValue;
             var remainder = value % scaleValue;
-            var text = GetScaleText(count, count % 100, scale.Forms, gender);
+            var text = GetScaleText(count, count % 100, scale.Forms);
             if (remainder == 0)
             {
                 return text;
@@ -165,7 +165,7 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
         return GetHundreds(value, false, false, gender);
     }
 
-    string GetScaleText(ulong count, ulong lastTwoDigits, DualFormScale scale, GrammaticalGender gender)
+    string GetScaleText(ulong count, ulong lastTwoDigits, DualFormScale scale)
     {
         if (count == 1)
         {
@@ -182,7 +182,7 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
         if (lastTwoDigits > 10)
         {
             // Large counts keep the singular scale noun after the fully rendered count phrase.
-            return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, gender)} {scale.Singular}";
+            return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, GrammaticalGender.Masculine)} {scale.Singular}";
         }
 
         if (count == 100)
@@ -194,11 +194,11 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
         if (lastTwoDigits is 1 or 2)
         {
             // A trailing one or two is carried by the singular or dual noun itself, as in 101 and 102.
-            return $"{GetHundreds(count - lastTwoDigits, false, false, gender)} {profile.Conjunction} {(lastTwoDigits == 1 ? scale.Singular : scale.Dual)}";
+            return $"{GetHundreds(count - lastTwoDigits, false, false, GrammaticalGender.Masculine)} {profile.Conjunction} {(lastTwoDigits == 1 ? scale.Singular : scale.Dual)}";
         }
 
         // Everything else falls back to the plural scale noun after the rendered count.
-        return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, gender)} {scale.Plural}";
+        return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, GrammaticalGender.Masculine)} {scale.Plural}";
     }
 
     static ulong GetMagnitude(long number) =>
