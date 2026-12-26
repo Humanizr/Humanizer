@@ -1251,7 +1251,7 @@ static class LocaleCoverageData
             { "mt", "il-bieraħ", "jumejn" },
             { "nb", "i går", "2 dager" },
             { "nl", "gisteren", "2 dagen" },
-            { "nn", "i går", "2 dager" },
+            { "nn", "i går", "2 dagar" },
             { "pl", "wczoraj", "2 dni" },
             { "pt", "ontem", "2 dias" },
             { "pt-BR", "ontem", "2 dias" },

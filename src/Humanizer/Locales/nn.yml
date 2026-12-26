@@ -140,6 +140,196 @@ surfaces:
         provenance:
           - 'cldr48'
 
+  phrases:
+    relativeDate:
+      now: 'no'
+      never: 'aldri'
+      past:
+        millisecond:
+          single: 'for eitt millisekund sidan'
+          multiple:
+            forms:
+              default: 'millisekund'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        second:
+          single: 'for eitt sekund sidan'
+          multiple:
+            forms:
+              default: 'sekund'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        minute:
+          single: 'for eitt minutt sidan'
+          multiple:
+            forms:
+              default: 'minutt'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        hour:
+          single: 'for ein time sidan'
+          multiple:
+            forms:
+              default: 'timar'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        day:
+          single: 'i går'
+          multiple:
+            forms:
+              default: 'dagar'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+          template:
+            name: 'two'
+            value: 'i førgår'
+        week:
+          single: 'for ei veke sidan'
+          multiple:
+            forms:
+              default: 'veker'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        month:
+          single: 'for ein månad sidan'
+          multiple:
+            forms:
+              default: 'månadar'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+        year:
+          single: 'for eitt år sidan'
+          multiple:
+            forms:
+              default: 'år'
+            beforeCount: 'for'
+            afterCount: 'sidan'
+      future:
+        millisecond:
+          single: 'om eitt millisekund'
+          multiple:
+            forms:
+              default: 'millisekund'
+            beforeCount: 'om'
+            afterCount: ''
+        second:
+          single: 'om eitt sekund'
+          multiple:
+            forms:
+              default: 'sekund'
+            beforeCount: 'om'
+            afterCount: ''
+        minute:
+          single: 'om eitt minutt'
+          multiple:
+            forms:
+              default: 'minutt'
+            beforeCount: 'om'
+            afterCount: ''
+        hour:
+          single: 'om ein time'
+          multiple:
+            forms:
+              default: 'timar'
+            beforeCount: 'om'
+            afterCount: ''
+        day:
+          single: 'i morgon'
+          multiple:
+            forms:
+              default: 'dagar'
+            beforeCount: 'om'
+            afterCount: ''
+          template:
+            name: 'two'
+            value: 'i overmorgon'
+        week:
+          single: 'om ei veke'
+          multiple:
+            forms:
+              default: 'veker'
+            beforeCount: 'om'
+            afterCount: ''
+        month:
+          single: 'om ein månad'
+          multiple:
+            forms:
+              default: 'månadar'
+            beforeCount: 'om'
+            afterCount: ''
+        year:
+          single: 'om eitt år'
+          multiple:
+            forms:
+              default: 'år'
+            beforeCount: 'om'
+            afterCount: ''
+    duration:
+      zero: 'inga tid'
+      age:
+        template: '{value} gammal'
+      millisecond:
+        single:
+          numeric: '1 millisekund'
+          words: 'eitt millisekund'
+        multiple:
+          forms:
+            default: 'millisekund'
+      second:
+        single:
+          numeric: '1 sekund'
+          words: 'eitt sekund'
+        multiple:
+          forms:
+            default: 'sekund'
+      minute:
+        single:
+          numeric: '1 minutt'
+          words: 'eitt minutt'
+        multiple:
+          forms:
+            default: 'minutt'
+      hour:
+        single:
+          numeric: '1 time'
+          words: 'ein time'
+        multiple:
+          forms:
+            default: 'timar'
+      day:
+        single:
+          numeric: '1 dag'
+          words: 'ein dag'
+        multiple:
+          forms:
+            default: 'dagar'
+      week:
+        single:
+          numeric: '1 veke'
+          words: 'ei veke'
+        multiple:
+          forms:
+            default: 'veker'
+      month:
+        single:
+          numeric: '1 månad'
+          words: 'ein månad'
+        multiple:
+          forms:
+            default: 'månadar'
+      year:
+        single:
+          numeric: '1 år'
+          words: 'eitt år'
+        multiple:
+          forms:
+            default: 'år'
+    timeUnits:
+      week:
+        symbol: 'veke'
+      month:
+        symbol: 'månad'
+
   number:
     words:
       oneDefault: 'ein'
