@@ -29,4 +29,21 @@ public class BengaliWordsToNumberTests
             Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
         }
     }
+
+    [Fact]
+    public void ToNumberReadsNormalizedWords()
+    {
+        for (var number = 0; number < 1_000; number++)
+        {
+            Assert.Equal(number, number.ToWords().Normalize().ToNumber(CultureInfo.CurrentCulture));
+        }
+    }
+
+    [Theory]
+    [InlineData(6)]
+    [InlineData(9)]
+    [InlineData(35)]
+    [InlineData(600)]
+    public void ToDecimalNumberReadsTheIntegerPart(int number) =>
+        Assert.Equal(number + 0.5m, $"{number.ToWords()} দশমিক পাঁচ".ToDecimalNumber(CultureInfo.CurrentCulture));
 }
