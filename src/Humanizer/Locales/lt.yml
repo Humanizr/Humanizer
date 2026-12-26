@@ -631,6 +631,8 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundes'
+              singular: 'milisekundę'
+              plural: 'milisekundžių'
             beforeCount: 'prieš'
         second:
           single: 'prieš vieną sekundę'
@@ -680,6 +682,8 @@ surfaces:
           multiple:
             forms:
               default: 'savaites'
+              singular: 'savaitę'
+              plural: 'savaičių'
             beforeCount: 'prieš'
         month:
           single: 'prieš vieną mėnesį'
@@ -706,6 +710,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundžių'
+              singular: 'milisekundės'
             beforeCount: 'po'
         second:
           single: 'po vienos sekundės'
@@ -713,9 +718,9 @@ surfaces:
             forms:
               default: 'sekundžių'
               singular: 'sekundės'
-              dual: 'sekundės'
-              paucal: 'sekundės'
-              plural: 'sekundės'
+              dual: 'sekundžių'
+              paucal: 'sekundžių'
+              plural: 'sekundžių'
             beforeCount: 'po'
         minute:
           single: 'po minutės'
@@ -723,9 +728,9 @@ surfaces:
             forms:
               default: 'minučių'
               singular: 'minutės'
-              dual: 'minutės'
-              paucal: 'minutės'
-              plural: 'minutės'
+              dual: 'minučių'
+              paucal: 'minučių'
+              plural: 'minučių'
             beforeCount: 'po'
         hour:
           single: 'po valandos'
@@ -733,9 +738,9 @@ surfaces:
             forms:
               default: 'valandų'
               singular: 'valandos'
-              dual: 'valandos'
-              paucal: 'valandos'
-              plural: 'valandos'
+              dual: 'valandų'
+              paucal: 'valandų'
+              plural: 'valandų'
             beforeCount: 'po'
         day:
           single: 'rytoj'
@@ -743,9 +748,9 @@ surfaces:
             forms:
               default: 'dienų'
               singular: 'dienos'
-              dual: 'dienos'
-              paucal: 'dienos'
-              plural: 'dienos'
+              dual: 'dienų'
+              paucal: 'dienų'
+              plural: 'dienų'
             beforeCount: 'po'
           template:
             name: 'two'
@@ -755,6 +760,7 @@ surfaces:
           multiple:
             forms:
               default: 'savaičių'
+              singular: 'savaitės'
             beforeCount: 'po'
         month:
           single: 'po vieno mėnesio'
@@ -762,9 +768,9 @@ surfaces:
             forms:
               default: 'mėnesių'
               singular: 'mėnesio'
-              dual: 'mėnesio'
-              paucal: 'mėnesio'
-              plural: 'mėnesio'
+              dual: 'mėnesių'
+              paucal: 'mėnesių'
+              plural: 'mėnesių'
             beforeCount: 'po'
         year:
           single: 'po vienerių metų'

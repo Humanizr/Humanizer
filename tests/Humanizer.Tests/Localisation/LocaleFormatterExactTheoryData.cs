@@ -239,7 +239,7 @@ public static class LocaleFormatterExactTheoryData
         { "ko", new("2일 전", "3일 전", "4일 전", "5일 전", "11일 전", "21일 전", "2일 후", "3일 후", "4일 후", "5일 후", "11일 후", "21일 후") },
         { "ku", new("2 ڕۆژ لەمەوبەر", "3 ڕۆژ لەمەوبەر", "4 ڕۆژ لەمەوبەر", "5 ڕۆژ لەمەوبەر", "11 ڕۆژ لەمەوبەر", "21 ڕۆژ لەمەوبەر", "2 ڕۆژی دیکە", "3 ڕۆژی دیکە", "4 ڕۆژی دیکە", "5 ڕۆژی دیکە", "11 ڕۆژی دیکە", "21 ڕۆژی دیکە") },
         { "lb", new("virgëschter", "virun 3 Deeg", "viru 4 Deeg", "viru 5 Deeg", "virun 11 Deeg", "virun 21 Deeg", "iwwermuer", "an 3 Deeg", "a 4 Deeg", "a 5 Deeg", "an 11 Deeg", "an 21 Deeg") },
-        { "lt", new("prieš 2 dienas", "prieš 3 dienas", "prieš 4 dienas", "prieš 5 dienas", "prieš 11 dienų", "prieš 21 dieną", "po 2 dienų", "po 3 dienų", "po 4 dienų", "po 5 dienų", "po 11 dienos", "po 21 dienos") },
+        { "lt", new("prieš 2 dienas", "prieš 3 dienas", "prieš 4 dienas", "prieš 5 dienas", "prieš 11 dienų", "prieš 21 dieną", "po 2 dienų", "po 3 dienų", "po 4 dienų", "po 5 dienų", "po 11 dienų", "po 21 dienos") },
         { "lv", new("pirms 2 dienām", "pirms 3 dienām", "pirms 4 dienām", "pirms 5 dienām", "pirms 11 dienām", "pirms 21 dienām", "pēc 2 dienām", "pēc 3 dienām", "pēc 4 dienām", "pēc 5 dienām", "pēc 11 dienām", "pēc 21 dienām") },
         { "ms", new("2 hari yang lalu", "3 hari yang lalu", "4 hari yang lalu", "5 hari yang lalu", "11 hari yang lalu", "21 hari yang lalu", "2 hari dari sekarang", "3 hari dari sekarang", "4 hari dari sekarang", "5 hari dari sekarang", "11 hari dari sekarang", "21 hari dari sekarang") },
         { "mt", new("jumejn ilu", "3 jiem ilu", "4 jiem ilu", "5 jiem ilu", "11 jiem ilu", "21 jiem ilu", "pitgħada", "3 jiem oħra", "4 jiem oħra", "5 jiem oħra", "11 jiem oħra", "21 jiem oħra") },
