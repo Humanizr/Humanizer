@@ -279,7 +279,7 @@ surfaces:
       engine: 'east-asian-grouped'
       zeroWord: '零'
       negativePrefix: '负 '
-      ordinalPrefix: '第 '
+      ordinalPrefix: '第'
       digitWords:
         - '零'
         - '一'
