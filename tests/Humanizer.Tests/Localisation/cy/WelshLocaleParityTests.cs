@@ -17,8 +17,8 @@ public class WelshLocaleParityTests
     [Theory]
     [InlineData(1, TimeUnit.Day, Tense.Past, "ddoe")]
     [InlineData(1, TimeUnit.Day, Tense.Future, "yfory")]
-    [InlineData(2, TimeUnit.Day, Tense.Past, "2 diwrnod yn ôl")]
-    [InlineData(2, TimeUnit.Day, Tense.Future, "mewn 2 diwrnod")]
+    [InlineData(2, TimeUnit.Day, Tense.Past, "2 ddiwrnod yn ôl")]
+    [InlineData(2, TimeUnit.Day, Tense.Future, "mewn 2 ddiwrnod")]
     [InlineData(0, TimeUnit.Second, Tense.Future, "nawr")]
     public void DateHumanize_UsesWelshPhrases(int count, TimeUnit unit, Tense tense, string expected)
     {
@@ -36,8 +36,8 @@ public class WelshLocaleParityTests
     [Theory]
     [InlineData(TimeUnit.Day, 1, false, "1 diwrnod")]
     [InlineData(TimeUnit.Day, 1, true, "un diwrnod")]
-    [InlineData(TimeUnit.Day, 2, false, "2 diwrnod")]
-    [InlineData(TimeUnit.Month, 2, false, "2 mis")]
+    [InlineData(TimeUnit.Day, 2, false, "2 ddiwrnod")]
+    [InlineData(TimeUnit.Month, 2, false, "2 fis")]
     public void TimeSpanHumanize_UsesWelshDurationPhrases(TimeUnit unit, int count, bool toWords, string expected)
     {
         var formatter = Configurator.Formatters.ResolveForCulture(Cy);
