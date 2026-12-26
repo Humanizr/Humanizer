@@ -14,7 +14,7 @@ partial class ToTitleCase : ICulturedStringTransformer
     // \w never matches surrogates. These ranges leave out the emoji planes.
     private const string SupplementaryLetter = @"[\uD800-\uD83B\uD840-\uD888][\uDC00-\uDFFF]";
 
-    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordPart})?";
+    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordCharacter}{WordPart})*'?";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(WordPattern)]
@@ -68,32 +68,12 @@ partial class ToTitleCase : ICulturedStringTransformer
                     return false;
                 }
 
-                if (!IsAsciiWord(current))
+                if (!IsAsciiWord(current) && (current != '\'' || input[i - 1] == '\''))
                 {
                     break;
                 }
 
                 i++;
-            }
-
-            if (i < input.Length && input[i] == '\'')
-            {
-                i++;
-                while (i < input.Length)
-                {
-                    current = input[i];
-                    if (current > '\u007F')
-                    {
-                        return false;
-                    }
-
-                    if (!IsAsciiWord(current))
-                    {
-                        break;
-                    }
-
-                    i++;
-                }
             }
 
             var wordLength = i - wordStart;
