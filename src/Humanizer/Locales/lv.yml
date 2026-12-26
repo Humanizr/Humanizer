@@ -979,20 +979,33 @@ surfaces:
       cardinalMap:
         nulle: 0
         viens: 1
+        viena: 1
         divi: 2
+        divas: 2
         'trīs': 3
         tris: 3
         'četri': 4
         cetri: 4
+        'četras': 4
+        cetras: 4
         pieci: 5
+        piecas: 5
         'seši': 6
         sesi: 6
+        'sešas': 6
+        sesas: 6
         'septiņi': 7
         septini: 7
+        'septiņas': 7
+        septinas: 7
         'astoņi': 8
         astoni: 8
+        'astoņas': 8
+        astonas: 8
         'deviņi': 9
         devini: 9
+        'deviņas': 9
+        devinas: 9
         desmit: 10
         vienpadsmit: 11
         divpadsmit: 12
