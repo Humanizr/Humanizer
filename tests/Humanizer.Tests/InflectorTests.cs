@@ -630,6 +630,8 @@ public class InflectorTests
     [InlineData("some-title: The beginning", "Some Title: The Beginning")]
     [InlineData("some_title:_the_beginning", "Some Title: the Beginning")]
     [InlineData("some title: The_beginning", "Some Title: The Beginning")]
+    [InlineData("\u02BBolelo hawai\u02BBi", "\u02BBOlelo Hawai\u02BBi")]
+    [InlineData("\U00010400\U00010429\U00010401\U00010429", "\U00010400\U00010429 \U00010401\U00010429")]
     [InlineData("thisIs3.5mmLong", "This Is 3.5mm Long")]
     public void Titleize(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Titleize());
