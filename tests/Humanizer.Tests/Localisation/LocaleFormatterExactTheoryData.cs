@@ -719,7 +719,7 @@ public static class LocaleFormatterExactTheoryData
         { "pt", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
         { "pt-BR", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
         { "ro", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
-        { "ru", new("1 бит", "1 байт", "2 байт", "2 килобайт", "2 мегабайт") },
+        { "ru", new("1 бит", "1 байт", "2 байта", "2 килобайта", "2 мегабайта") },
         { "sk", new("1 bitov", "1 bajt", "2 bajty", "2 kilobajty", "2 megabajty") },
         { "sl", new("1 bit", "1 bajt", "2 bajta", "2 kilobajta", "2 megabajta") },
         { "sr", new("1 бит", "1 бајт", "2 бајта", "2 килобајта", "2 мегабајта") },
