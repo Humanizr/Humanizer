@@ -196,11 +196,14 @@ public class InflectorTests
     [InlineData("axis", "axes")]
     [InlineData("xaxis", "xaxes")]
     [InlineData("RightAxis", "RightAxes")]
+    [InlineData("TAxis", "TAxes")]
+    [InlineData("mAxis", "mAxes")]
     [InlineData("BottomAxis", "BottomAxes")]
     [InlineData("testis", "testes")]
     [InlineData("bias", "biases")]
     [InlineData("selection bias", "selection biases")]
     [InlineData("SelectionBias", "SelectionBiases")]
+    [InlineData("DCBias", "DCBiases")]
     [InlineData("iris", "irises")]
     public void PluralizeStillInflectsSingularNounsEndingInS(string singular, string plural)
     {

@@ -109,7 +109,7 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[a-z])(?=B)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=B)))bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
         "genius|hiatus|hibiscus|hippopotamus|(?<!qu)iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
         "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
 
@@ -119,7 +119,7 @@ public static class Vocabularies
 
         _default.AddPlural("$", "s");
         _default.AddPlural("s$", "s");
-        _default.AddPlural("((?<!(?<![a-z])[mt]|(?-i:(?<=[a-z])[MT]))ax|test)is$", "$1es");
+        _default.AddPlural("((?<!(?<![a-z])[mt]|(?-i:(?<=[a-z])[MT]))ax|(?-i:Ax)|test)is$", "$1es");
         _default.AddPlural("(vir|alumn|fung|cact|foc|radi|stimul|syllab|nucle)us$", "$1i");
         _default.AddPlural($"({NounsTakingEs})$", "$1es");
         _default.AddPlural("(buffal|tomat|volcan|ech|embarg|her|mosquit|potat|torped|vet)o$", "$1oes");
