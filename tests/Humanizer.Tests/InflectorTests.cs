@@ -568,6 +568,7 @@ public class InflectorTests
     [InlineData("Franz", "Franzes")]
     [InlineData("Heinz", "Heinzes")]
     [InlineData("furze", "furzes")]
+    [InlineData("winze", "winzes")]
     [InlineData("gaze", "gazes")]
     [InlineData("prize", "prizes")]
     [InlineData("Benz", "Benzes")]

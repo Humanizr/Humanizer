@@ -173,7 +173,7 @@ public static class Vocabularies
         _default.AddSingular("(matr|d)ices$", "$1ix");
         _default.AddSingular("(cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
-        _default.AddSingular("((?<!me)zz|tz|lz|[aei]nz|warz|topaz|kameez|khoz|showbiz|soyuz|cruz|iaz|ruiz|(?<![a-z])ortiz|[nñ]oz|(?<!trap|fri|e)ez)es$", "$1");
+        _default.AddSingular("((?<!me)zz|tz|lz|[ae]nz|heinz|warz|topaz|kameez|khoz|showbiz|soyuz|cruz|iaz|ruiz|(?<![a-z])ortiz|[nñ]oz|(?<!trap|fri|e)ez)es$", "$1");
         _default.AddSingular("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)zes$", "$1");
         _default.AddSingular("(alumn|alg|larv|vertebr)ae$", "$1a");
         _default.AddSingular("(criteri|phenomen)a$", "$1on");
