@@ -63,15 +63,10 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
                 alphaCount++;
             }
 
-            if (alphaCount + dLen == totalLength)
+            // With or without the delimiter, the last counted character fits in the prefix.
+            if (alphaCount + dLen == totalLength || alphaCount == totalLength)
             {
                 candidateIndex = i + 1;
-                break;
-            }
-
-            if (alphaCount == totalLength) // if alpha count without delimiter reached total length
-            {
-                candidateIndex = i;
                 break;
             }
         }
