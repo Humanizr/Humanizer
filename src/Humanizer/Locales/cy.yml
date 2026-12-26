@@ -275,6 +275,37 @@ surfaces:
       terminalRemainderAlternateJoinerInitials: 'aeiouwyh'
       terminalRemainderThreshold: 100
       ordinalSuffix: 'fed'
+      feminineWords:
+        2: 'dwy'
+        3: 'tair'
+        4: 'pedair'
+        12: 'un deg dwy'
+        13: 'un deg tair'
+        14: 'un deg pedair'
+        22: 'dau ddeg dwy'
+        23: 'dau ddeg tair'
+        24: 'dau ddeg pedair'
+        32: 'tri deg dwy'
+        33: 'tri deg tair'
+        34: 'tri deg pedair'
+        42: 'pedwar deg dwy'
+        43: 'pedwar deg tair'
+        44: 'pedwar deg pedair'
+        52: 'pum deg dwy'
+        53: 'pum deg tair'
+        54: 'pum deg pedair'
+        62: 'chwe deg dwy'
+        63: 'chwe deg tair'
+        64: 'chwe deg pedair'
+        72: 'saith deg dwy'
+        73: 'saith deg tair'
+        74: 'saith deg pedair'
+        82: 'wyth deg dwy'
+        83: 'wyth deg tair'
+        84: 'wyth deg pedair'
+        92: 'naw deg dwy'
+        93: 'naw deg tair'
+        94: 'naw deg pedair'
       words:
         - 'sero'
         - 'un'
@@ -2049,6 +2080,36 @@ surfaces:
             98: 'naw deg wyth cant'
             99: 'naw deg naw cant'
       additionalCardinals:
+        'dwy': 2
+        'tair': 3
+        'pedair': 4
+        'un deg dwy': 12
+        'un deg tair': 13
+        'un deg pedair': 14
+        'dau ddeg dwy': 22
+        'dau ddeg tair': 23
+        'dau ddeg pedair': 24
+        'tri deg dwy': 32
+        'tri deg tair': 33
+        'tri deg pedair': 34
+        'pedwar deg dwy': 42
+        'pedwar deg tair': 43
+        'pedwar deg pedair': 44
+        'pum deg dwy': 52
+        'pum deg tair': 53
+        'pum deg pedair': 54
+        'chwe deg dwy': 62
+        'chwe deg tair': 63
+        'chwe deg pedair': 64
+        'saith deg dwy': 72
+        'saith deg tair': 73
+        'saith deg pedair': 74
+        'wyth deg dwy': 82
+        'wyth deg tair': 83
+        'wyth deg pedair': 84
+        'naw deg dwy': 92
+        'naw deg tair': 93
+        'naw deg pedair': 94
         'pump cant': 500
         'pump cwintiliwn': 5000000000000000000
       negativePrefixes:

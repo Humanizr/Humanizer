@@ -792,6 +792,7 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "ordinalSuffix", null, null, null, "", null, null),
                             Member("string-array", "words", null, null, null, null, null, null),
                             ScaleMember("scales", "linked-vigesimal-scale-array", "value", "name"),
+                            Member("nullable-int-string-dictionary", "feminineWords", null, null, null, null, null, "empty"),
                             Member("nullable-int-string-dictionary", "ordinalExceptions", null, null, null, null, null, "empty"),
                             Member("string", "terminalRemainderAlternateJoiner", null, null, null, "", null, null),
                             Member("string", "terminalRemainderAlternateJoinerInitials", null, null, null, "", null, null)
