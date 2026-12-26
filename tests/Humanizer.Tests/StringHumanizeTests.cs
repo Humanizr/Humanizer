@@ -66,7 +66,11 @@ public class StringHumanizeTests
     [InlineData("葛\U000E0100城", "葛\U000E0100城")]
     [InlineData("صفحة٣", "صفحة ٣")]
     [InlineData("page１２", "Page １２")]
+    [InlineData("\u02BB\u014Clelo", "\u02BB\u014Clelo")]
+    [InlineData("\u02BBolelo", "\u02BBOlelo")]
     [InlineData("done🎉now", "Done now")]
+    [InlineData("Foo\U0001D11EBar", "Foo bar")]
+    [InlineData("Foo\U00010100Bar", "Foo bar")]
     public void HumanizeKeepsLettersAndDigitsOfEveryScript(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 

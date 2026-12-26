@@ -12,11 +12,11 @@ public static partial class StringHumanizeExtensions
     // Combining marks, modifier letters and the supplementary variation selectors, which start with \uDB40.
     const string Modifiers = @"([\p{M}\p{Lm}]|\uDB40[\uDD00-\uDDEF])*";
 
-    // Regex categories never match surrogates. These ranges leave out the emoji planes.
-    const string UncasedLetter = @"([\p{Lo}\p{Lm}\p{Nl}]|[\uD800-\uD83B\uD840-\uD8BF][\uDC00-\uDFFF])";
+    // Regex categories never match surrogates. These ranges leave out the emoji, music and other symbol blocks.
+    const string UncasedLetter = @"([\p{Lo}\p{Lm}\p{Nl}]|\uD800[\uDC00-\uDCFF\uDE00-\uDFFF]|[\uD801-\uD832\uD835\uD837-\uD83B\uD840-\uD8BF][\uDC00-\uDFFF])";
 
     const string PascalCaseWordPartsPattern =
-        $@"((\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)?(\p{{Ll}}{Modifiers})*|(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
+        $@"(\p{{Lm}}*(\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)?(\p{{Ll}}{Modifiers})*|\p{{Lm}}*(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(PascalCaseWordPartsPattern, RegexOptions.IgnorePatternWhitespace | RegexOptions.ExplicitCapture)]
@@ -66,10 +66,10 @@ public static partial class StringHumanizeExtensions
             result = result.ToLower();
         }
 
-        if (result.Length > 0 && result[0] == '&')
+        if (result.Length > 0 && IsSkippedBeforeFirstLetter(result[0]))
         {
             var firstWordIndex = 1;
-            while (firstWordIndex < result.Length && result[firstWordIndex] is ' ' or '&')
+            while (firstWordIndex < result.Length && IsSkippedBeforeFirstLetter(result[firstWordIndex]))
                 firstWordIndex++;
 
             if (firstWordIndex < result.Length)
@@ -84,6 +84,9 @@ public static partial class StringHumanizeExtensions
             ? Concat(char.ToUpper(result[0]), result.AsSpan(1, result.Length - 1))
             : result;
     }
+
+    static bool IsSkippedBeforeFirstLetter(char c) =>
+        c is ' ' or '&' || char.GetUnicodeCategory(c) is UnicodeCategory.ModifierLetter;
 
     static bool IsUpperOrModifier(char c) =>
         char.IsUpper(c) ||
