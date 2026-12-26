@@ -140,5 +140,60 @@ surfaces:
         provenance:
           - 'cldr48'
 
+  number:
+    words:
+      oneDefault: 'ein'
+      oneMasculine: 'ein'
+      oneNeuter: 'eitt'
+      hundredCompositeSingularWord: 'eitthundre'
+      thousandCompositeSingularWord: 'eittusen'
+      unitsMap:
+        1: 'ein'
+      scales:
+        -
+          value: 1000000000000
+          name: 'billion'
+          plural: 'billionar'
+          prefix: ' '
+          postfix: ' '
+          displayOneUnit: true
+          gender: 'masculine'
+        -
+          value: 1000000000
+          name: 'milliard'
+          plural: 'milliardar'
+          prefix: ' '
+          postfix: ' '
+          displayOneUnit: true
+          gender: 'masculine'
+        -
+          value: 1000000
+          name: 'million'
+          plural: 'millionar'
+          prefix: ' '
+          postfix: ' '
+          displayOneUnit: true
+          gender: 'masculine'
+    parse:
+      cardinalMap:
+        ein: 1
+        eit: 1
+        eitt: 1
+        millionar: 1000000
+        milliardar: 1000000000
+        billionar: 1000000000000
+      largeScales:
+        - 'billionar'
+        - 'billioner'
+        - 'billion'
+        - 'milliardar'
+        - 'milliarder'
+        - 'milliard'
+        - 'millionar'
+        - 'millioner'
+        - 'million'
+        - 'tusen'
+        - 'hundre'
+
   clock:
     hourOneWord: 'eit'

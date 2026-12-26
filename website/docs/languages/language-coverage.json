@@ -3677,12 +3677,12 @@
           "via": null
         },
         "numberWords": {
-          "kind": "via",
-          "via": "nb"
+          "kind": "own",
+          "via": null
         },
         "numberParse": {
-          "kind": "via",
-          "via": "nb"
+          "kind": "own",
+          "via": null
         },
         "numericOrdinal": {
           "kind": "via",
