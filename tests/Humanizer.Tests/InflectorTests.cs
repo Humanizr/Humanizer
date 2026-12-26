@@ -406,6 +406,8 @@ public class InflectorTests
     [InlineData("criteriums", "criterium")]
     [InlineData("spandexes", "spandex")]
     [InlineData("spandices", "spandex")]
+    [InlineData("cortices", "cortex")]
+    [InlineData("vortices", "vortex")]
     [InlineData("himselves", "himself")]
     [InlineData("herselves", "herself")]
     [InlineData("itselves", "itself")]
@@ -542,6 +544,77 @@ public class InflectorTests
     public void SingularizeKeepsLatinPlurals(string plural, string singular)
     {
         Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("quartz", "quartzes")]
+    [InlineData("Quartz", "Quartzes")]
+    [InlineData("klutz", "klutzes")]
+    [InlineData("blintz", "blintzes")]
+    [InlineData("waltz", "waltzes")]
+    [InlineData("buzz", "buzzes")]
+    [InlineData("topaz", "topazes")]
+    [InlineData("kameez", "kameezes")]
+    [InlineData("kolkhoz", "kolkhozes")]
+    [InlineData("schmalz", "schmalzes")]
+    [InlineData("Lopez", "Lopezes")]
+    [InlineData("Cruz", "Cruzes")]
+    [InlineData("Diaz", "Diazes")]
+    [InlineData("Ruiz", "Ruizes")]
+    [InlineData("Ortiz", "Ortizes")]
+    [InlineData("Muñoz", "Muñozes")]
+    [InlineData("Schwarz", "Schwarzes")]
+    [InlineData("Franz", "Franzes")]
+    [InlineData("Heinz", "Heinzes")]
+    [InlineData("Prinz", "Prinzes")]
+    [InlineData("Mickiewicz", "Mickiewiczes")]
+    [InlineData("Kalisz", "Kaliszes")]
+    [InlineData("Rydz", "Rydzes")]
+    [InlineData("Liz", "Lizes")]
+    [InlineData("adze", "adzes")]
+    [InlineData("HandAdze", "HandAdzes")]
+    [InlineData("furze", "furzes")]
+    [InlineData("winze", "winzes")]
+    [InlineData("gaze", "gazes")]
+    [InlineData("prize", "prizes")]
+    [InlineData("Benz", "Benzes")]
+    [InlineData("trapeze", "trapezes")]
+    [InlineData("breeze", "breezes")]
+    [InlineData("doze", "dozes")]
+    [InlineData("mezze", "mezzes")]
+    [InlineData("jazz", "jazzes")]
+    [InlineData("quiz", "quizzes")]
+    [InlineData("whiz", "whizzes")]
+    [InlineData("fez", "fezzes")]
+    [InlineData("BlueFez", "BlueFezzes")]
+    [InlineData("frieze", "friezes")]
+    [InlineData("size", "sizes")]
+    [InlineData("bronze", "bronzes")]
+    [InlineData("megahertz", "megahertz")]
+    [InlineData("AZ", "AZS")]
+    [InlineData("Boaz", "Boazs")]
+    [InlineData("Radz", "Radzs")]
+    [InlineData("CustomerOrtiz", "CustomerOrtizs")]
+    public void InflectsNounsEndingInZ(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("codex", "codices")]
+    public void InflectsLatinNounsEndingInEx(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(plural, singular.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(plural, plural.Pluralize(inputIsKnownToBeSingular: false));
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
         Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
     }
 
