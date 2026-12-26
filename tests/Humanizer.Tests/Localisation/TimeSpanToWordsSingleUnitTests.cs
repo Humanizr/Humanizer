@@ -27,7 +27,7 @@ public class TimeSpanToWordsSingleUnitTests
         { "el", TimeUnit.Hour, "μία ώρα", true },
         { "el", TimeUnit.Day, "μία μέρα", true },
         { "el", TimeUnit.Week, "μία βδομάδα", true },
-        // Nominative citation uses μήνας / έτος. Numeric Humanize keeps μήνα / χρόνο.
+        // Nominative citation uses μήνας / έτος. Numeric Humanize uses μήνας / χρόνος.
         { "el", TimeUnit.Month, "ένας μήνας", true },
         { "el", TimeUnit.Year, "ένα έτος", true },
         { "hr", TimeUnit.Millisecond, "jedna milisekunda", true },
@@ -205,13 +205,13 @@ public class TimeSpanToWordsSingleUnitTests
     }
 
     [Fact]
-    public void GreekNumericDurationKeepsAccusativeLexeme()
+    public void GreekNumericDurationUsesTheNominative()
     {
         var culture = new CultureInfo("el");
 
-        Assert.Equal("1 μήνα", TimeSpan.FromDays(31).Humanize(culture: culture, maxUnit: TimeUnit.Month));
+        Assert.Equal("1 μήνας", TimeSpan.FromDays(31).Humanize(culture: culture, maxUnit: TimeUnit.Month));
         Assert.Equal("ένας μήνας", TimeSpan.FromDays(31).Humanize(toWords: true, culture: culture, maxUnit: TimeUnit.Month));
-        Assert.Equal("1 χρόνο", TimeSpan.FromDays(366).Humanize(culture: culture, maxUnit: TimeUnit.Year));
+        Assert.Equal("1 χρόνος", TimeSpan.FromDays(366).Humanize(culture: culture, maxUnit: TimeUnit.Year));
         Assert.Equal("ένα έτος", TimeSpan.FromDays(366).Humanize(toWords: true, culture: culture, maxUnit: TimeUnit.Year));
     }
 
