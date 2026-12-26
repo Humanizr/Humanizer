@@ -122,13 +122,22 @@ public class ByteSizeUnitSystemTests
 
         var ukrainian = CultureInfo.GetCultureInfo("uk");
         var zero = new ByteSize(0);
-        Assert.Equal("0 біт", zero.ToFullWords("0 b", ukrainian));
-        Assert.Equal("0 байт", zero.ToFullWords("0 B", ukrainian));
-        Assert.Equal("0 кілобайт", zero.ToFullWords("0 KB", ukrainian));
-        Assert.Equal("0 мегабайт", zero.ToFullWords("0 MB", ukrainian));
-        Assert.Equal("0 гігабайт", zero.ToFullWords("0 GB", ukrainian));
-        Assert.Equal("0 терабайт", zero.ToFullWords("0 TB", ukrainian));
+        Assert.Equal("0 бітів", zero.ToFullWords("0 b", ukrainian));
+        Assert.Equal("0 байтів", zero.ToFullWords("0 B", ukrainian));
+        Assert.Equal("0 кілобайтів", zero.ToFullWords("0 KB", ukrainian));
+        Assert.Equal("0 мегабайтів", zero.ToFullWords("0 MB", ukrainian));
+        Assert.Equal("0 гігабайтів", zero.ToFullWords("0 GB", ukrainian));
+        Assert.Equal("0 терабайтів", zero.ToFullWords("0 TB", ukrainian));
     }
+
+    [Theory]
+    [InlineData(1, "1 кілобайт")]
+    [InlineData(2, "2 кілобайти")]
+    [InlineData(5, "5 кілобайтів")]
+    [InlineData(11, "11 кілобайтів")]
+    [InlineData(21, "21 кілобайт")]
+    public void UkrainianFullWordsMatchTheNumber(double count, string expected) =>
+        Assert.Equal(expected, ByteSize.FromKilobytes(count).ToFullWords(provider: CultureInfo.GetCultureInfo("uk")));
 
     [Theory]
     [InlineData(ByteSizeUnitSystem.DecimalSi, "MB", "megabytes")]
