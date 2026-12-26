@@ -2058,6 +2058,8 @@ public class WordsToNumberTests_CatalanOrdinals
     [InlineData(3500)]
     [InlineData(1000040)]
     [InlineData(2000000)]
+    [InlineData(1000000000)]
+    [InlineData(1002000000)]
     public void OrdinalWordsRoundTrip(int number)
     {
         Assert.Equal(number, number.ToOrdinalWords(GrammaticalGender.Masculine, Catalan).ToNumber(Catalan));
