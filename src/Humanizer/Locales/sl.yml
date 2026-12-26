@@ -1154,6 +1154,8 @@ surfaces:
         - 'devetsto'
       feminineOne: 'ena'
       feminineTwo: 'dve'
+      neuterOne: 'eno'
+      neuterTwo: 'dve'
       ordinalSuffix: 'i|a|o'
       ordinalCompoundJoiner: ''
       ordinalUnitsMap:

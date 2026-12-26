@@ -858,6 +858,7 @@ surfaces:
         - 'деветсто'
       feminineOne: 'једна'
       feminineTwo: 'две'
+      neuterOne: 'једно'
       ordinalUnitsMap:
         - 'нулти|нулта|нулто'
         - 'први|прва|прво'

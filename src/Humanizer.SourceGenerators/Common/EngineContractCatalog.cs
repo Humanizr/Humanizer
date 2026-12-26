@@ -831,6 +831,8 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string-array", "hundredsMap", null, null, null, null, null, null),
                             Member("string", "feminineOne", null, null, null, null, null, null),
                             Member("string", "feminineTwo", null, null, null, null, null, null),
+                            Member("nullable-string", "neuterOne", null, null, null, null, null, null),
+                            Member("nullable-string", "neuterTwo", null, null, null, null, null, null),
                             Member("string", "ordinalSuffix", null, null, null, "", null, null),
                             Member("string", "ordinalCompoundJoiner", null, null, null, " ", null, null),
                             Member("string-array", "ordinalUnitsMap", null, null, null, null, null, null),

@@ -1039,6 +1039,7 @@ surfaces:
         - 'devetsto'
       feminineOne: 'jedna'
       feminineTwo: 'dvije'
+      neuterOne: 'jedno'
       ordinalUnitsMap:
         - 'nulti|nulta|nulto'
         - 'prvi|prva|prvo'
