@@ -97,6 +97,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mēneši'
+                    singular: 'mēnesis'
               provenance:
                 - 'cldr48'
             year:
@@ -107,6 +108,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'gadi'
+                    singular: 'gads'
 
               provenance:
                 - 'cldr48'
@@ -587,6 +589,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    pluralRule: 'singular-ending-in-one'
     dataUnitFallbackTransform: 'latvian'
 
   phrases:
@@ -599,6 +602,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundēm'
+              singular: 'milisekundes'
             beforeCount: 'pirms'
         second:
           single: 'pirms sekundes'
@@ -636,6 +640,7 @@ surfaces:
           multiple:
             forms:
               default: 'nedēļām'
+              singular: 'nedēļas'
             beforeCount: 'pirms'
         month:
           single: 'pirms mēneša'
@@ -657,6 +662,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundēm'
+              singular: 'milisekundes'
             beforeCount: 'pēc'
         second:
           single: 'pēc sekundes'
@@ -694,6 +700,7 @@ surfaces:
           multiple:
             forms:
               default: 'nedēļām'
+              singular: 'nedēļas'
             beforeCount: 'pēc'
         month:
           single: 'pēc mēneša'
@@ -768,6 +775,7 @@ surfaces:
         multiple:
           forms:
             default: 'mēneši'
+            singular: 'mēnesis'
       year:
         single:
           numeric: '1 gads'
@@ -775,6 +783,7 @@ surfaces:
         multiple:
           forms:
             default: 'gadi'
+            singular: 'gads'
     dataUnits:
       bit:
         forms:

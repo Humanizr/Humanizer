@@ -832,6 +832,7 @@ public sealed partial class HumanizerSourceGenerator
             {
                 null or "none" => [],
                 "singular-plural" => ["default", "plural"],
+                "singular-ending-in-one" => ["default", "singular"],
                 "arabic-like" => ["default", "dual", "plural"],
                 "arabic-cardinal" => ["default", "zero", "dual", "plural", "many"],
                 "between2-and4-paucal" or "polish" => ["default", "paucal"],

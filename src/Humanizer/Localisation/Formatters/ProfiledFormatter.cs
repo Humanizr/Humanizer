@@ -28,6 +28,11 @@ enum FormatterNumberDetectorKind
     ArabicCardinal,
 
     /// <summary>
+    /// Use singular for values ending in one, except eleven, and the default form for every other value.
+    /// </summary>
+    SingularEndingInOne,
+
+    /// <summary>
     /// Use a paucal form for values between two and four.
     /// </summary>
     Between2And4Paucal,
@@ -280,7 +285,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         CardinalPluralCategory category) =>
         profile.DataUnitDetector switch
         {
-            FormatterNumberDetectorKind.None =>
+            FormatterNumberDetectorKind.None or FormatterNumberDetectorKind.SingularEndingInOne =>
                 category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
             FormatterNumberDetectorKind.SingularPlural =>
                 category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
@@ -421,6 +426,8 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         {
             FormatterNumberDetectorKind.None => FormatterNumberForm.Default,
             FormatterNumberDetectorKind.SingularPlural => absoluteNumber == 1 ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
+            FormatterNumberDetectorKind.SingularEndingInOne =>
+                absoluteNumber % 10 == 1 && absoluteNumber % 100 != 11 ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
             FormatterNumberDetectorKind.ArabicLike => absoluteNumber switch
             {
                 1 => FormatterNumberForm.Singular,

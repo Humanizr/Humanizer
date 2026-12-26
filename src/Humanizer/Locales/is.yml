@@ -361,6 +361,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    pluralRule: 'singular-ending-in-one'
     dataUnitFallbackTransform: 'trim-trailing-s'
     timeUnitGenders:
       millisecond: 'feminine'
@@ -382,6 +383,7 @@ surfaces:
           multiple:
             forms:
               default: 'millisekúndum'
+              singular: 'millisekúndu'
             beforeCount: 'fyrir'
         second:
           single: 'fyrir einni sekúndu'
@@ -419,6 +421,7 @@ surfaces:
           multiple:
             forms:
               default: 'vikum'
+              singular: 'viku'
             beforeCount: 'fyrir'
         month:
           single: 'fyrir einum mánuði'
@@ -440,6 +443,7 @@ surfaces:
           multiple:
             forms:
               default: 'millisekúndur'
+              singular: 'millisekúndu'
             beforeCount: 'eftir'
         second:
           single: 'eftir eina sekúndu'
@@ -477,6 +481,7 @@ surfaces:
           multiple:
             forms:
               default: 'vikur'
+              singular: 'viku'
             beforeCount: 'eftir'
         month:
           single: 'eftir einn mánuð'
