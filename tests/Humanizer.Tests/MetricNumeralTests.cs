@@ -577,6 +577,15 @@ public class MetricNumeralTests
     }
 
     [Theory]
+    [InlineData(5E-25, null, "0.5y")]
+    [InlineData(-5E-25, null, "-0.5y")]
+    [InlineData(2E-27, null, "0.002y")]
+    [InlineData(9.996E-25, 3, "1y")]
+    [InlineData(5E-25, 0, "0y")]
+    public void ToMetricWritesValuesBelowTheSmallestPrefix(double input, int? decimals, string expected) =>
+        Assert.Equal(expected, input.ToMetric(decimals: decimals));
+
+    [Theory]
     [InlineData(1E+27)]
     [InlineData(1E-27)]
     [InlineData(-1E+27)]
