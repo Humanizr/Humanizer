@@ -558,7 +558,22 @@ surfaces:
         - 'δώδεκα'
       unitsPluralized:
         - 'μηδέν'
-        - 'ένα'
+        - 'μία'
+        - 'δύο'
+        - 'τρεις'
+        - 'τέσσερις'
+        - 'πέντε'
+        - 'έξι'
+        - 'επτά'
+        - 'οκτώ'
+        - 'εννέα'
+        - 'δέκα'
+        - 'έντεκα'
+        - 'δώδεκα'
+        - 'δεκατρείς'
+      unitsMasculine:
+        - 'μηδέν'
+        - 'ένας'
         - 'δύο'
         - 'τρεις'
         - 'τέσσερις'
@@ -601,45 +616,57 @@ surfaces:
         7: 'επτακόσιες'
         8: 'οκτακόσιες'
         9: 'εννιακόσιες'
+      hundredsMasculine:
+        1: 'εκατόν'
+        2: 'διακόσιοι'
+        3: 'τριακόσιοι'
+        4: 'τετρακόσιοι'
+        5: 'πεντακόσιοι'
+        6: 'εξακόσιοι'
+        7: 'επτακόσιοι'
+        8: 'οκτακόσιοι'
+        9: 'εννιακόσιοι'
       scales:
         -
           value: 1000000000000000000
           singular: 'ένα πεντάκις εκατομμύριο'
           plural: 'πεντάκις εκατομμύρια'
           countVariant: 'default'
-          singularRemainderVariant: 'pluralized'
+          singularRemainderVariant: 'default'
           pluralRemainderVariant: 'default'
         -
           value: 1000000000000000
           singular: 'ένα τετράκις εκατομμύριο'
           plural: 'τετράκις εκατομμύρια'
           countVariant: 'default'
-          singularRemainderVariant: 'pluralized'
+          singularRemainderVariant: 'default'
           pluralRemainderVariant: 'default'
         -
           value: 1000000000000
           singular: 'ένα τρισεκατομμύριο'
           plural: 'τρισεκατομμύρια'
           countVariant: 'default'
-          singularRemainderVariant: 'pluralized'
+          singularRemainderVariant: 'default'
           pluralRemainderVariant: 'default'
         -
           value: 1000000000
           singular: 'ένα δισεκατομμύριο'
           plural: 'δισεκατομμύρια'
           countVariant: 'default'
-          singularRemainderVariant: 'pluralized'
+          singularRemainderVariant: 'default'
           pluralRemainderVariant: 'default'
         -
           value: 1000000
           singular: 'ένα εκατομμύριο'
           plural: 'εκατομμύρια'
           countVariant: 'default'
-          singularRemainderVariant: 'pluralized'
+          singularRemainderVariant: 'default'
           pluralRemainderVariant: 'default'
         -
           value: 1000
           singular: 'χίλια'
+          singularFeminine: 'χίλιες'
+          singularMasculine: 'χίλιοι'
           plural: 'χιλιάδες'
           countVariant: 'pluralized'
           singularRemainderVariant: 'default'
@@ -757,36 +784,56 @@ surfaces:
         'διακοσια': 200
         'διακόσιες': 200
         'διακοσιες': 200
+        'διακόσιοι': 200
+        'διακοσιοι': 200
         'τριακόσια': 300
         'τριακοσια': 300
         'τριακόσιες': 300
         'τριακοσιες': 300
+        'τριακόσιοι': 300
+        'τριακοσιοι': 300
         'τετρακόσια': 400
         'τετρακοσια': 400
         'τετρακόσιες': 400
         'τετρακοσιες': 400
+        'τετρακόσιοι': 400
+        'τετρακοσιοι': 400
         'πεντακόσια': 500
         'πεντακοσια': 500
         'πεντακόσιες': 500
         'πεντακοσιες': 500
+        'πεντακόσιοι': 500
+        'πεντακοσιοι': 500
         'εξακόσια': 600
         'εξακοσια': 600
         'εξακόσιες': 600
         'εξακοσιες': 600
+        'εξακόσιοι': 600
+        'εξακοσιοι': 600
         'επτακόσια': 700
         'επτακοσια': 700
         'επτακόσιες': 700
         'επτακοσιες': 700
+        'επτακόσιοι': 700
+        'επτακοσιοι': 700
         'οκτακόσια': 800
         'οκτακοσια': 800
         'οκτακόσιες': 800
         'οκτακοσιες': 800
+        'οκτακόσιοι': 800
+        'οκτακοσιοι': 800
         'εννιακόσια': 900
         'εννιακοσια': 900
         'εννιακόσιες': 900
         'εννιακοσιες': 900
+        'εννιακόσιοι': 900
+        'εννιακοσιοι': 900
         'χίλια': 1000
         'χιλια': 1000
+        'χίλιες': 1000
+        'χιλιες': 1000
+        'χίλιοι': 1000
+        'χιλιοι': 1000
         'χιλιάδες': 1000
         'χιλιαδες': 1000
         'εκατομμύριο': 1000000
