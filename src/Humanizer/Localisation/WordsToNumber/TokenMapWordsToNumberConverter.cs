@@ -683,6 +683,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
         try
         {
+            if (isOrdinalScale && total < ordinalScaleValue)
+            {
+                // A lower group before a larger scale is part of its count: "one thousand millionth" is 1000 * 10^6.
+                current = checked(total + current);
+                total = 0;
+            }
+
             value = isOrdinalScale
                 ? checked(total + checked((current == 0 ? 1 : current) * ordinalScaleValue))
                 : checked(total + current + ordinalValue);
