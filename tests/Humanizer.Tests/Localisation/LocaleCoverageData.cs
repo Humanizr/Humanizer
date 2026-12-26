@@ -1337,7 +1337,7 @@ static class LocaleCoverageData
             { "en-IN", "1 and 2", "1, 2, and 3" },
             { "en-US", "1 and 2", "1, 2, and 3" },
             { "es", "1 y 2", "1, 2 y 3" },
-            { "fa", "1 و2", "1, 2 و3" },
+            { "fa", "1 و 2", "1, 2 و 3" },
             { "fi", "1 ja 2", "1, 2 ja 3" },
             { "fil", "1 at 2", "1, 2 at 3" },
             { "fr", "1 et 2", "1, 2 et 3" },
