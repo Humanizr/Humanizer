@@ -11,6 +11,8 @@ public class GermanWordsToNumberTests
         Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
 
     [Theory]
+    [InlineData(101_000)]
+    [InlineData(301_001)]
     [InlineData(1_000_000_000_001)]
     [InlineData(21_000_000_000_000)]
     [InlineData(2_005_000_000_000_000)]

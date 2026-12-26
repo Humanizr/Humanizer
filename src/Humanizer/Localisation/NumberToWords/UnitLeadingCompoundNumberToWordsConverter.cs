@@ -147,7 +147,7 @@ class UnitLeadingCompoundNumberToWordsConverter(UnitLeadingCompoundNumberToWords
 
         return string.Format(
             scale.PluralCardinalFormat,
-            ConvertCount(count, scale));
+            ConvertCount(count, scale, scale.PluralCardinalFormat));
     }
 
     // Ordinal scale rows distinguish exact terminal ordinals from continued phrases with a remainder.
@@ -158,14 +158,13 @@ class UnitLeadingCompoundNumberToWordsConverter(UnitLeadingCompoundNumberToWords
             return scale.OrdinalSingular[hasRemainder ? 1 : 0];
         }
 
-        return string.Format(
-            scale.OrdinalPlural[hasRemainder ? 1 : 0],
-            ConvertCount(count, scale));
+        var format = scale.OrdinalPlural[hasRemainder ? 1 : 0];
+        return string.Format(format, ConvertCount(count, scale, format));
     }
 
     // Some locales transform the count form or the tens joiner depending on the next word. That
     // rule stays generated and localized through the profile rather than by branching on locale name.
-    string ConvertCount(ulong count, UnitLeadingCompoundScale scale)
+    string ConvertCount(ulong count, UnitLeadingCompoundScale scale, string format)
     {
         var wordForm = profile.TensJoinerTransform == CompoundTensJoinerTransform.Eifeler &&
                        scale.CountWordFormNextWord is { Length: > 0 } nextWord &&
@@ -181,7 +180,12 @@ class UnitLeadingCompoundNumberToWordsConverter(UnitLeadingCompoundNumberToWords
 
         if (count > 0)
         {
-            parts.Add(ConvertUnderOneHundred((int)count, wordForm, scale.CountGender));
+            // Scales written as one word with their count take the compound form of a final one:
+            // "einhunderteintausend" and "einhunderteinmillionster", but "einhunderteins Millionen".
+            var isJoined = !format.StartsWith("{0} ", StringComparison.Ordinal);
+            parts.Add(count == 1 && isJoined
+                ? GetJoinedOne(wordForm)
+                : ConvertUnderOneHundred((int)count, wordForm, scale.CountGender));
         }
 
         return string.Concat(parts);
@@ -236,6 +240,12 @@ class UnitLeadingCompoundNumberToWordsConverter(UnitLeadingCompoundNumberToWords
                number is 1 or 7
             ? EifelerRule.Apply(unit)
             : unit;
+    }
+
+    string GetJoinedOne(WordForm wordForm)
+    {
+        var one = GetCompoundUnit(1);
+        return wordForm == WordForm.Eifeler ? EifelerRule.Apply(one) : one;
     }
 
     string GetCompoundUnit(int number) => profile.CompoundUnitsMap[number];
