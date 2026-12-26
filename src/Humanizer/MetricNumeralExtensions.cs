@@ -287,8 +287,14 @@ public static class MetricNumeralExtensions
     {
         ArgumentNullException.ThrowIfNull(input);
 
-        input = input.Trim();
-        input = ReplaceNameBySymbol(input);
+        input = ReplaceNameBySymbol(input.Trim());
+
+        // The micro prefix is often typed as the micro sign (U+00B5) instead of the Greek letter mu (U+03BC).
+        if (input.Length > 0 && input[^1] == '\u00B5')
+        {
+            input = input[..^1] + '\u03BC';
+        }
+
         if (input.Length == 0 || input.IsInvalidMetricNumeral())
         {
             throw new ArgumentException("Empty or invalid Metric string.", nameof(input));
