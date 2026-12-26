@@ -115,9 +115,9 @@ public static class Vocabularies
 
     // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
     const string LatinNounsEndingInIum =
-        "aquari|(?<![a-z])atri|auditori|bacteri|(?<![a-z])cili|collegi|colloqui|compendi|condomini|consorti|crani|crematori|deliri|effluvi|empori|" +
-        "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|pericardi|planetari|podi|premi|presidi|" +
-        "principi|sanatori|scriptori|solari|stadi|symposi|terrari|trapezi|vivari";
+        "aquari|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Atri|Cili|Osti)))(?:atri|cili|osti)|auditori|bacteri|collegi|colloqui|compendi|condomini|consorti|crani|crematori|deliri|effluvi|empori|" +
+        "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
+        "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
 
     internal static Vocabulary BuildDefault()
     {
@@ -147,7 +147,7 @@ public static class Vocabularies
 
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
-        _default.AddSingular("(addend|arboret|corrigend|dat|(?<![a-z])dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
+        _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
         _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
