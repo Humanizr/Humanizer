@@ -192,6 +192,11 @@ public class TruncatorTests
     [InlineData("Null truncation string truncates to truncate length without truncation string", 3, null, "")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "Null")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 5, null, "Null")]
+    [InlineData("Go home", 2, "...", "Go")]
+    [InlineData("Go! now", 2, "...", "Go!")]
+    [InlineData("A B C", 2, "...", "A B")]
+    [InlineData("Going home", 2, "...", "")]
+    [InlineData("Go home", 2, "..", "..")]
     public void TruncateWithTruncationStringAndDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicNumberOfCharactersAndPreserveWords));
 
