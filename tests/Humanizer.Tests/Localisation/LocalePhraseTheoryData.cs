@@ -106,7 +106,7 @@ static class LocalePhraseTheoryData
         { "so", 1, TimeUnit.Day, Tense.Future, "berri" },
         { "ha", 1, TimeUnit.Day, Tense.Future, "gobe" },
         { "ig", 1, TimeUnit.Day, Tense.Future, "echi" },
-        { "sw", 2, TimeUnit.Day, Tense.Past, "2 siku zilizopita" },
+        { "sw", 2, TimeUnit.Day, Tense.Past, "siku 2 zilizopita" },
         { "so", 2, TimeUnit.Day, Tense.Past, "2 maalmood ka hor" },
         { "ha", 2, TimeUnit.Day, Tense.Past, "2 kwanaki da suka wuce" },
         { "ig", 2, TimeUnit.Day, Tense.Past, "2 ụbọchị gara aga" },
