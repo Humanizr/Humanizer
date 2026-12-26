@@ -97,7 +97,7 @@ partial class ToTitleCase : ICulturedStringTransformer
             }
 
             var wordLength = i - wordStart;
-            if (AllAsciiCapitals(input, wordStart, wordLength) ||
+            if (IsAcronym(input.AsSpan(wordStart, wordLength)) ||
                 (wordIndex > 0 && IsArticleOrConjunctionOrPreposition(input.AsSpan(wordStart, wordLength))))
             {
                 wordIndex++;
@@ -160,7 +160,7 @@ partial class ToTitleCase : ICulturedStringTransformer
         for (var i = 0; i < matches.Count; i++)
         {
             var word = matches[i];
-            if (AllCapitals(input, word.Index, word.Length) ||
+            if (IsAcronym(input.AsSpan(word.Index, word.Length)) ||
                 (i > 0 && IsArticleOrConjunctionOrPreposition(input.AsSpan(word.Index, word.Length))))
             {
                 continue;
@@ -210,26 +210,23 @@ partial class ToTitleCase : ICulturedStringTransformer
         return false;
     }
 
-    static bool AllCapitals(string input, int index, int length)
+    static bool IsAcronym(ReadOnlySpan<char> word)
     {
-        var end = index + length;
-        for (var i = index; i < end; i++)
+        var apostrophe = word.IndexOfAny('\'', '\u2019');
+        if (apostrophe >= 0)
         {
-            if (!char.IsUpper(input[i]))
+            // A single capital is a prefix or a pronoun, as in O'Brien and I'm.
+            if (apostrophe < 2)
             {
                 return false;
             }
+
+            word = word[..apostrophe];
         }
 
-        return true;
-    }
-
-    static bool AllAsciiCapitals(string input, int index, int length)
-    {
-        var end = index + length;
-        for (var i = index; i < end; i++)
+        foreach (var c in word)
         {
-            if (input[i] is not (>= 'A' and <= 'Z'))
+            if (!char.IsUpper(c) && !char.IsDigit(c))
             {
                 return false;
             }

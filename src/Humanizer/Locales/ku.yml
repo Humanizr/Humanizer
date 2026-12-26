@@ -193,26 +193,32 @@ surfaces:
         forms:
           default: 'بیت'
         symbol: 'b'
+        template: '{unit}'
       byte:
         forms:
           default: 'بایت'
         symbol: 'B'
+        template: '{unit}'
       kilobyte:
         forms:
           default: 'کیلۆبایت'
         symbol: 'KB'
+        template: '{unit}'
       megabyte:
         forms:
           default: 'مێگابایت'
         symbol: 'MB'
+        template: '{unit}'
       gigabyte:
         forms:
           default: 'گیگابایت'
         symbol: 'GB'
+        template: '{unit}'
       terabyte:
         forms:
           default: 'تێرابایت'
         symbol: 'TB'
+        template: '{unit}'
       decimalKilobyte:
         forms:
           default: 'کیلۆبایت'

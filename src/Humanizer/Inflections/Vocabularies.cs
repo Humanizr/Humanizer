@@ -109,9 +109,15 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|bias|bonus|campus|canvas|census|chorus|circus|citrus|consensus|crocus|discus|fetus|(?<![a-z])gas|" +
-        "genius|hiatus|hibiscus|hippopotamus|iris|lotus|minibus|nautilus|nexus|octopus|omnibus|pancreas|pelvis|platypus|prospectus|rhinoceros|" +
-        "sinus|status|stylus|surplus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|caucus|census|chorus|circus|citrus|colossus|consensus|crocus|discus|exodus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|isthmus|lotus|mantis|metropolis|minibus|nautilus|nexus|nimbus|octopus|omnibus|pancreas|pelvis|platypus|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Opus|Plus)))(?:opus|plus)|" +
+        "prospectus|rhinoceros|ruckus|sinus|status|stylus|surplus|terminus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+
+    // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
+    const string LatinNounsEndingInIum =
+        "aquari|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Atri|Cili|Osti)))(?:atri|cili|osti)|auditori|bacteri|collegi|colloqui|compendi|condomini|consorti|crani|crematori|deliri|effluvi|empori|" +
+        "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
+        "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
 
     internal static Vocabulary BuildDefault()
     {
@@ -119,7 +125,7 @@ public static class Vocabularies
 
         _default.AddPlural("$", "s");
         _default.AddPlural("s$", "s");
-        _default.AddPlural("(ax|test)is$", "$1es");
+        _default.AddPlural("((?<!(?<![a-z])[mt]|(?-i:(?<=[a-z])[MT]))ax|(?-i:Ax)|test)is$", "$1es");
         _default.AddPlural("(vir|alumn|fung|cact|foc|radi|stimul|syllab|nucle)us$", "$1i");
         _default.AddPlural($"({NounsTakingEs})$", "$1es");
         _default.AddPlural("(buffal|tomat|volcan|ech|embarg|her|mosquit|potat|torped|vet)o$", "$1oes");
@@ -141,9 +147,8 @@ public static class Vocabularies
 
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
-        _default.AddSingular("([dti])a$", "$1um");
-        _default.AddSingular("(?<![a-z])(agenda|armada|beta|cicada|coda|delta|eta|fiesta|iota|pagoda|panda|pasta|quota|rota|siesta|soda|sonata|theta|veranda|vista|zeta)$", "$1");
-        _default.AddSingular("(cafeteria|cantata|encyclopa?edia|gardenia|magnolia|mania|militia|pizzeria|regatta|toccata|topia|vendetta)$", "$1");
+        _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
+        _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
         _default.AddSingular("(him|her|it|my|one)selves$", "$1self");
@@ -202,6 +207,8 @@ public static class Vocabularies
         _default.AddIrregular("criterium", "criteriums"); // Note: not the same as criterion
         _default.AddIrregular("spandex", "spandexes");
         _default.AddPlural("(octopi|hippopotami|premia|stadia|podia|ultimata|condominia|euphonia|harmonia)$", "$1");
+        _default.AddIrregular("corpus", "corpora");
+        _default.AddIrregular("genus", "genera");
         _default.AddIrregular("database", "databases");
         _default.AddIrregular("zombie", "zombies");
         _default.AddIrregular("personnel", "personnel");
@@ -273,6 +280,10 @@ public static class Vocabularies
         _default.AddUncountable("apparatus");
         _default.AddUncountable("chassis");
         _default.AddUncountable("debris");
+        _default.AddUncountable("chaos");
+        _default.AddUncountable("cosmos");
+        _default.AddUncountable("rendezvous");
+        _default.AddUncountable("tennis");
 
         //Fix 1132
         _default.AddUncountable("metadata");

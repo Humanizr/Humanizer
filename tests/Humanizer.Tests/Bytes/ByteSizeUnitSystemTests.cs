@@ -113,21 +113,21 @@ public class ByteSizeUnitSystemTests
     public void LegacyLocaleDataUnitBehaviorRemainsUnchanged()
     {
         var kurdish = CultureInfo.GetCultureInfo("ku");
-        Assert.Equal("2 بایتs", ByteSize.FromBytes(2).ToFullWords("0 B", kurdish));
-        Assert.Equal("2 کیلۆبایتs", ByteSize.FromKilobytes(2).ToFullWords("0 KB", kurdish));
-        Assert.Equal("2 مێگابایتs", ByteSize.FromMegabytes(2).ToFullWords("0 MB", kurdish));
+        Assert.Equal("2 بایت", ByteSize.FromBytes(2).ToFullWords("0 B", kurdish));
+        Assert.Equal("2 کیلۆبایت", ByteSize.FromKilobytes(2).ToFullWords("0 KB", kurdish));
+        Assert.Equal("2 مێگابایت", ByteSize.FromMegabytes(2).ToFullWords("0 MB", kurdish));
 
         var lithuanian = CultureInfo.GetCultureInfo("lt");
         Assert.Equal("2 gigabaitass", ByteSize.FromGigabytes(2).ToFullWords("0 GB", lithuanian));
 
         var ukrainian = CultureInfo.GetCultureInfo("uk");
         var zero = new ByteSize(0);
-        Assert.Equal("0 біт", zero.ToFullWords("0 b", ukrainian));
-        Assert.Equal("0 байт", zero.ToFullWords("0 B", ukrainian));
-        Assert.Equal("0 кілобайт", zero.ToFullWords("0 KB", ukrainian));
-        Assert.Equal("0 мегабайт", zero.ToFullWords("0 MB", ukrainian));
-        Assert.Equal("0 гігабайт", zero.ToFullWords("0 GB", ukrainian));
-        Assert.Equal("0 терабайт", zero.ToFullWords("0 TB", ukrainian));
+        Assert.Equal("0 бітів", zero.ToFullWords("0 b", ukrainian));
+        Assert.Equal("0 байтів", zero.ToFullWords("0 B", ukrainian));
+        Assert.Equal("0 кілобайтів", zero.ToFullWords("0 KB", ukrainian));
+        Assert.Equal("0 мегабайтів", zero.ToFullWords("0 MB", ukrainian));
+        Assert.Equal("0 гігабайтів", zero.ToFullWords("0 GB", ukrainian));
+        Assert.Equal("0 терабайтів", zero.ToFullWords("0 TB", ukrainian));
     }
 
     [Theory]
