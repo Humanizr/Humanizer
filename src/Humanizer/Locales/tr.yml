@@ -692,7 +692,7 @@ surfaces:
     duration:
       zero: 'zaman farkı yok'
       age:
-        template: '{value} yaşında'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 milisaniye'
@@ -956,6 +956,7 @@ surfaces:
       ordinalNumberToWordsKind: 'self'
       ordinalGenderVariant: 'none'
       useHundredMultiplier: true
+      allowTerminalOrdinalToken: true
       negativePrefixes:
         - 'eksi '
       ordinalMap:
@@ -1159,10 +1160,15 @@ surfaces:
         'yüz üçüncü': 103
         'yüzüncü': 100
         'üçüncü': 3
+        'sıfırıncı': 0
       ordinalScaleMap:
+        'yüzüncü': 100
         bininci: 1000
-      gluedOrdinalScaleSuffixes:
-        bininci: 1000
+        milyonuncu: 1000000
+        'milyarıncı': 1000000000
+        trilyonuncu: 1000000000000
+        katrilyonuncu: 1000000000000000
+        kentilyonuncu: 1000000000000000000
 
   ordinal:
     numeric:
