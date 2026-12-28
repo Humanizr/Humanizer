@@ -459,7 +459,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
             },
             FormatterNumberDetectorKind.Polish => DetectPolishForm(absoluteNumber),
             FormatterNumberDetectorKind.SouthSlavic => DetectSouthSlavicForm(absoluteNumber),
-            FormatterNumberDetectorKind.Slovenian => absoluteNumber switch
+            FormatterNumberDetectorKind.Slovenian => (absoluteNumber % 100) switch
             {
                 1 => FormatterNumberForm.Singular,
                 2 => FormatterNumberForm.Dual,

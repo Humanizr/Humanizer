@@ -924,7 +924,7 @@ static class LocalePhraseTheoryData
         { "sl", 1, TimeUnit.Day, Tense.Past, "včeraj" },
         { "sl", 1, TimeUnit.Day, Tense.Future, "jutri" },
         { "sl", 2, TimeUnit.Day, Tense.Past, "pred 2 dnevoma" },
-        { "sl", 2, TimeUnit.Day, Tense.Future, "čez 2 dni" },
+        { "sl", 2, TimeUnit.Day, Tense.Future, "čez 2 dneva" },
         { "sl", 1, TimeUnit.Month, Tense.Past, "pred enim mesecem" },
         { "sl", 2, TimeUnit.Month, Tense.Future, "čez 2 meseca" },
         { "sl", 1, TimeUnit.Year, Tense.Past, "pred enim letom" },
