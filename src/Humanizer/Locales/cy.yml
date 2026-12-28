@@ -86,6 +86,15 @@ surfaces:
         units:
           - 'year'
     dataUnitPluralRule: 'singular-plural'
+    timeUnitGenders:
+      millisecond: 'masculine'
+      second: 'masculine'
+      minute: 'masculine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'feminine'
 
   phrases:
     relativeDate:
