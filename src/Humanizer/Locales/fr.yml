@@ -35,6 +35,15 @@ surfaces:
       -
         number: 0
         form: 'singular'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:

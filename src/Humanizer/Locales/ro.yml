@@ -149,6 +149,15 @@ surfaces:
     dataUnitSuffixes:
       singular: '_Singular'
     prepositionMode: 'romanian-de'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'neuter'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'feminine'
+      year: 'masculine'
 
   phrases:
     relativeDate:
