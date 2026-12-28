@@ -92,6 +92,18 @@ public sealed partial class HumanizerSourceGenerator
                         builder.Append(scaleWord.Two is null ? "null" : QuoteLiteral(scaleWord.Two));
                         builder.Append(", ");
                         builder.Append(scaleWord.Few is null ? "null" : QuoteLiteral(scaleWord.Few));
+                        if (scaleWord.Many is not null)
+                        {
+                            builder.Append(", many: ");
+                            builder.Append(QuoteLiteral(scaleWord.Many));
+                        }
+
+                        if (scaleWord.Other is not null)
+                        {
+                            builder.Append(", other: ");
+                            builder.Append(QuoteLiteral(scaleWord.Other));
+                        }
+
                         builder.Append(')');
                     }
                     else if (scaleWord.Singular == scaleWord.Plural)

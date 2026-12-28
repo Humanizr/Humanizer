@@ -1235,36 +1235,42 @@ surfaces:
           singular: 'trylion'
           paucal: 'tryliony'
           plural: 'trylionów'
+          other: 'tryliona'
         -
           value: 1000000000000000
           countGender: 'masculine'
           singular: 'biliard'
           paucal: 'biliardy'
           plural: 'biliardów'
+          other: 'biliarda'
         -
           value: 1000000000000
           countGender: 'masculine'
           singular: 'bilion'
           paucal: 'biliony'
           plural: 'bilionów'
+          other: 'biliona'
         -
           value: 1000000000
           countGender: 'masculine'
           singular: 'miliard'
           paucal: 'miliardy'
           plural: 'miliardów'
+          other: 'miliarda'
         -
           value: 1000000
           countGender: 'masculine'
           singular: 'milion'
           paucal: 'miliony'
           plural: 'milionów'
+          other: 'miliona'
         -
           value: 1000
           countGender: 'masculine'
           singular: 'tysiąc'
           paucal: 'tysiące'
           plural: 'tysięcy'
+          other: 'tysiąca'
 
     parse:
       decimalMarker: 'przecinek'

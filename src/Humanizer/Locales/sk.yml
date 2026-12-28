@@ -1133,19 +1133,23 @@ surfaces:
         singular: 'tisíc'
         paucal: 'tisíce'
         plural: 'tisíc'
+        many: 'tisíca'
         omitLeadingOne: true
       millions:
         singular: 'milión'
         paucal: 'milióny'
         plural: 'miliónov'
+        many: 'milióna'
       trillions:
         singular: 'bilión'
         paucal: 'bilióny'
         plural: 'biliónov'
+        many: 'bilióna'
       billions:
         singular: 'miliarda'
         paucal: 'miliardy'
         plural: 'miliárd'
+        many: 'miliardy'
 
     parse:
       decimalMarker: 'čiarka'

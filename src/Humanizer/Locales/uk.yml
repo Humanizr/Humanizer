@@ -1099,24 +1099,28 @@ surfaces:
           singular: 'квінтильйон'
           paucal: 'квінтильйони'
           plural: 'квінтильйонів'
+          other: 'квінтильйона'
         -
           value: 1000000000000000
           gender: 'masculine'
           singular: 'квадрильйон'
           paucal: 'квадрильйони'
           plural: 'квадрильйонів'
+          other: 'квадрильйона'
         -
           value: 1000000000000
           gender: 'masculine'
           singular: 'трильйон'
           paucal: 'трильйони'
           plural: 'трильйонів'
+          other: 'трильйона'
         -
           value: 1000000000
           gender: 'masculine'
           singular: 'мільярд'
           paucal: 'мільярди'
           plural: 'мільярдів'
+          other: 'мільярда'
           ordinalStem: 'мільярдн'
         -
           value: 1000000
@@ -1124,6 +1128,7 @@ surfaces:
           singular: 'мільйон'
           paucal: 'мільйони'
           plural: 'мільйонів'
+          other: 'мільйона'
           ordinalStem: 'мільйонн'
         -
           value: 1000
@@ -1131,6 +1136,7 @@ surfaces:
           singular: 'тисяча'
           paucal: 'тисячі'
           plural: 'тисяч'
+          other: 'тисячі'
           ordinalStem: 'тисячн'
       endings:
         masculine:
