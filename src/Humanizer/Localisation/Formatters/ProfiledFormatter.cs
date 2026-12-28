@@ -199,7 +199,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         // Czech and Slovak counts above four take a genitive plural noun and an invariant number word.
         GetTimeUnitGender(unit) is { } gender &&
         (number <= 4 || profile.PhraseDetector != FormatterNumberDetectorKind.Between2And4Paucal)
-            ? number.ToWords(gender, culture)
+            ? number.ToWords(WordForm.Abbreviation, gender, culture)
             : base.NumberToWords(unit, number, culture);
 
     internal override GrammaticalGender? GetTimeUnitGender(TimeUnit unit) =>
