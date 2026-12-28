@@ -888,7 +888,7 @@ static class LocaleDateHumanizeTheoryData
         { "sl", 5, TimeUnit.Day, Tense.Future, "čez 5 dni" },
         { "sl", 4, TimeUnit.Day, Tense.Future, "čez 4 dni" },
         { "sl", 3, TimeUnit.Day, Tense.Future, "čez 3 dni" },
-        { "sl", 2, TimeUnit.Day, Tense.Future, "čez 2 dni" },
+        { "sl", 2, TimeUnit.Day, Tense.Future, "čez 2 dneva" },
         { "sl", 1, TimeUnit.Day, Tense.Future, "jutri" },
         { "sl", 10, TimeUnit.Hour, Tense.Past, "pred 10 urami" },
         { "sl", 5, TimeUnit.Hour, Tense.Past, "pred 5 urami" },

@@ -32,7 +32,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'milisekund'
-                    singular: 'milisekundi'
+                    singular: 'milisekunda'
                     dual: 'milisekundi'
                     paucal: 'milisekunde'
                     plural: 'milisekundi'
@@ -46,7 +46,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'sekund'
-                    singular: 'sekundi'
+                    singular: 'sekunda'
                     dual: 'sekundi'
                     paucal: 'sekunde'
                     plural: 'sekundi'
@@ -60,7 +60,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'minut'
-                    singular: 'minuti'
+                    singular: 'minuta'
                     dual: 'minuti'
                     paucal: 'minute'
                     plural: 'minuti'
@@ -74,7 +74,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'ur'
-                    singular: 'uri'
+                    singular: 'ura'
                     dual: 'uri'
                     paucal: 'ure'
                     plural: 'uri'
@@ -88,7 +88,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'dni'
-                    singular: 'dneva'
+                    singular: 'dan'
                     dual: 'dneva'
                     plural: 'dneva'
               provenance:
@@ -101,7 +101,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'tednov'
-                    singular: 'tedna'
+                    singular: 'teden'
                     dual: 'tedna'
                     paucal: 'tedne'
                     plural: 'tedna'
@@ -115,7 +115,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mesecev'
-                    singular: 'meseca'
+                    singular: 'mesec'
                     dual: 'meseca'
                     paucal: 'mesece'
                     plural: 'meseca'
@@ -129,7 +129,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'let'
-                    singular: 'leti'
+                    singular: 'leto'
                     dual: 'leti'
                     paucal: 'leta'
                     plural: 'leti'
@@ -744,13 +744,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundami'
+              singular: 'milisekundo'
+              dual: 'milisekundama'
             beforeCount: 'pred'
         second:
           single: 'pred eno sekundo'
           multiple:
             forms:
               default: 'sekundami'
-              singular: 'sekundama'
+              singular: 'sekundo'
               dual: 'sekundama'
               plural: 'sekundama'
             beforeCount: 'pred'
@@ -759,7 +761,7 @@ surfaces:
           multiple:
             forms:
               default: 'minutami'
-              singular: 'minutama'
+              singular: 'minuto'
               dual: 'minutama'
               plural: 'minutama'
             beforeCount: 'pred'
@@ -768,7 +770,7 @@ surfaces:
           multiple:
             forms:
               default: 'urami'
-              singular: 'urama'
+              singular: 'uro'
               dual: 'urama'
               plural: 'urama'
             beforeCount: 'pred'
@@ -777,7 +779,7 @@ surfaces:
           multiple:
             forms:
               default: 'dnevi'
-              singular: 'dnevoma'
+              singular: 'dnevom'
               dual: 'dnevoma'
               plural: 'dnevoma'
             beforeCount: 'pred'
@@ -789,6 +791,7 @@ surfaces:
           multiple:
             forms:
               default: 'tedni'
+              singular: 'tednom'
               dual: 'tednoma'
             beforeCount: 'pred'
         month:
@@ -796,7 +799,7 @@ surfaces:
           multiple:
             forms:
               default: 'meseci'
-              singular: 'mesecema'
+              singular: 'mesecem'
               dual: 'mesecema'
               plural: 'mesecema'
             beforeCount: 'pred'
@@ -805,7 +808,7 @@ surfaces:
           multiple:
             forms:
               default: 'leti'
-              singular: 'letoma'
+              singular: 'letom'
               dual: 'letoma'
               plural: 'letoma'
             beforeCount: 'pred'
@@ -815,13 +818,16 @@ surfaces:
           multiple:
             forms:
               default: 'milisekund'
+              singular: 'milisekundo'
+              dual: 'milisekundi'
+              paucal: 'milisekunde'
             beforeCount: 'čez'
         second:
           single: 'čez eno sekundo'
           multiple:
             forms:
               default: 'sekund'
-              singular: 'sekundi'
+              singular: 'sekundo'
               dual: 'sekundi'
               paucal: 'sekunde'
               plural: 'sekundi'
@@ -831,7 +837,7 @@ surfaces:
           multiple:
             forms:
               default: 'minut'
-              singular: 'minuti'
+              singular: 'minuto'
               dual: 'minuti'
               paucal: 'minute'
               plural: 'minuti'
@@ -841,7 +847,7 @@ surfaces:
           multiple:
             forms:
               default: 'ur'
-              singular: 'uri'
+              singular: 'uro'
               dual: 'uri'
               paucal: 'ure'
               plural: 'uri'
@@ -851,15 +857,18 @@ surfaces:
           multiple:
             forms:
               default: 'dni'
+              singular: 'dan'
+              dual: 'dneva'
             beforeCount: 'čez'
           template:
             name: 'two'
-            value: 'čez 2 dni'
+            value: 'čez 2 dneva'
         week:
           single: 'čez en teden'
           multiple:
             forms:
               default: 'tednov'
+              singular: 'teden'
               dual: 'tedna'
               paucal: 'tedne'
             beforeCount: 'čez'
@@ -868,7 +877,7 @@ surfaces:
           multiple:
             forms:
               default: 'mesecev'
-              singular: 'meseca'
+              singular: 'mesec'
               dual: 'meseca'
               paucal: 'mesece'
               plural: 'meseca'
@@ -878,7 +887,7 @@ surfaces:
           multiple:
             forms:
               default: 'let'
-              singular: 'leti'
+              singular: 'leto'
               dual: 'leti'
               paucal: 'leta'
               plural: 'leti'
@@ -894,7 +903,7 @@ surfaces:
         multiple:
           forms:
             default: 'milisekund'
-            singular: 'milisekundi'
+            singular: 'milisekunda'
             dual: 'milisekundi'
             paucal: 'milisekunde'
             plural: 'milisekundi'
@@ -905,7 +914,7 @@ surfaces:
         multiple:
           forms:
             default: 'sekund'
-            singular: 'sekundi'
+            singular: 'sekunda'
             dual: 'sekundi'
             paucal: 'sekunde'
             plural: 'sekundi'
@@ -916,7 +925,7 @@ surfaces:
         multiple:
           forms:
             default: 'minut'
-            singular: 'minuti'
+            singular: 'minuta'
             dual: 'minuti'
             paucal: 'minute'
             plural: 'minuti'
@@ -927,7 +936,7 @@ surfaces:
         multiple:
           forms:
             default: 'ur'
-            singular: 'uri'
+            singular: 'ura'
             dual: 'uri'
             paucal: 'ure'
             plural: 'uri'
@@ -938,7 +947,7 @@ surfaces:
         multiple:
           forms:
             default: 'dni'
-            singular: 'dneva'
+            singular: 'dan'
             dual: 'dneva'
             plural: 'dneva'
       week:
@@ -948,7 +957,7 @@ surfaces:
         multiple:
           forms:
             default: 'tednov'
-            singular: 'tedna'
+            singular: 'teden'
             dual: 'tedna'
             paucal: 'tedne'
             plural: 'tedna'
@@ -959,7 +968,7 @@ surfaces:
         multiple:
           forms:
             default: 'mesecev'
-            singular: 'meseca'
+            singular: 'mesec'
             dual: 'meseca'
             paucal: 'mesece'
             plural: 'meseca'
@@ -970,7 +979,7 @@ surfaces:
         multiple:
           forms:
             default: 'let'
-            singular: 'leti'
+            singular: 'leto'
             dual: 'leti'
             paucal: 'leta'
             plural: 'leti'

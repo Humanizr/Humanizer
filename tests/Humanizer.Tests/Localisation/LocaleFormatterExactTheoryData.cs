@@ -252,7 +252,7 @@ public static class LocaleFormatterExactTheoryData
         { "ro", new("acum 2 zile", "acum 3 zile", "acum 4 zile", "acum 5 zile", "acum 11 zile", "acum 21 de zile", "peste 2 zile", "peste 3 zile", "peste 4 zile", "peste 5 zile", "peste 11 zile", "peste 21 de zile") },
         { "ru", new("2 дня назад", "3 дня назад", "4 дня назад", "5 дней назад", "11 дней назад", "21 день назад", "через 2 дня", "через 3 дня", "через 4 дня", "через 5 дней", "через 11 дней", "через 21 день") },
         { "sk", new("pred 2 dňami", "pred 3 dňami", "pred 4 dňami", "pred 5 dňami", "pred 11 dňami", "pred 21 dňami", "o 2 dni", "o 3 dni", "o 4 dni", "o 5 dní", "o 11 dní", "o 21 dní") },
-        { "sl", new("pred 2 dnevoma", "pred 3 dnevi", "pred 4 dnevi", "pred 5 dnevi", "pred 11 dnevi", "pred 21 dnevi", "čez 2 dni", "čez 3 dni", "čez 4 dni", "čez 5 dni", "čez 11 dni", "čez 21 dni") },
+        { "sl", new("pred 2 dnevoma", "pred 3 dnevi", "pred 4 dnevi", "pred 5 dnevi", "pred 11 dnevi", "pred 21 dnevi", "čez 2 dneva", "čez 3 dni", "čez 4 dni", "čez 5 dni", "čez 11 dni", "čez 21 dni") },
         { "sr", new("пре 2 дана", "пре 3 дана", "пре 4 дана", "пре 5 дана", "пре 11 дана", "пре 21 дана", "за 2 дана", "за 3 дана", "за 4 дана", "за 5 дана", "за 11 дана", "за 21 дан") },
         { "sr-Latn", new("pre 2 dana", "pre 3 dana", "pre 4 dana", "pre 5 dana", "pre 11 dana", "pre 21 dana", "za 2 dana", "za 3 dana", "za 4 dana", "za 5 dana", "za 11 dana", "za 21 dan") },
         { "sv", new("för 2 dagar sedan", "för 3 dagar sedan", "för 4 dagar sedan", "för 5 dagar sedan", "för 11 dagar sedan", "för 21 dagar sedan", "om 2 dagar", "om 3 dagar", "om 4 dagar", "om 5 dagar", "om 11 dagar", "om 21 dagar") },
