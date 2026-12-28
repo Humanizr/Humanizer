@@ -27,4 +27,14 @@ public class MacedonianNumberFormTests
     [InlineData(111, TimeUnit.Day, "111 дена")]
     public void DurationUsesTheFormThatMatchesTheNumber(int count, TimeUnit unit, string expected) =>
         Assert.Equal(expected, Configurator.Formatters.ResolveForCulture(new("mk")).TimeSpanHumanize(unit, count));
+
+    [Theory]
+    [InlineData(1, "1 мегабајт")]
+    [InlineData(2, "2 мегабајти")]
+    [InlineData(11, "11 мегабајти")]
+    [InlineData(21, "21 мегабајт")]
+    [InlineData(101, "101 мегабајт")]
+    [InlineData(111, "111 мегабајти")]
+    public void ByteSizeUsesTheFormThatMatchesTheNumber(int count, string expected) =>
+        Assert.Equal(expected, ByteSize.FromMegabytes(count).ToFullWords("0 MB", new CultureInfo("mk")));
 }

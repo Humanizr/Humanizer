@@ -30,4 +30,14 @@ public class LatvianNumberFormTests
     [InlineData(4019, TimeUnit.Year, "11 gadi")]
     public void NominativeUsesTheFormThatMatchesTheNumber(int days, TimeUnit maxUnit, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).HumanizeWithCase(GrammaticalCase.Nominative, maxUnit: maxUnit));
+
+    [Theory]
+    [InlineData(1, "1 megabaits")]
+    [InlineData(2, "2 megabaiti")]
+    [InlineData(11, "11 megabaiti")]
+    [InlineData(21, "21 megabaits")]
+    [InlineData(101, "101 megabaits")]
+    [InlineData(111, "111 megabaiti")]
+    public void ByteSizeUsesTheFormThatMatchesTheNumber(int count, string expected) =>
+        Assert.Equal(expected, ByteSize.FromMegabytes(count).ToFullWords("0 MB", new CultureInfo("lv")));
 }
