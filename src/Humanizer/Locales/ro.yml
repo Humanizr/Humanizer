@@ -602,6 +602,8 @@ surfaces:
   clock:
     engine: 'phrase-clock'
     hourMode: 'h12'
+    hourGender: 'feminine'
+    hourOneWord: 'unu'
     minuteGender: 'neuter'
     min0: 'ora {hour}'
     defaultTemplate: 'ora {hour} și {minutes}'

@@ -41,6 +41,19 @@ public class RomanianLocaleRegressionTests
             new TimeOnly(13, 0).ToClockNotation(ClockNotationRounding.None, Romanian));
 
     [Theory]
+    [InlineData(0, 0, "ora douăsprezece")]
+    [InlineData(1, 0, "ora unu")]
+    [InlineData(2, 0, "ora două")]
+    [InlineData(2, 2, "ora două și două")]
+    [InlineData(11, 0, "ora unsprezece")]
+    [InlineData(12, 0, "ora douăsprezece")]
+    [InlineData(14, 30, "ora două și treizeci")]
+    public void ClockNotationUsesFeminineHours(int hour, int minute, string expected) =>
+        Assert.Equal(
+            expected,
+            new TimeOnly(hour, minute).ToClockNotation(ClockNotationRounding.None, Romanian));
+
+    [Theory]
     [InlineData(1, "ora cinci și unu")]
     [InlineData(2, "ora cinci și două")]
     [InlineData(21, "ora cinci și douăzeci și unu")]

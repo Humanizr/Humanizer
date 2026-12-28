@@ -524,6 +524,7 @@ surfaces:
   clock:
     engine: 'phrase-clock'
     hourMode: 'h12'
+    hourGender: 'feminine'
     hourOneWord: 'אחת'
     min0: '{hour}'
     min5: '{hour} ו{minutes}'
