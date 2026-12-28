@@ -5,6 +5,8 @@ public class ArabicDurationGenderTests
 {
     [Theory]
     [InlineData(TimeUnit.Second, 3, "ثلاث ثوان")]
+    [InlineData(TimeUnit.Second, 23, "ثلاث و عشرون ثانية")]
+    [InlineData(TimeUnit.Second, 23000, "ثلاثة و عشرون ألف ثانية")]
     [InlineData(TimeUnit.Minute, 3, "ثلاث دقائق")]
     [InlineData(TimeUnit.Hour, 3, "ثلاث ساعات")]
     [InlineData(TimeUnit.Day, 3, "ثلاثة أيام")]
