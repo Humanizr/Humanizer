@@ -1086,6 +1086,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    timeUnitWordForm: 'abbreviation'
     timeUnitGenders:
       millisecond: 'masculine'
       second: 'masculine'

@@ -199,7 +199,9 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         // Czech and Slovak counts above four take a genitive plural noun and an invariant number word.
         GetTimeUnitGender(unit) is { } gender &&
         (number <= 4 || profile.PhraseDetector != FormatterNumberDetectorKind.Between2And4Paucal)
-            ? number.ToWords(WordForm.Abbreviation, gender, culture)
+            ? profile.UnitWordForm == WordForm.Normal
+                ? number.ToWords(gender, culture)
+                : number.ToWords(profile.UnitWordForm, gender, culture)
             : base.NumberToWords(unit, number, culture);
 
     internal override GrammaticalGender? GetTimeUnitGender(TimeUnit unit) =>
@@ -633,6 +635,7 @@ sealed record FormatterProfile
     /// <param name="secondaryPlaceholderMode">The mode that controls locale-specific secondary placeholders.</param>
     /// <param name="unitGenders">Optional grammatical genders used when converting units to words.</param>
     /// <param name="caseTimeSpanDetector">The detector used only for grammatical-case duration phrases.</param>
+    /// <param name="unitWordForm">The word form requested for numbers before a unit that has a gender.</param>
     public FormatterProfile(
         FormatterNumberDetectorKind phraseDetector,
         FormatterDateFormRule[] exactDateForms,
@@ -643,7 +646,8 @@ sealed record FormatterProfile
         FormatterPrepositionMode prepositionMode,
         FormatterSecondaryPlaceholderMode secondaryPlaceholderMode,
         FrozenDictionary<TimeUnit, GrammaticalGender>? unitGenders = null,
-        FormatterNumberDetectorKind caseTimeSpanDetector = FormatterNumberDetectorKind.None)
+        FormatterNumberDetectorKind caseTimeSpanDetector = FormatterNumberDetectorKind.None,
+        WordForm unitWordForm = WordForm.Normal)
     {
         PhraseDetector = phraseDetector;
         ExactDateForms = exactDateForms;
@@ -655,6 +659,7 @@ sealed record FormatterProfile
         SecondaryPlaceholderMode = secondaryPlaceholderMode;
         UnitGenders = unitGenders ?? FrozenDictionary<TimeUnit, GrammaticalGender>.Empty;
         CaseTimeSpanDetector = caseTimeSpanDetector;
+        UnitWordForm = unitWordForm;
     }
 
     /// <summary>
@@ -701,6 +706,11 @@ sealed record FormatterProfile
     /// Gets the optional grammatical genders used when converting units to words.
     /// </summary>
     public FrozenDictionary<TimeUnit, GrammaticalGender> UnitGenders { get; }
+
+    /// <summary>
+    /// Gets the word form requested for numbers before a unit that has a gender.
+    /// </summary>
+    public WordForm UnitWordForm { get; }
 
     /// <summary>
     /// Gets the detector used only for grammatical-case duration phrases.
