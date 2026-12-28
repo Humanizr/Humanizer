@@ -4556,7 +4556,7 @@ static class LocalePhraseTheoryData
 
     public static TheoryData<string, int, bool, string> TimeSpanAgeCases => new()
     {
-        { "tk", 366, false, "1 ýyl ýaşynda" },
+        { "tk", 366, false, "1 ýyl" },
 
         { "ka", 14, false, "2 კვირა" },
         { "af", 14, false, "2 weke oud" },

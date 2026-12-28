@@ -43,7 +43,7 @@ public class MongolianPhraseTests
     [Fact]
     public void ToAge_UsesMongolianTemplate()
     {
-        Assert.Equal("1 жил настай", TimeSpan.FromDays(366).ToAge(new CultureInfo("mn")));
+        Assert.Equal("1 жил", TimeSpan.FromDays(366).ToAge(new CultureInfo("mn")));
     }
 
     [Theory]

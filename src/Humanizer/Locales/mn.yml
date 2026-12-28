@@ -686,7 +686,7 @@ surfaces:
     duration:
       zero: 'цаг байхгүй'
       age:
-        template: '{value} настай'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 миллисекунд'
