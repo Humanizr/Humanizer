@@ -720,6 +720,7 @@ Fields:
 Notes:
 
 - The gendered template fields are numeric-string templates.
+- Each gendered block may set `lastTwoDigitSuffixes`, which is checked before `lastDigitSuffixes` (e.g., Catalan 11 through 14).
 - `negativeNumberMode` supports `None` and `AbsoluteInvariant`.
 - For compatibility, `minValueAsPlainNumber` emits `0` only when the input is
   exactly `Int32.MinValue`; other negative values, including `Int64.MinValue`,
