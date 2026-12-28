@@ -297,7 +297,14 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
         count > 1 &&
         form == FormatterNumberForm.Default &&
         forms.Singular is null &&
-        template is null;
+        template is null &&
+        !IsSingularFraction(count);
+
+    // Some languages use the singular after a fraction above one: French "1,5 kilooctet".
+    bool IsSingularFraction(double count) =>
+        count % 1 != 0 &&
+        LocalizedInflectionCatalog.TrySelectCategory(Culture, (decimal)count, out var category) &&
+        category == CardinalPluralCategory.One;
 
     internal virtual bool ShouldAppendImplicitDataUnitPluralSuffixExact(
         FormatterNumberForm form,
