@@ -576,12 +576,12 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
     }
 
     /// <summary>
-    /// Determines whether Romanian needs the <c>de</c> preposition for the current value.
+    /// Determines whether Romanian needs the <c>de</c> preposition for the current value. A decimal fraction never takes it.
     /// </summary>
     static bool ShouldUseRomanianPreposition(decimal number)
     {
         var numeral = Math.Abs(number % 100);
-        return numeral is < 1 or > 19;
+        return decimal.Truncate(number) == number && numeral is < 1 or > 19;
     }
 
     string GetSecondaryPlaceholder(TimeUnit unit, decimal number) =>
