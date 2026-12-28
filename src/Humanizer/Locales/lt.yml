@@ -1262,9 +1262,12 @@ surfaces:
     hourGender: 'feminine'
     minuteGender: 'feminine'
     hourSuffixSingular: 'valanda'
+    hourSuffixPaucal: 'valandos'
     hourSuffixPlural: 'valandų'
     minuteSuffixSingular: 'minutė'
-    minuteSuffixPlural: 'minutės'
+    minuteSuffixPaucal: 'minutės'
+    minuteSuffixPlural: 'minučių'
+    paucalThroughNine: true
     min0: '{hour}'
     defaultTemplate: '{hour} {minutes} {minuteSuffix}'
 
