@@ -28,6 +28,33 @@ public enum MixedMetadataBitFieldEnumUnderTest
     NameDerived = 2
 }
 
+[Flags]
+public enum LargeBitFieldEnumUnderTest
+{
+    A = 1,
+    B = 2,
+    C = 4,
+    D = 8,
+    E = 16,
+    F = 32,
+    G = 64,
+    H = 128,
+    I = 256,
+    J = 512,
+    K = 1024,
+    L = 2048
+}
+
+#pragma warning disable CA1069 // Duplicate values verify that an aliased flag is listed once.
+[Flags]
+public enum AliasedBitFieldEnumUnderTest
+{
+    A = 1,
+    B = 2,
+    AlsoB = 2
+}
+#pragma warning restore CA1069
+
 public class BitFlagEnumTestsResources
 {
     public const string None = "None";

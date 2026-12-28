@@ -56,6 +56,20 @@ public class BitFieldEnumHumanizeTests
     public void CanHumanizeBitFieldEnumWithZeroValue() =>
         Assert.Equal(BitFlagEnumTestsResources.None, BitFieldEnumUnderTest.NONE.Humanize());
 
+    [Theory]
+    [InlineData(EnumHumanizeSource.Default)]
+    [InlineData(EnumHumanizeSource.EnumName)]
+    public void LargeBitFieldEnumListsFlagsInValueOrder(EnumHumanizeSource source) =>
+        Assert.Equal(
+            "A, B, C, D, E, F, G, H, I, J, K, and L",
+            ((LargeBitFieldEnumUnderTest)0xFFF).Humanize(LetterCasing.Sentence, source));
+
+    [Fact]
+    public void BitFieldEnumListsAliasedValueOnce() =>
+        Assert.Equal(
+            "A and B",
+            (AliasedBitFieldEnumUnderTest.A | AliasedBitFieldEnumUnderTest.B).Humanize());
+
     [Fact]
     public void UnknownBitFieldValueHumanizesToEmptyString() =>
         Assert.Equal(string.Empty, ((BitFieldEnumUnderTest)4).Humanize());

@@ -13,7 +13,7 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
             T Zero,
             FrozenDictionary<T, (string Text, bool IsMetadata)> Humanized,
             FrozenDictionary<string, T> Dehumanized,
-            FrozenSet<T> Values,
+            T[] Values,
             bool IsBitFieldEnum) Value = CreateInfo();
     }
 
@@ -22,7 +22,7 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         public static readonly (
             T Zero,
             FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)> Sources,
-            FrozenSet<T> Values,
+            T[] Values,
             bool IsBitFieldEnum) Value = CreateExplicitInfo();
     }
 
@@ -30,7 +30,7 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         T Zero,
         FrozenDictionary<T, (string Text, bool IsMetadata)> Humanized,
         FrozenDictionary<string, T> Dehumanized,
-        FrozenSet<T> Values,
+        T[] Values,
         bool IsBitFieldEnum) CreateInfo()
     {
         var valuesArray = Enum.GetValues<T>();
@@ -56,14 +56,14 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
             zero,
             humanized.ToFrozenDictionary(),
             dehumanized.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase),
-            valuesArray.ToFrozenSet(),
+            valuesArray.Distinct().ToArray(),
             isBitFieldEnum);
     }
 
     static (
         T Zero,
         FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)> Sources,
-        FrozenSet<T> Values,
+        T[] Values,
         bool IsBitFieldEnum) CreateExplicitInfo()
     {
         var valuesArray = Enum.GetValues<T>();
@@ -75,7 +75,7 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         }
 
         var isBitFieldEnum = TypeOfT.IsDefined(typeof(FlagsAttribute), false);
-        return (zero, sources.ToFrozenDictionary(), valuesArray.ToFrozenSet(), isBitFieldEnum);
+        return (zero, sources.ToFrozenDictionary(), valuesArray.Distinct().ToArray(), isBitFieldEnum);
     }
 
     static void AddAliases(Dictionary<string, T> dehumanized, string caseName, T value)
@@ -101,7 +101,7 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         }
     }
 
-    public static (T Zero, FrozenSet<T> Values) GetInfo(EnumHumanizeSource source) =>
+    public static (T Zero, T[] Values) GetInfo(EnumHumanizeSource source) =>
         source == EnumHumanizeSource.Default
             ? (DefaultInfo.Value.Zero, DefaultInfo.Value.Values)
             : (ExplicitInfo.Value.Zero, ExplicitInfo.Value.Values);
