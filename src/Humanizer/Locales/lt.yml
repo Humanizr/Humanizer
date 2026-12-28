@@ -620,6 +620,7 @@ surfaces:
     dataUnitFallbackTransform: 'trim-trailing-s'
     pluralRule: 'lithuanian'
     dataUnitPluralRule: 'lithuanian'
+    dataUnitNonIntegralForm: 'many'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'
@@ -884,102 +885,119 @@ surfaces:
           default: 'bitai'
           singular: 'bitas'
           plural: 'bitų'
+          many: 'bito'
         symbol: 'b'
       byte:
         forms:
           default: 'baitai'
           singular: 'baitas'
           plural: 'baitų'
+          many: 'baito'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobaitai'
           singular: 'kilobaitas'
           plural: 'kilobaitų'
+          many: 'kilobaito'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabaitai'
           singular: 'megabaitas'
           plural: 'megabaitų'
+          many: 'megabaito'
         symbol: 'MB'
       gigabyte:
         forms:
           default: 'gigabaitai'
           singular: 'gigabaitas'
           plural: 'gigabaitų'
+          many: 'gigabaito'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabaitai'
           singular: 'terabaitas'
           plural: 'terabaitų'
+          many: 'terabaito'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobaitai'
           singular: 'kilobaitas'
           plural: 'kilobaitų'
+          many: 'kilobaito'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabaitai'
           singular: 'megabaitas'
           plural: 'megabaitų'
+          many: 'megabaito'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabaitai'
           singular: 'gigabaitas'
           plural: 'gigabaitų'
+          many: 'gigabaito'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabaitai'
           singular: 'terabaitas'
           plural: 'terabaitų'
+          many: 'terabaito'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabaitai'
           singular: 'petabaitas'
           plural: 'petabaitų'
+          many: 'petabaito'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'eksabaitai'
           singular: 'eksabaitas'
           plural: 'eksabaitų'
+          many: 'eksabaito'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibaitai'
           singular: 'kibibaitas'
           plural: 'kibibaitų'
+          many: 'kibibaito'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibaitai'
           singular: 'mebibaitas'
           plural: 'mebibaitų'
+          many: 'mebibaito'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibaitai'
           singular: 'gibibaitas'
           plural: 'gibibaitų'
+          many: 'gibibaito'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibaitai'
           singular: 'tebibaitas'
           plural: 'tebibaitų'
+          many: 'tebibaito'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibaitai'
           singular: 'pebibaitas'
           plural: 'pebibaitų'
+          many: 'pebibaito'
         symbol: 'PiB'
     timeUnits:
       millisecond:

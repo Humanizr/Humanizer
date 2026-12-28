@@ -202,6 +202,9 @@ public sealed partial class HumanizerSourceGenerator
             CreateNullableIntStringFrozenDictionaryExpression(root, "exactReplacements").Replace("null", "FrozenDictionary<int, string>.Empty") + ", " +
             CreateNullableIntStringFrozenDictionaryExpression(root, "exactSuffixes").Replace("null", "FrozenDictionary<int, string>.Empty") + ", " +
             CreateNullableIntStringFrozenDictionaryExpression(root, "lastDigitSuffixes").Replace("null", "FrozenDictionary<int, string>.Empty") +
+            (root.TryGetProperty("lastTwoDigitSuffixes", out _)
+                ? ", " + CreateNullableIntStringFrozenDictionaryExpression(root, "lastTwoDigitSuffixes")
+                : string.Empty) +
             ")";
 
         static string CreateWordFormPatternSetExpression(JsonElement root)
