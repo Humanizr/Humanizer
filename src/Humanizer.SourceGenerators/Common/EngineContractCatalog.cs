@@ -40,7 +40,8 @@ public sealed partial class HumanizerSourceGenerator
             string? paucalProperty = null,
             string? inverseSingularProperty = null,
             string? dualProperty = null,
-            string? trialQuadralProperty = null) =>
+            string? trialQuadralProperty = null,
+            string? pluralSuffixProperty = null) =>
             new(
                 "builder",
                 sourcePath,
@@ -59,7 +60,8 @@ public sealed partial class HumanizerSourceGenerator
                     paucalProperty: paucalProperty,
                     inverseSingularProperty: inverseSingularProperty,
                     dualProperty: dualProperty,
-                    trialQuadralProperty: trialQuadralProperty),
+                    trialQuadralProperty: trialQuadralProperty,
+                    pluralSuffixProperty: pluralSuffixProperty),
                 ImmutableArray<EngineContractMember>.Empty);
 
         static EngineContractMember FixedScaleMember(
@@ -751,7 +753,7 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string-array", "unitsMap", null, null, null, null, null, null),
                             Member("string-array", "tensMap", null, null, null, null, null, null),
                             Member("string-array", "hundredUnitMap", null, null, null, null, null, null),
-                            ScaleMember("scales", "scandinavian-scale-array", "value", "name", "plural"),
+                            ScaleMember("scales", "scandinavian-scale-array", "value", "name", "plural", pluralSuffixProperty: "pluralSuffix"),
                             Member("nullable-int-string-dictionary", "ordinalExceptions", null, null, null, null, null, "empty")
                         )
             ),
