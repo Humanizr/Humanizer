@@ -221,6 +221,15 @@ surfaces:
   formatter:
     engine: 'profiled'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:

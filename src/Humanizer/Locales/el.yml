@@ -287,6 +287,15 @@ surfaces:
   formatter:
     engine: 'profiled'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'neuter'
+      second: 'neuter'
+      minute: 'neuter'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'neuter'
 
   phrases:
     relativeDate:

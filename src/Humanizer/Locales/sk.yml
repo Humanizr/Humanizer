@@ -699,6 +699,7 @@ surfaces:
       singular: '_Singular'
       paucal: '_Paucal'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    dataUnitNonIntegralForm: 'many'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'
@@ -943,96 +944,112 @@ surfaces:
           default: 'bajtov'
           singular: 'bajt'
           paucal: 'bajty'
+          many: 'bajtu'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobajtov'
           singular: 'kilobajt'
           paucal: 'kilobajty'
+          many: 'kilobajtu'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabajtov'
           singular: 'megabajt'
           paucal: 'megabajty'
+          many: 'megabajtu'
         symbol: 'MB'
       gigabyte:
         forms:
           default: 'gigabajtov'
           singular: 'gigabajt'
           paucal: 'gigabajty'
+          many: 'gigabajtu'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabajtov'
           singular: 'terabajt'
           paucal: 'terabajty'
+          many: 'terabajtu'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobajtov'
           singular: 'kilobajt'
           paucal: 'kilobajty'
+          many: 'kilobajtu'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabajtov'
           singular: 'megabajt'
           paucal: 'megabajty'
+          many: 'megabajtu'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabajtov'
           singular: 'gigabajt'
           paucal: 'gigabajty'
+          many: 'gigabajtu'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabajtov'
           singular: 'terabajt'
           paucal: 'terabajty'
+          many: 'terabajtu'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabajtov'
           singular: 'petabajt'
           paucal: 'petabajty'
+          many: 'petabajtu'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'exabajtov'
           singular: 'exabajt'
           paucal: 'exabajty'
+          many: 'exabajtu'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibajtov'
           singular: 'kibibajt'
           paucal: 'kibibajty'
+          many: 'kibibajtu'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibajtov'
           singular: 'mebibajt'
           paucal: 'mebibajty'
+          many: 'mebibajtu'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibajtov'
           singular: 'gibibajt'
           paucal: 'gibibajty'
+          many: 'gibibajtu'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibajtov'
           singular: 'tebibajt'
           paucal: 'tebibajty'
+          many: 'tebibajtu'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibajtov'
           singular: 'pebibajt'
           paucal: 'pebibajty'
+          many: 'pebibajtu'
         symbol: 'PiB'
     timeUnits:
       millisecond:

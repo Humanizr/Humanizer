@@ -723,6 +723,7 @@ surfaces:
     dataUnitFallbackTransform: 'trim-trailing-s'
     pluralRule: 'slovenian'
     dataUnitPluralRule: 'slovenian'
+    dataUnitNonIntegralForm: 'paucal'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'

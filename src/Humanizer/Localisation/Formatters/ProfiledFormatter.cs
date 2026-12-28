@@ -199,7 +199,9 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         // Czech and Slovak counts above four take a genitive plural noun and an invariant number word.
         GetTimeUnitGender(unit) is { } gender &&
         (number <= 4 || profile.PhraseDetector != FormatterNumberDetectorKind.Between2And4Paucal)
-            ? number.ToWords(gender, culture)
+            ? profile.UnitWordForm == WordForm.Normal
+                ? number.ToWords(gender, culture)
+                : number.ToWords(profile.UnitWordForm, gender, culture)
             : base.NumberToWords(unit, number, culture);
 
     internal override GrammaticalGender? GetTimeUnitGender(TimeUnit unit) =>
@@ -285,55 +287,56 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         DataUnit dataUnit,
         decimal count,
         CardinalPluralCategory category) =>
-        profile.DataUnitDetector switch
-        {
-            FormatterNumberDetectorKind.None or FormatterNumberDetectorKind.SingularEndingInOne =>
-                category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
-            FormatterNumberDetectorKind.SingularPlural =>
-                category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
-            FormatterNumberDetectorKind.ArabicLike => category switch
+        profile.DataUnitNonIntegralForm != FormatterNumberForm.Default && decimal.Truncate(count) != count
+            ? profile.DataUnitNonIntegralForm
+            : profile.DataUnitDetector switch
             {
-                CardinalPluralCategory.One when count == 1 => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
-                CardinalPluralCategory.Few => FormatterNumberForm.Plural,
-                CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Between2And4Paucal => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                CardinalPluralCategory.Many => FormatterNumberForm.Plural,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Polish => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.SouthSlavic or FormatterNumberDetectorKind.Russian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ when decimal.Truncate(count) != count => profile.DataUnitNonIntegralForm,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Slovenian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Lithuanian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Default,
-                _ => FormatterNumberForm.Plural
-            },
-            _ => throw new UnreachableException()
-        };
+                FormatterNumberDetectorKind.None or FormatterNumberDetectorKind.SingularEndingInOne =>
+                    category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
+                FormatterNumberDetectorKind.SingularPlural =>
+                    category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
+                FormatterNumberDetectorKind.ArabicLike => category switch
+                {
+                    CardinalPluralCategory.One when count == 1 => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Plural,
+                    CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Between2And4Paucal => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    CardinalPluralCategory.Many => FormatterNumberForm.Plural,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Polish => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.SouthSlavic or FormatterNumberDetectorKind.Russian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Slovenian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Lithuanian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Default,
+                    _ => FormatterNumberForm.Plural
+                },
+                _ => throw new UnreachableException()
+            };
 
     internal override string GetDataUnitPhrasePrefix(
         DataUnit dataUnit,
@@ -633,6 +636,7 @@ sealed record FormatterProfile
     /// <param name="secondaryPlaceholderMode">The mode that controls locale-specific secondary placeholders.</param>
     /// <param name="unitGenders">Optional grammatical genders used when converting units to words.</param>
     /// <param name="caseTimeSpanDetector">The detector used only for grammatical-case duration phrases.</param>
+    /// <param name="unitWordForm">The word form requested for numbers before a unit that has a gender.</param>
     public FormatterProfile(
         FormatterNumberDetectorKind phraseDetector,
         FormatterDateFormRule[] exactDateForms,
@@ -643,7 +647,8 @@ sealed record FormatterProfile
         FormatterPrepositionMode prepositionMode,
         FormatterSecondaryPlaceholderMode secondaryPlaceholderMode,
         FrozenDictionary<TimeUnit, GrammaticalGender>? unitGenders = null,
-        FormatterNumberDetectorKind caseTimeSpanDetector = FormatterNumberDetectorKind.None)
+        FormatterNumberDetectorKind caseTimeSpanDetector = FormatterNumberDetectorKind.None,
+        WordForm unitWordForm = WordForm.Normal)
     {
         PhraseDetector = phraseDetector;
         ExactDateForms = exactDateForms;
@@ -655,6 +660,7 @@ sealed record FormatterProfile
         SecondaryPlaceholderMode = secondaryPlaceholderMode;
         UnitGenders = unitGenders ?? FrozenDictionary<TimeUnit, GrammaticalGender>.Empty;
         CaseTimeSpanDetector = caseTimeSpanDetector;
+        UnitWordForm = unitWordForm;
     }
 
     /// <summary>
@@ -701,6 +707,11 @@ sealed record FormatterProfile
     /// Gets the optional grammatical genders used when converting units to words.
     /// </summary>
     public FrozenDictionary<TimeUnit, GrammaticalGender> UnitGenders { get; }
+
+    /// <summary>
+    /// Gets the word form requested for numbers before a unit that has a gender.
+    /// </summary>
+    public WordForm UnitWordForm { get; }
 
     /// <summary>
     /// Gets the detector used only for grammatical-case duration phrases.
