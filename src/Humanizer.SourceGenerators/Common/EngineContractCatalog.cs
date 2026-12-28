@@ -1015,7 +1015,8 @@ public sealed partial class HumanizerSourceGenerator
                             Member("optional-string-array", "minuteWordsMap", null, null, null, null, null, null),
                             Member("bool", "compactMinuteWords", null, null, null, "false", null, null),
                             Member("bool", "paucalLowOnly", null, null, null, "false", null, null),
-                            Member("string", "compactConjunction", null, null, null, "", null, null)
+                            Member("string", "compactConjunction", null, null, null, "", null, null),
+                            Member("bool", "paucalThroughNine", null, null, null, "false", null, null)
                         )
             ),
             }.ToImmutableDictionary(StringComparer.Ordinal);

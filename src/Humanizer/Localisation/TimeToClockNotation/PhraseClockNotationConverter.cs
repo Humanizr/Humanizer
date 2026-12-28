@@ -140,7 +140,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
         // Apply hour suffix (singular/paucal/plural variants).
         if (profile.HourSuffixSingular.Length > 0 || profile.HourSuffixPlural.Length > 0)
         {
-            var suffix = ResolveSlavicSuffix(hourValue, profile.HourSuffixSingular, profile.HourSuffixPaucal, profile.HourSuffixPlural, profile.PaucalLowOnly);
+            var suffix = ResolveSlavicSuffix(hourValue, profile.HourSuffixSingular, profile.HourSuffixPaucal, profile.HourSuffixPlural, profile.PaucalLowOnly, profile.PaucalThroughNine);
             return string.Concat(baseWord, " ", suffix);
         }
 
@@ -238,7 +238,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
     ///   singular (1), paucal (2-4 only), plural (5+, including 21-24, 31-34…).
     /// When paucal is empty, falls back to singular/plural only.
     /// </summary>
-    static string ResolveSlavicSuffix(int count, string singular, string paucal, string plural, bool paucalLowOnly = false)
+    static string ResolveSlavicSuffix(int count, string singular, string paucal, string plural, bool paucalLowOnly = false, bool paucalThroughNine = false)
     {
         if (paucal.Length > 0)
         {
@@ -253,7 +253,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
                 return count == 1 && singular.Length > 0 ? singular : plural;
             }
 
-            // South Slavic: paucal for units 2-4, excluding teens.
+            // South Slavic: paucal for units 2-4, excluding teens. Lithuanian extends it to units 2-9.
             var tens = count % 100 / 10;
             if (tens != 1) // teens (11-19) are always plural
             {
@@ -263,7 +263,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
                     return singular.Length > 0 ? singular : plural;
                 }
 
-                if (units is > 1 and < 5)
+                if (units > 1 && (units < 5 || paucalThroughNine))
                 {
                     return paucal;
                 }
@@ -299,7 +299,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
             return "";
         }
 
-        return ResolveSlavicSuffix(normalizedMinutes, profile.MinuteSuffixSingular, profile.MinuteSuffixPaucal, profile.MinuteSuffixPlural, profile.PaucalLowOnly);
+        return ResolveSlavicSuffix(normalizedMinutes, profile.MinuteSuffixSingular, profile.MinuteSuffixPaucal, profile.MinuteSuffixPlural, profile.PaucalLowOnly, profile.PaucalThroughNine);
     }
 
     /// <summary>
@@ -339,7 +339,7 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
             relevantCount = normalizedMinutes;
         }
 
-        return ResolveSlavicSuffix(relevantCount, profile.MinuteSuffixSingular, profile.MinuteSuffixPaucal, profile.MinuteSuffixPlural, profile.PaucalLowOnly);
+        return ResolveSlavicSuffix(relevantCount, profile.MinuteSuffixSingular, profile.MinuteSuffixPaucal, profile.MinuteSuffixPlural, profile.PaucalLowOnly, profile.PaucalThroughNine);
     }
 
     string GetBucketTemplate(int minutes)
@@ -1011,7 +1011,8 @@ sealed class PhraseClockNotationProfile(
     string[] minuteWordsMap,
     bool compactMinuteWords,
     bool paucalLowOnly,
-    string compactConjunction)
+    string compactConjunction,
+    bool paucalThroughNine = false)
 {
     /// <summary>Gets the hour rendering mode.</summary>
     public PhraseClockHourMode HourMode { get; } = hourMode;
@@ -1107,6 +1108,8 @@ sealed class PhraseClockNotationProfile(
     public bool CompactMinuteWords { get; } = compactMinuteWords;
     /// <summary>Gets whether paucal forms apply only to the exact values 2-4 (West Slavic), vs units 2-4 excluding teens (South Slavic default).</summary>
     public bool PaucalLowOnly { get; } = paucalLowOnly;
+    /// <summary>Gets whether paucal forms apply to units 2-9 excluding teens (Lithuanian).</summary>
+    public bool PaucalThroughNine { get; } = paucalThroughNine;
     /// <summary>Gets a conjunction word (e.g., Arabic "و") to compact in minute words. When non-empty, " {word} " is replaced with " {word}" (attaching the conjunction to the following word).</summary>
     public string CompactConjunction { get; } = compactConjunction;
 }
