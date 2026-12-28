@@ -585,7 +585,7 @@ surfaces:
     dataUnitSuffixes:
       paucal: '_Paucal'
       plural: '_Plural'
-    dataUnitNonIntegralForm: 'plural'
+    dataUnitNonIntegralForm: 'many'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'
@@ -831,6 +831,7 @@ surfaces:
           singular: 'біт'
           paucal: 'біти'
           plural: 'бітів'
+          many: 'біта'
         symbol: 'b'
       byte:
         forms:
@@ -838,6 +839,7 @@ surfaces:
           singular: 'байт'
           paucal: 'байти'
           plural: 'байтів'
+          many: 'байта'
         symbol: 'B'
       kilobyte:
         forms:
@@ -845,6 +847,7 @@ surfaces:
           singular: 'кілобайт'
           paucal: 'кілобайти'
           plural: 'кілобайтів'
+          many: 'кілобайта'
         symbol: 'KB'
       megabyte:
         forms:
@@ -852,6 +855,7 @@ surfaces:
           singular: 'мегабайт'
           paucal: 'мегабайти'
           plural: 'мегабайтів'
+          many: 'мегабайта'
         symbol: 'MB'
       gigabyte:
         forms:
@@ -859,6 +863,7 @@ surfaces:
           singular: 'гігабайт'
           paucal: 'гігабайти'
           plural: 'гігабайтів'
+          many: 'гігабайта'
         symbol: 'GB'
       terabyte:
         forms:
@@ -866,6 +871,7 @@ surfaces:
           singular: 'терабайт'
           paucal: 'терабайти'
           plural: 'терабайтів'
+          many: 'терабайта'
         symbol: 'TB'
       decimalKilobyte:
         forms:
@@ -873,6 +879,7 @@ surfaces:
           singular: 'кілобайт'
           paucal: 'кілобайти'
           plural: 'кілобайтів'
+          many: 'кілобайта'
         symbol: 'kB'
       decimalMegabyte:
         forms:
@@ -880,6 +887,7 @@ surfaces:
           singular: 'мегабайт'
           paucal: 'мегабайти'
           plural: 'мегабайтів'
+          many: 'мегабайта'
         symbol: 'MB'
       decimalGigabyte:
         forms:
@@ -887,6 +895,7 @@ surfaces:
           singular: 'гігабайт'
           paucal: 'гігабайти'
           plural: 'гігабайтів'
+          many: 'гігабайта'
         symbol: 'GB'
       decimalTerabyte:
         forms:
@@ -894,6 +903,7 @@ surfaces:
           singular: 'терабайт'
           paucal: 'терабайти'
           plural: 'терабайтів'
+          many: 'терабайта'
         symbol: 'TB'
       decimalPetabyte:
         forms:
@@ -901,6 +911,7 @@ surfaces:
           singular: 'петабайт'
           paucal: 'петабайти'
           plural: 'петабайтів'
+          many: 'петабайта'
         symbol: 'PB'
       decimalExabyte:
         forms:
@@ -908,6 +919,7 @@ surfaces:
           singular: 'ексабайт'
           paucal: 'ексабайти'
           plural: 'ексабайтів'
+          many: 'ексабайта'
         symbol: 'EB'
       binaryKibibyte:
         forms:
@@ -915,6 +927,7 @@ surfaces:
           singular: 'кібібайт'
           paucal: 'кібібайти'
           plural: 'кібібайтів'
+          many: 'кібібайта'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
@@ -922,6 +935,7 @@ surfaces:
           singular: 'мебібайт'
           paucal: 'мебібайти'
           plural: 'мебібайтів'
+          many: 'мебібайта'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
@@ -929,6 +943,7 @@ surfaces:
           singular: 'гібібайт'
           paucal: 'гібібайти'
           plural: 'гібібайтів'
+          many: 'гібібайта'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
@@ -936,6 +951,7 @@ surfaces:
           singular: 'тебібайт'
           paucal: 'тебібайти'
           plural: 'тебібайтів'
+          many: 'тебібайта'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
@@ -943,6 +959,7 @@ surfaces:
           singular: 'пебібайт'
           paucal: 'пебібайти'
           plural: 'пебібайтів'
+          many: 'пебібайта'
         symbol: 'PiB'
     timeUnits:
       millisecond:
