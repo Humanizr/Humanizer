@@ -142,6 +142,11 @@ public sealed partial class HumanizerSourceGenerator
             var plural = contract.PluralProperty is null
                 ? singular
                 : GetOptionalString(row, contract.PluralProperty)?.Trim() ?? singular;
+            if (contract.PluralSuffixProperty is not null)
+            {
+                plural += GetOptionalString(row, contract.PluralSuffixProperty);
+            }
+
             if ((contract.Transform & MetricScaleWordTransform.StripPluralFormatPlaceholder) != 0)
             {
                 plural = plural.Replace("{0}", string.Empty).Trim();
