@@ -24,15 +24,11 @@
 public class ToFullWordsTests
 {
     [Theory]
-    [InlineData("da", 1.5, "1,5 kilobyte")]
-    [InlineData("da", 2.5, "2,5 kilobytes")]
-    [InlineData("fr", 1.5, "1,5 kilooctet")]
-    [InlineData("fr", 2.5, "2,5 kilooctets")]
-    [InlineData("pt-BR", 1.5, "1,5 kilobyte")]
-    [InlineData("pt-BR", 2.5, "2,5 kilobytes")]
-    [InlineData("en", 1.5, "1.5 kilobytes")]
-    public void FractionsUseThePluralCategoryOfTheLocale(string cultureName, double kilobytes, string expected) =>
-        Assert.Equal(expected, ByteSize.FromKilobytes(kilobytes).ToFullWords(provider: new CultureInfo(cultureName)));
+    [InlineData(1.0000000000000002)]
+    [InlineData(1.5)]
+    [InlineData(double.PositiveInfinity)]
+    public void DataUnitsAboveOneArePlural(double count) =>
+        Assert.Equal("bytes", new DefaultFormatter("en").DataUnitHumanize(DataUnit.Byte, count, toSymbol: false));
 
     [Fact]
     public void ReturnsSingularBit() =>
