@@ -780,7 +780,7 @@ public sealed partial class HumanizerSourceGenerator
                 var phrase = LocalePhraseNormalization.ParseTimeSpanPhrase(
                     phraseValue,
                     $"{path}.phrase",
-                    preserveDuplicateForms: !requiredMultipleForms.IsEmpty);
+                    preserveDuplicateForms: true);
                 if (phrase.Single is null || phrase.Multiple?.Forms is null)
                 {
                     throw new InvalidOperationException(
