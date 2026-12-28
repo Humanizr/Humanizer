@@ -1116,18 +1116,22 @@ surfaces:
         singular: 'tisíc'
         paucal: 'tisíce'
         plural: 'tisíc'
+        many: 'tisíce'
       millions:
         singular: 'milion'
         paucal: 'miliony'
         plural: 'milionů'
+        many: 'milionu'
       trillions:
         singular: 'bilion'
         paucal: 'biliony'
         plural: 'bilionů'
+        many: 'bilionu'
       billions:
         singular: 'miliarda'
         paucal: 'miliardy'
         plural: 'miliard'
+        many: 'miliardy'
 
     parse:
       decimalMarker: 'čárka'

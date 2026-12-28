@@ -1092,24 +1092,28 @@ surfaces:
           singular: 'kvintilijonas'
           paucal: 'kvintilijonai'
           plural: 'kvintilijonų'
+          many: 'kvintilijono'
         -
           value: 1000000000000000
           countGender: 'masculine'
           singular: 'kvadrilijonas'
           paucal: 'kvadrilijonai'
           plural: 'kvadrilijonų'
+          many: 'kvadrilijono'
         -
           value: 1000000000000
           countGender: 'masculine'
           singular: 'trilijonas'
           paucal: 'trilijonai'
           plural: 'trilijonų'
+          many: 'trilijono'
         -
           value: 1000000000
           countGender: 'masculine'
           singular: 'milijardas'
           paucal: 'milijardai'
           plural: 'milijardų'
+          many: 'milijardo'
           ordinalStem: 'milijard'
         -
           value: 1000000
@@ -1117,6 +1121,7 @@ surfaces:
           singular: 'milijonas'
           paucal: 'milijonai'
           plural: 'milijonų'
+          many: 'milijono'
           ordinalStem: 'milijon'
         -
           value: 1000
@@ -1124,6 +1129,7 @@ surfaces:
           singular: 'tūkstantis'
           paucal: 'tūkstančiai'
           plural: 'tūkstančių'
+          many: 'tūkstančio'
           ordinalStem: 'tūkstant'
 
     formatting:

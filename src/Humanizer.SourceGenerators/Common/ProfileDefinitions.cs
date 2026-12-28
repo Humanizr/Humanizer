@@ -55,13 +55,17 @@ public sealed partial class HumanizerSourceGenerator
         string singular,
         string? plural,
         string? two = null,
-        string? few = null)
+        string? few = null,
+        string? many = null,
+        string? other = null)
     {
         public char Symbol { get; } = symbol;
         public string Singular { get; } = singular;
         public string? Plural { get; } = plural;
         public string? Two { get; } = two;
         public string? Few { get; } = few;
+        public string? Many { get; } = many;
+        public string? Other { get; } = other;
     }
 
     readonly struct MetricScaleWordProfileDefinition(

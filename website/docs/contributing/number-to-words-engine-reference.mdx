@@ -845,6 +845,11 @@ Each `scales` row includes `value`, `gender`, `singular`, `paucal`, and
 `plural`. It can also supply `oneForm`, `dual`, `trialQuadral`, `ordinal`, and
 pipe-delimited `ordinalCountPrefixes`.
 
+Rows can also supply `many` and `other`. Only metric `UseScaleWord` output reads
+them. They hold the form for the CLDR category of the same name, which some
+languages use after a fraction (for example, Polish "1,5 miliona"). The
+`east-slavic` and `west-slavic-gendered` scale entries accept the same two fields.
+
 ### `terminal-ordinal-scale`
 
 Fields:

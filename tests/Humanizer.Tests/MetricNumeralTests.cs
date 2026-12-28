@@ -656,7 +656,7 @@ public class MetricNumeralTests
         using var _ = new Humanizer.Tests.Localisation.DistinctCultureSwap(new("en-US"), new("lt"));
 
         Assert.Equal(
-            "1.000000000000000001 kvintilijonų",
+            "1.000000000000000001 kvintilijono",
             1_000_000_000_000_000_001L.ToMetric(MetricNumeralFormats.WithSpace | MetricNumeralFormats.UseScaleWord));
     }
 

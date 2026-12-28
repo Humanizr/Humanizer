@@ -1170,24 +1170,28 @@ surfaces:
           singular: 'квинтиллион'
           paucal: 'квинтиллиона'
           plural: 'квинтиллионов'
+          other: 'квинтиллиона'
         -
           value: 1000000000000000
           gender: 'masculine'
           singular: 'квадриллион'
           paucal: 'квадриллиона'
           plural: 'квадриллионов'
+          other: 'квадриллиона'
         -
           value: 1000000000000
           gender: 'masculine'
           singular: 'триллион'
           paucal: 'триллиона'
           plural: 'триллионов'
+          other: 'триллиона'
         -
           value: 1000000000
           gender: 'masculine'
           singular: 'миллиард'
           paucal: 'миллиарда'
           plural: 'миллиардов'
+          other: 'миллиарда'
           ordinalStem: 'миллиардн'
         -
           value: 1000000
@@ -1195,6 +1199,7 @@ surfaces:
           singular: 'миллион'
           paucal: 'миллиона'
           plural: 'миллионов'
+          other: 'миллиона'
           ordinalStem: 'миллионн'
         -
           value: 1000
@@ -1202,6 +1207,7 @@ surfaces:
           singular: 'тысяча'
           paucal: 'тысячи'
           plural: 'тысяч'
+          other: 'тысячи'
           ordinalStem: 'тысячн'
       endings:
         masculine:

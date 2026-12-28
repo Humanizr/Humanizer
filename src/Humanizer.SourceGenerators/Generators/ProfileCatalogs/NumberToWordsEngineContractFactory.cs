@@ -179,7 +179,9 @@ public sealed partial class HumanizerSourceGenerator
                 singular,
                 plural,
                 dual,
-                trialQuadral ?? paucal);
+                trialQuadral ?? paucal,
+                GetOptionalString(row, "many")?.Trim(),
+                GetOptionalString(row, "other")?.Trim());
 
             if (contract.InverseSingularProperty is not null &&
                 TryGetInverseMetricSymbol(value, out var inverseSymbol) &&
