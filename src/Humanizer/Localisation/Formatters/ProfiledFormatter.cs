@@ -196,7 +196,9 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
     /// Converts numbers using a gender-aware rule when the profile provides one.
     /// </summary>
     protected override string NumberToWords(TimeUnit unit, int number, CultureInfo culture) =>
-        GetTimeUnitGender(unit) is { } gender
+        // Czech and Slovak counts above four take a genitive plural noun and an invariant number word.
+        GetTimeUnitGender(unit) is { } gender &&
+        (number <= 4 || profile.PhraseDetector != FormatterNumberDetectorKind.Between2And4Paucal)
             ? number.ToWords(gender, culture)
             : base.NumberToWords(unit, number, culture);
 

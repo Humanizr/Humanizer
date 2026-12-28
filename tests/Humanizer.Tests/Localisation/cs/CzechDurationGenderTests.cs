@@ -8,7 +8,7 @@ public class CzechDurationGenderTests
     [InlineData(TimeUnit.Minute, 2, "dvě minuty")]
     [InlineData(TimeUnit.Hour, 2, "dvě hodiny")]
     [InlineData(TimeUnit.Hour, 5, "pět hodin")]
-    [InlineData(TimeUnit.Hour, 22, "dvacet dvě hodin")]
+    [InlineData(TimeUnit.Hour, 22, "dvacet dva hodin")]
     [InlineData(TimeUnit.Day, 2, "dva dny")]
     [InlineData(TimeUnit.Week, 2, "dva týdny")]
     [InlineData(TimeUnit.Month, 2, "dva měsíce")]
