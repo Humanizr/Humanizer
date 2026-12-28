@@ -591,6 +591,15 @@ surfaces:
     engine: 'profiled'
     pluralRule: 'singular-ending-in-one'
     dataUnitFallbackTransform: 'latvian'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:

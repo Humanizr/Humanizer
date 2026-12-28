@@ -104,7 +104,7 @@ class AppendedGroupNumberToWordsConverter(AppendedGroupNumberToWordsConverter.Pr
                             process += " " + profile.ConjunctionWord + " ";
                         }
 
-                        process += gender == GrammaticalGender.Feminine
+                        process += gender == GrammaticalGender.Feminine && groupLevel == 0
                             ? profile.FeminineOnesGroup[(int)ones]
                             : profile.OnesGroup[(int)ones];
                     }

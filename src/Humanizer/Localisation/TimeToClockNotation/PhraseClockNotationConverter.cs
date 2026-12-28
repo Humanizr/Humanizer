@@ -56,7 +56,10 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
         }
 
         // Check minute-bucket template first (exact 5-minute intervals).
-        var template = GetBucketTemplate(normalizedMinutes);
+        var isHourOne = ResolveHourValue(hour) == 1;
+        var template = isHourOne && normalizedMinutes == 0 && profile.HourOneMin0.Length > 0
+            ? profile.HourOneMin0
+            : GetBucketTemplate(normalizedMinutes);
         if (template.Length > 0)
         {
             var minuteSuffix = ResolveMinuteSuffixDirect(normalizedMinutes);
@@ -76,11 +79,14 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
         }
 
         // Fall to default template — use the actual minute count for suffix resolution.
-        if (profile.DefaultTemplate.Length > 0)
+        var defaultTemplate = isHourOne && profile.HourOneDefaultTemplate.Length > 0
+            ? profile.HourOneDefaultTemplate
+            : profile.DefaultTemplate;
+        if (defaultTemplate.Length > 0)
         {
             var minuteSuffix = ResolveMinuteSuffixDirect(normalizedMinutes);
-            var result = ExpandTemplate(profile.DefaultTemplate, hour, normalizedMinutes, minuteSuffix);
-            return ApplyDayPeriodIfNeeded(result, profile.DefaultTemplate, hour, normalizedMinutes);
+            var result = ExpandTemplate(defaultTemplate, hour, normalizedMinutes, minuteSuffix);
+            return ApplyDayPeriodIfNeeded(result, defaultTemplate, hour, normalizedMinutes);
         }
 
         // Absolute fallback: "{hour} {minutes}".
@@ -740,6 +746,8 @@ class PhraseClockNotationConverter(PhraseClockNotationProfile profile, CultureIn
         AddTemplatePlan(plans, profile.AfterHalfTemplate);
         AddTemplatePlan(plans, profile.BeforeNextTemplate);
         AddTemplatePlan(plans, profile.DefaultTemplate);
+        AddTemplatePlan(plans, profile.HourOneMin0);
+        AddTemplatePlan(plans, profile.HourOneDefaultTemplate);
 
         return plans;
     }
@@ -1012,6 +1020,8 @@ sealed class PhraseClockNotationProfile(
     bool compactMinuteWords,
     bool paucalLowOnly,
     string compactConjunction,
+    string hourOneMin0 = "",
+    string hourOneDefaultTemplate = "",
     bool paucalThroughNine = false)
 {
     /// <summary>Gets the hour rendering mode.</summary>
@@ -1112,6 +1122,10 @@ sealed class PhraseClockNotationProfile(
     public bool PaucalThroughNine { get; } = paucalThroughNine;
     /// <summary>Gets a conjunction word (e.g., Arabic "و") to compact in minute words. When non-empty, " {word} " is replaced with " {word}" (attaching the conjunction to the following word).</summary>
     public string CompactConjunction { get; } = compactConjunction;
+    /// <summary>Gets the optional on-the-hour template for hour value 1 (e.g., German "ein Uhr").</summary>
+    public string HourOneMin0 { get; } = hourOneMin0;
+    /// <summary>Gets the optional fallback template for hour value 1 with non-bucketed minutes.</summary>
+    public string HourOneDefaultTemplate { get; } = hourOneDefaultTemplate;
 }
 
 #endif
