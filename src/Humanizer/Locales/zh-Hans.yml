@@ -388,7 +388,7 @@ surfaces:
     hourMode: 'h12'
     compactMinuteWords: true
     zeroFiller: '零'
-    min0: '{dayPeriod}{hour}'
+    min0: '{dayPeriod}{hour}点'
     defaultTemplate: '{dayPeriod}{hour}点{minutes}分'
     earlyMorning: '凌晨'
     morning: '上午'
