@@ -849,6 +849,8 @@ Explicit templates for each 5-minute increment. Templates use placeholders `{hou
 
 - `min0` through `min55`: templates for minutes 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55
 - `defaultTemplate`: catch-all fallback for non-bucketed minutes
+- `hourOneMin0`: optional replacement for `min0` at hour one, for locales whose number word or noun changes there (e.g., German "ein Uhr")
+- `hourOneDefaultTemplate`: optional replacement for `defaultTemplate` at hour one
 
 **Range-based default templates** (fill gaps between 5-minute bucket positions):
 

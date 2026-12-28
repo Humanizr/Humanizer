@@ -918,6 +918,7 @@ surfaces:
     midnight: 'meia-noite'
     midday: 'meio-dia'
     min0: '{hour} horas'
+    hourOneMin0: 'uma hora'
     min15: '{hour} e um quarto'
     min30: '{hour} e meia'
     min40: '{nextHour} menos vinte'
