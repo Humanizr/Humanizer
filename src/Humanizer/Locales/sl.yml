@@ -32,7 +32,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'milisekund'
-                    singular: 'milisekundi'
+                    singular: 'milisekunda'
                     dual: 'milisekundi'
                     paucal: 'milisekunde'
                     plural: 'milisekundi'
@@ -46,7 +46,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'sekund'
-                    singular: 'sekundi'
+                    singular: 'sekunda'
                     dual: 'sekundi'
                     paucal: 'sekunde'
                     plural: 'sekundi'
@@ -60,7 +60,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'minut'
-                    singular: 'minuti'
+                    singular: 'minuta'
                     dual: 'minuti'
                     paucal: 'minute'
                     plural: 'minuti'
@@ -74,7 +74,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'ur'
-                    singular: 'uri'
+                    singular: 'ura'
                     dual: 'uri'
                     paucal: 'ure'
                     plural: 'uri'
@@ -88,7 +88,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'dni'
-                    singular: 'dneva'
+                    singular: 'dan'
                     dual: 'dneva'
                     plural: 'dneva'
               provenance:
@@ -101,7 +101,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'tednov'
-                    singular: 'tedna'
+                    singular: 'teden'
                     dual: 'tedna'
                     paucal: 'tedne'
                     plural: 'tedna'
@@ -115,7 +115,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mesecev'
-                    singular: 'meseca'
+                    singular: 'mesec'
                     dual: 'meseca'
                     paucal: 'mesece'
                     plural: 'meseca'
@@ -129,7 +129,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'let'
-                    singular: 'leti'
+                    singular: 'leto'
                     dual: 'leti'
                     paucal: 'leta'
                     plural: 'leti'
