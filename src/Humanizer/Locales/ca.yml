@@ -1011,6 +1011,11 @@ surfaces:
       negativeNumberMode: 'absolute-invariant'
       masculine:
         defaultSuffix: 'è'
+        lastTwoDigitSuffixes:
+          11: 'è'
+          12: 'è'
+          13: 'è'
+          14: 'è'
         lastDigitSuffixes:
           1: 'r'
           2: 'n'
@@ -1020,6 +1025,11 @@ surfaces:
         defaultSuffix: 'a'
       neuter:
         defaultSuffix: 'è'
+        lastTwoDigitSuffixes:
+          11: 'è'
+          12: 'è'
+          13: 'è'
+          14: 'è'
         lastDigitSuffixes:
           1: 'r'
           2: 'n'
