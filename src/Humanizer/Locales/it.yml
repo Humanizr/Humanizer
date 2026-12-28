@@ -137,7 +137,7 @@ surfaces:
     duration:
       zero: '0 secondi'
       age:
-        template: '{value} anni'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 millisecondo'

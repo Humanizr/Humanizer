@@ -119,7 +119,7 @@ surfaces:
     duration:
       zero: '沒有時間'
       age:
-        template: '{value} 歲'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 毫秒'
