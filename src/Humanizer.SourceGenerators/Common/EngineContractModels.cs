@@ -127,7 +127,8 @@ public sealed partial class HumanizerSourceGenerator
         string? paucalProperty = null,
         string? inverseSingularProperty = null,
         string? dualProperty = null,
-        string? trialQuadralProperty = null)
+        string? trialQuadralProperty = null,
+        string? pluralSuffixProperty = null)
     {
         public string? ValueProperty { get; } = valueProperty;
         public string SingularProperty { get; } = singularProperty;
@@ -139,5 +140,6 @@ public sealed partial class HumanizerSourceGenerator
         public string? InverseSingularProperty { get; } = inverseSingularProperty;
         public string? DualProperty { get; } = dualProperty;
         public string? TrialQuadralProperty { get; } = trialQuadralProperty;
+        public string? PluralSuffixProperty { get; } = pluralSuffixProperty;
     }
 }
