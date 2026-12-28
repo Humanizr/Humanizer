@@ -620,6 +620,15 @@ surfaces:
     dataUnitFallbackTransform: 'trim-trailing-s'
     pluralRule: 'lithuanian'
     dataUnitPluralRule: 'lithuanian'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:

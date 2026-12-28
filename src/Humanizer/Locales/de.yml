@@ -866,6 +866,7 @@ surfaces:
     midnight: 'zwölf Uhr nachts'
     midday: 'zwölf Uhr mittags'
     min0: '{hour} Uhr'
+    hourOneMin0: 'ein Uhr'
     min5: 'fünf nach {hour}'
     min10: 'zehn nach {hour}'
     min15: 'viertel nach {hour}'
@@ -878,6 +879,7 @@ surfaces:
     min50: 'zehn vor {nextHour}'
     min55: 'fünf vor {nextHour}'
     defaultTemplate: '{hour} Uhr {minutes}'
+    hourOneDefaultTemplate: 'ein Uhr {minutes}'
 
   compass:
     full:

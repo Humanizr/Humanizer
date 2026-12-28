@@ -32,6 +32,15 @@ surfaces:
       dual: '_Dual'
       plural: '_Plural'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'masculine'
+      month: 'masculine'
+      year: 'feminine'
 
   phrases:
     relativeDate:
