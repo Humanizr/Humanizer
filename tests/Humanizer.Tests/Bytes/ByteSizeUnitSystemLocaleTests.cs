@@ -142,7 +142,8 @@ public class ByteSizeUnitSystemLocaleTests
                      ("21", "0", $"21 de {unitWord}"),
                      ("101", "0", $"101 {unitWord}"),
                      ("120", "0", $"120 de {unitWord}"),
-                     ("20.5", "0.0", $"20,5 de {unitWord}")
+                     ("0.5", "0.0", $"0,5 {unitWord}"),
+                     ("20.5", "0.0", $"20,5 {unitWord}")
                  })
         {
             var size = ByteSize.ParseWithUnitSystem($"{count} {symbol}", unitSystem, CultureInfo.InvariantCulture);
