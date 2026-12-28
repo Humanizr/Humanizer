@@ -217,11 +217,13 @@ public sealed partial class HumanizerSourceGenerator
                             continue;
                         }
 
-                        AddMetricScaleWord(
+                        // The plural follows only the few category (3 to 10); every other number takes the singular.
+                        words[groupSymbols[index - 1]] = new(
                             groupSymbols[index - 1],
-                            singular,
-                            plural,
-                            words);
+                            singular.Trim(),
+                            singular.Trim(),
+                            singular.Trim(),
+                            plural.Trim());
                     }
 
                     break;
