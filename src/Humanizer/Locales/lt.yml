@@ -39,7 +39,7 @@ surfaces:
                     singular: '{count} milisekundės'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundžių'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -53,7 +53,7 @@ surfaces:
                     singular: '{count} sekundės'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundžių'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -67,7 +67,7 @@ surfaces:
                     singular: '{count} minutės'
                     dual: '{count} minučių'
                     paucal: '{count} minučių'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -81,7 +81,7 @@ surfaces:
                     singular: '{count} valandos'
                     dual: '{count} valandų'
                     paucal: '{count} valandų'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -95,7 +95,7 @@ surfaces:
                     singular: '{count} dienos'
                     dual: '{count} dienų'
                     paucal: '{count} dienų'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -109,7 +109,7 @@ surfaces:
                     singular: '{count} savaitės'
                     dual: '{count} savaičių'
                     paucal: '{count} savaičių'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -123,7 +123,7 @@ surfaces:
                     singular: '{count} mėnesio'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesių'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -156,7 +156,7 @@ surfaces:
                     singular: '{count} milisekundei'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėms'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -170,7 +170,7 @@ surfaces:
                     singular: '{count} sekundei'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėms'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -184,7 +184,7 @@ surfaces:
                     singular: '{count} minutei'
                     dual: '{count} minučių'
                     paucal: '{count} minutėms'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -198,7 +198,7 @@ surfaces:
                     singular: '{count} valandai'
                     dual: '{count} valandų'
                     paucal: '{count} valandoms'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -212,7 +212,7 @@ surfaces:
                     singular: '{count} dienai'
                     dual: '{count} dienų'
                     paucal: '{count} dienoms'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -226,7 +226,7 @@ surfaces:
                     singular: '{count} savaitei'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėms'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -240,7 +240,7 @@ surfaces:
                     singular: '{count} mėnesiui'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiams'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -273,7 +273,7 @@ surfaces:
                     singular: '{count} milisekundę'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundes'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -287,7 +287,7 @@ surfaces:
                     singular: '{count} sekundę'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundes'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -301,7 +301,7 @@ surfaces:
                     singular: '{count} minutę'
                     dual: '{count} minučių'
                     paucal: '{count} minutes'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -315,7 +315,7 @@ surfaces:
                     singular: '{count} valandą'
                     dual: '{count} valandų'
                     paucal: '{count} valandas'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -329,7 +329,7 @@ surfaces:
                     singular: '{count} dieną'
                     dual: '{count} dienų'
                     paucal: '{count} dienas'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -343,7 +343,7 @@ surfaces:
                     singular: '{count} savaitę'
                     dual: '{count} savaičių'
                     paucal: '{count} savaites'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -357,7 +357,7 @@ surfaces:
                     singular: '{count} mėnesį'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesius'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -390,7 +390,7 @@ surfaces:
                     singular: '{count} milisekunde'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėmis'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -404,7 +404,7 @@ surfaces:
                     singular: '{count} sekunde'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėmis'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -418,7 +418,7 @@ surfaces:
                     singular: '{count} minute'
                     dual: '{count} minučių'
                     paucal: '{count} minutėms'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -432,7 +432,7 @@ surfaces:
                     singular: '{count} valanda'
                     dual: '{count} valandų'
                     paucal: '{count} valandomis'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -446,7 +446,7 @@ surfaces:
                     singular: '{count} diena'
                     dual: '{count} dienų'
                     paucal: '{count} dienomis'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -460,7 +460,7 @@ surfaces:
                     singular: '{count} savaite'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėmis'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -474,7 +474,7 @@ surfaces:
                     singular: '{count} mėnesiu'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiais'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -507,7 +507,7 @@ surfaces:
                     singular: '{count} milisekundėje'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėse'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -521,7 +521,7 @@ surfaces:
                     singular: '{count} sekundėje'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėse'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -535,7 +535,7 @@ surfaces:
                     singular: '{count} minutėje'
                     dual: '{count} minučių'
                     paucal: '{count} minutėse'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -549,7 +549,7 @@ surfaces:
                     singular: '{count} valandoje'
                     dual: '{count} valandų'
                     paucal: '{count} valandose'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -563,7 +563,7 @@ surfaces:
                     singular: '{count} dienoje'
                     dual: '{count} dienų'
                     paucal: '{count} dienose'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -577,7 +577,7 @@ surfaces:
                     singular: '{count} savaitėje'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėse'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -591,7 +591,7 @@ surfaces:
                     singular: '{count} mėnesyje'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiuose'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
