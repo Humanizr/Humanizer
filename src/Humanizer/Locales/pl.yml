@@ -202,11 +202,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} dnia'
+                    default: '{count} dni'
                     singular: '{count} dnia'
                     dual: '{count} dnia'
-                    paucal: '{count} dnia'
-                    plural: '{count} dnia'
+                    paucal: '{count} dni'
+                    plural: '{count} dni'
               provenance:
                 - 'cldr48'
             week:
@@ -747,11 +747,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} dniu'
+                    default: '{count} dni'
                     singular: '{count} dniu'
                     dual: '{count} dniu'
-                    paucal: '{count} dniu'
-                    plural: '{count} dniu'
+                    paucal: '{count} dni'
+                    plural: '{count} dni'
               provenance:
                 - 'cldr48'
             week:
@@ -789,11 +789,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} roku'
+                    default: '{count} lat'
                     singular: '{count} roku'
                     dual: '{count} roku'
-                    paucal: '{count} roku'
-                    plural: '{count} roku'
+                    paucal: '{count} lata'
+                    plural: '{count} lat'
               provenance:
                 - 'cldr48'
         provenance:

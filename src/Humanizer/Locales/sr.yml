@@ -185,7 +185,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} сата'
+                    default: '{count} сати'
                     singular: '{count} сата'
                     dual: '{count} сата'
                     paucal: '{count} сата'
