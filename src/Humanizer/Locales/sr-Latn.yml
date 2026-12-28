@@ -185,7 +185,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} sata'
+                    default: '{count} sati'
                     singular: '{count} sata'
                     dual: '{count} sata'
                     paucal: '{count} sata'
