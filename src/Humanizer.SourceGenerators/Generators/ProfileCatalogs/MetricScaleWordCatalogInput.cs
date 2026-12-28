@@ -81,7 +81,7 @@ public sealed partial class HumanizerSourceGenerator
                         builder.Append("if (category != CardinalPluralCategory.One) break; value = ");
                         builder.Append(QuoteLiteral(scaleWord.Singular));
                     }
-                    else if (scaleWord.Two is not null || scaleWord.Few is not null)
+                    else if (scaleWord.Two is not null || scaleWord.Few is not null || scaleWord.Many is not null || scaleWord.Other is not null)
                     {
                         builder.Append("value = ");
                         builder.Append("MetricScaleWordForms.Select(category, ");
