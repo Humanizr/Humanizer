@@ -590,7 +590,7 @@ surfaces:
   formatter:
     engine: 'profiled'
     pluralRule: 'singular-ending-in-one'
-    dataUnitFallbackTransform: 'latvian'
+    dataUnitDetector: 'singular-ending-in-one'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'
@@ -797,70 +797,87 @@ surfaces:
       bit:
         forms:
           default: 'biti'
+          singular: 'bits'
         symbol: 'b'
       byte:
         forms:
           default: 'baiti'
+          singular: 'baits'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobaiti'
+          singular: 'kilobaits'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabaiti'
+          singular: 'megabaits'
         symbol: 'MB'
       gigabyte:
         forms:
           default: 'gigabaiti'
+          singular: 'gigabaits'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabaiti'
+          singular: 'terabaits'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobaiti'
+          singular: 'kilobaits'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabaiti'
+          singular: 'megabaits'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabaiti'
+          singular: 'gigabaits'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabaiti'
+          singular: 'terabaits'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabaiti'
+          singular: 'petabaits'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'eksabaiti'
+          singular: 'eksabaits'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibaiti'
+          singular: 'kibibaits'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibaiti'
+          singular: 'mebibaits'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibaiti'
+          singular: 'gibibaits'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibaiti'
+          singular: 'tebibaits'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibaiti'
+          singular: 'pebibaits'
         symbol: 'PiB'
     timeUnits:
       millisecond:

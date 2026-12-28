@@ -23,7 +23,7 @@ surfaces:
   formatter:
     engine: 'profiled'
     pluralRule: 'singular-ending-in-one'
-    dataUnitDetector: 'singular-plural'
+    dataUnitDetector: 'singular-ending-in-one'
     dataUnitSuffixes:
       singular: '_Singular'
       plural: '_Plural'
