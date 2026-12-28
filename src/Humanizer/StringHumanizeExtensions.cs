@@ -44,7 +44,7 @@ public static partial class StringHumanizeExtensions
 #endif
     }
 
-    static string FromPascalCaseRegex(string input)
+    static string FromPascalCaseRegex(string input, TextInfo textInfo)
     {
         var projected = ProjectSupplementaryCharacters(input);
         var result = string.Join(" ", PascalCaseWordPartsRegex()
@@ -57,18 +57,18 @@ public static partial class StringHumanizeExtensions
                 return match.Value.All(IsUpperOrModifier) &&
                        (match.Value.Count(char.IsUpper) > 1 || (match.Index > 0 && input[match.Index - 1] == ' ') || value == "I")
                     ? value
-                    : value.ToLower();
+                    : textInfo.ToLower(value);
             }));
 
         if (ProjectSupplementaryCharacters(result).All(c => c is ' ' or '&' || IsUpperOrModifier(c)) && result.Contains(' '))
         {
-            result = result.ToLower();
+            result = textInfo.ToLower(result);
         }
 
-        return CapitalizeFirstLetter(result);
+        return CapitalizeFirstLetter(result, textInfo);
     }
 
-    static string CapitalizeFirstLetter(string value)
+    static string CapitalizeFirstLetter(string value, TextInfo textInfo)
     {
         var projected = ProjectSupplementaryCharacters(value);
         var index = 0;
@@ -84,7 +84,7 @@ public static partial class StringHumanizeExtensions
 
         var length = char.IsSurrogatePair(value, index) ? 2 : 1;
         var characters = value.ToCharArray();
-        value.Substring(index, length).ToUpper().CopyTo(0, characters, index, length);
+        textInfo.ToUpper(value.Substring(index, length)).CopyTo(0, characters, index, length);
         return new(characters);
     }
 
@@ -122,12 +122,12 @@ public static partial class StringHumanizeExtensions
         char.IsUpper(c) ||
         char.GetUnicodeCategory(c) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.ModifierLetter;
 
-    static string FromPascalCase(string input) =>
-        TryFromAsciiPascalCase(input, out var result)
+    static string FromPascalCase(string input, TextInfo textInfo) =>
+        TryFromAsciiPascalCase(input, textInfo, out var result)
             ? result
-            : FromPascalCaseRegex(input);
+            : FromPascalCaseRegex(input, textInfo);
 
-    static bool TryFromAsciiPascalCase(string input, [NotNullWhen(true)] out string? result)
+    static bool TryFromAsciiPascalCase(string input, TextInfo textInfo, [NotNullWhen(true)] out string? result)
     {
         result = null;
         if (input.Length == 0)
@@ -144,7 +144,6 @@ public static partial class StringHumanizeExtensions
             }
         }
 
-        var textInfo = CultureInfo.CurrentCulture.TextInfo;
         var buffer = new char[Math.Max(1, input.Length * 2)];
         var pos = 0;
         var wordCount = 0;
@@ -301,7 +300,10 @@ public static partial class StringHumanizeExtensions
     /// "Rock&amp;Roll".Humanize() => "Rock &amp; roll"
     /// </code>
     /// </example>
-    public static string Humanize(this string input)
+    public static string Humanize(this string input) =>
+        Humanize(input, CultureInfo.CurrentCulture.TextInfo);
+
+    internal static string Humanize(string input, TextInfo textInfo)
     {
         if (IsAllUpper(input, 0, input.Length))
         {
@@ -313,10 +315,10 @@ public static partial class StringHumanizeExtensions
         // if input contains a dash or underscore which precedes or follows a space (or both, e.g. freestanding)
         // remove the dash/underscore and run it through FromPascalCase
         var humanized = HasFreestandingSpacingChar(input)
-            ? FromPascalCase(FromUnderscoreDashSeparatedWords(input))
+            ? FromPascalCase(FromUnderscoreDashSeparatedWords(input), textInfo)
             : input.IndexOfAny(['_', '-']) >= 0
                 ? FromUnderscoreDashSeparatedWords(input)
-                : FromPascalCase(input);
+                : FromPascalCase(input, textInfo);
 
         return Vocabularies.ApplyAcronyms(humanized);
     }
