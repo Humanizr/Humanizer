@@ -116,6 +116,7 @@ Fields:
 - `exactTimeSpanForms`
 - `resourceKeySuffixes`
 - `timeUnitGenders`
+- `timeUnitWordForm`
 - `prepositionMode`
 - `dataUnitDetector`
 - `dataUnitSuffixes`
@@ -130,6 +131,7 @@ Notes:
 - `exactTimeSpanForms` maps exact time-span counts to a specific grammatical form for selected units.
 - `resourceKeySuffixes` supplies suffix fragments appended during resource-key construction.
 - `timeUnitGenders` carries grammatical gender metadata for time-unit resources.
+- `timeUnitWordForm` selects the `WordForm` of the number before a unit that has a gender (e.g., `abbreviation` for Spanish "veintiún días"). The default is `normal`.
 - `prepositionMode` selects locale-specific preposition handling.
 - `dataUnitDetector` selects file-size/data-size plural behavior.
 - `dataUnitSuffixes` supplies unit-specific suffix overrides for data units.
@@ -816,6 +818,7 @@ Fields:
 - `exactTimeSpanForms`
 - `resourceKeySuffixes`
 - `timeUnitGenders`
+- `timeUnitWordForm`
 - `prepositionMode`
 - `dataUnitDetector`
 - `dataUnitSuffixes`

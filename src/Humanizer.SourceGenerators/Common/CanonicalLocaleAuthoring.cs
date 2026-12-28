@@ -60,7 +60,8 @@ public sealed partial class HumanizerSourceGenerator
             "dataUnitNonIntegralForm",
             "prepositionMode",
             "secondaryPlaceholderMode",
-            "timeUnitGenders"
+            "timeUnitGenders",
+            "timeUnitWordForm"
         ];
 
         internal static CanonicalLocaleDocument Parse(string localeCode, string fileText)
