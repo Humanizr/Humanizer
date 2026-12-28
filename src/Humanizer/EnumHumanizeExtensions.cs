@@ -138,8 +138,8 @@ public static class EnumHumanizeExtensions
             throw new ArgumentOutOfRangeException(nameof(source));
         }
 
-        var (zero, values) = EnumCache<T>.GetInfo(source);
-        if (EnumCache<T>.TreatAsFlags(input, source))
+        var (zero, values) = EnumCache<T>.GetInfo();
+        if (EnumCache<T>.TreatAsFlags(input))
         {
             if (casing is { } flagsCasing && !Enum.IsDefined(flagsCasing))
             {
