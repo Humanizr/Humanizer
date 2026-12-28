@@ -240,13 +240,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 CardinalPluralCategory.Many => FormatterNumberForm.Plural,
                 _ => FormatterNumberForm.Default
             },
-            FormatterNumberDetectorKind.Polish => category switch
+            // These languages use Other only for fractions, which take the same form of "second" as Few.
+            FormatterNumberDetectorKind.Polish or FormatterNumberDetectorKind.Russian => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                CardinalPluralCategory.Few or CardinalPluralCategory.Other => FormatterNumberForm.Paucal,
                 _ => FormatterNumberForm.Default
             },
-            FormatterNumberDetectorKind.SouthSlavic or FormatterNumberDetectorKind.Russian => category switch
+            FormatterNumberDetectorKind.SouthSlavic => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
                 CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
@@ -262,7 +263,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
             FormatterNumberDetectorKind.Lithuanian => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Default,
+                CardinalPluralCategory.Few or CardinalPluralCategory.Many => FormatterNumberForm.Default,
                 _ => FormatterNumberForm.Plural
             },
             _ => base.GetFractionalTimeSpanPhraseForm(seconds, category)
