@@ -23,6 +23,13 @@
 [UseCulture("en")]
 public class ToFullWordsTests
 {
+    [Theory]
+    [InlineData(1.0000000000000002)]
+    [InlineData(1.5)]
+    [InlineData(double.PositiveInfinity)]
+    public void DataUnitsAboveOneArePlural(double count) =>
+        Assert.Equal("bytes", new DefaultFormatter("en").DataUnitHumanize(DataUnit.Byte, count, toSymbol: false));
+
     [Fact]
     public void ReturnsSingularBit() =>
         Assert.Equal("1 bit", ByteSize.FromBits(1).ToFullWords());
