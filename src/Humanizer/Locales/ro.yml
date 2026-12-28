@@ -492,31 +492,37 @@ surfaces:
           value: 1000000000000000000
           singular: 'un cvintilion'
           plural: 'cvintilioane'
+          other: 'de cvintilioane'
           countGender: 'feminine'
         -
           value: 1000000000000000
           singular: 'un cvadrilion'
           plural: 'cvadrilioane'
+          other: 'de cvadrilioane'
           countGender: 'feminine'
         -
           value: 1000000000000
           singular: 'un trilion'
           plural: 'trilioane'
+          other: 'de trilioane'
           countGender: 'feminine'
         -
           value: 1000000000
           singular: 'un miliard'
           plural: 'miliarde'
+          other: 'de miliarde'
           countGender: 'feminine'
         -
           value: 1000000
           singular: 'un milion'
           plural: 'milioane'
+          other: 'de milioane'
           countGender: 'feminine'
         -
           value: 1000
           singular: 'o mie'
           plural: 'mii'
+          other: 'de mii'
           countGender: 'feminine'
 
     parse:
