@@ -285,55 +285,56 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         DataUnit dataUnit,
         decimal count,
         CardinalPluralCategory category) =>
-        profile.DataUnitDetector switch
-        {
-            FormatterNumberDetectorKind.None or FormatterNumberDetectorKind.SingularEndingInOne =>
-                category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
-            FormatterNumberDetectorKind.SingularPlural =>
-                category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
-            FormatterNumberDetectorKind.ArabicLike => category switch
+        profile.DataUnitNonIntegralForm != FormatterNumberForm.Default && decimal.Truncate(count) != count
+            ? profile.DataUnitNonIntegralForm
+            : profile.DataUnitDetector switch
             {
-                CardinalPluralCategory.One when count == 1 => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
-                CardinalPluralCategory.Few => FormatterNumberForm.Plural,
-                CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Between2And4Paucal => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                CardinalPluralCategory.Many => FormatterNumberForm.Plural,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Polish => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.SouthSlavic or FormatterNumberDetectorKind.Russian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ when decimal.Truncate(count) != count => profile.DataUnitNonIntegralForm,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Slovenian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
-                CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
-                _ => FormatterNumberForm.Default
-            },
-            FormatterNumberDetectorKind.Lithuanian => category switch
-            {
-                CardinalPluralCategory.One => FormatterNumberForm.Singular,
-                CardinalPluralCategory.Few => FormatterNumberForm.Default,
-                _ => FormatterNumberForm.Plural
-            },
-            _ => throw new UnreachableException()
-        };
+                FormatterNumberDetectorKind.None or FormatterNumberDetectorKind.SingularEndingInOne =>
+                    category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default,
+                FormatterNumberDetectorKind.SingularPlural =>
+                    category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Plural,
+                FormatterNumberDetectorKind.ArabicLike => category switch
+                {
+                    CardinalPluralCategory.One when count == 1 => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Plural,
+                    CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Between2And4Paucal => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    CardinalPluralCategory.Many => FormatterNumberForm.Plural,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Polish => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.SouthSlavic or FormatterNumberDetectorKind.Russian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Slovenian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Paucal,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Lithuanian => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Default,
+                    _ => FormatterNumberForm.Plural
+                },
+                _ => throw new UnreachableException()
+            };
 
     internal override string GetDataUnitPhrasePrefix(
         DataUnit dataUnit,
