@@ -833,6 +833,19 @@ public class InflectorTests
     public void UnderscorePreservesCaseWhenRequested(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Underscore(preserveCase: true));
 
+    [Theory]
+    [InlineData("CaféNoir", "café_noir")]
+    [InlineData("CAFÉNoir", "café_noir")]
+    [InlineData("HTMLÉcole", "html_école")]
+    [InlineData("SomeForeignWordsLikeÄgyptenÑu", "some_foreign_words_like_ägypten_ñu")]
+    public void UnderscoreSeparatesWordsWithDecomposedCharacters(string input, string expectedOutput)
+    {
+        var decomposed = input.Normalize(System.Text.NormalizationForm.FormD);
+
+        Assert.Equal(expectedOutput, decomposed.Underscore().Normalize(System.Text.NormalizationForm.FormC));
+        Assert.Equal(expectedOutput.Replace('_', '-'), decomposed.Kebaberize().Normalize(System.Text.NormalizationForm.FormC));
+    }
+
     // transform words into lowercase and separate with a -
     [Theory]
     [InlineData("SomeWords", "some-words")]
