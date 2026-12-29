@@ -139,57 +139,65 @@ surfaces:
           numeric: '1 milisegundo'
           words: 'isang milisegundo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'milisegundo'
+            default: '{count}{prep} milisegundo'
       second:
         single:
           numeric: '1 segundo'
           words: 'isang segundo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'segundo'
+            default: '{count}{prep} segundo'
       minute:
         single:
           numeric: '1 minuto'
           words: 'isang minuto'
         multiple:
+          countPlacement: none
           forms:
-            default: 'minuto'
+            default: '{count}{prep} minuto'
       hour:
         single:
           numeric: '1 oras'
           words: 'isang oras'
         multiple:
+          countPlacement: none
           forms:
-            default: 'oras'
+            default: '{count}{prep} oras'
       day:
         single:
           numeric: '1 araw'
           words: 'isang araw'
         multiple:
+          countPlacement: none
           forms:
-            default: 'araw'
+            default: '{count}{prep} araw'
       week:
         single:
           numeric: '1 linggo'
           words: 'isang linggo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'linggo'
+            default: '{count}{prep} linggo'
       month:
         single:
           numeric: '1 buwan'
           words: 'isang buwan'
         multiple:
+          countPlacement: none
           forms:
-            default: 'buwan'
+            default: '{count}{prep} buwan'
       year:
         single:
           numeric: '1 taon'
           words: 'isang taon'
         multiple:
+          countPlacement: none
           forms:
-            default: 'taon'
+            default: '{count}{prep} taon'
     dataUnits:
       bit:
         forms:
@@ -452,6 +460,8 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    # A number in words takes a linker before the noun: dalawang minuto, apat na minuto.
+    secondaryPlaceholderMode: 'filipino-linker'
 
   ordinal:
     numeric:
