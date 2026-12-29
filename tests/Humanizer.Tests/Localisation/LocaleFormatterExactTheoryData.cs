@@ -473,7 +473,7 @@ public static class LocaleFormatterExactTheoryData
         { "ko", new("밀리초", "초", "분", "시간", "일", "주", "개월", "년") },
         { "ko-KR", new("밀리초", "초", "분", "시간", "일", "주", "개월", "년") },
         { "ku", new("میلیچرکە", "چرکە", "خولەک", "کاتژمێر", "ڕۆژ", "هەفتە", "مانگ", "ساڵ") },
-        { "lb", new("ms", "s", "min", "h", "d", "week", "mo", "y") },
+        { "lb", new("ms", "s", "min", "h", "d", "W", "Mnt", "J") },
         { "lt", new("ms", "s", "min.", "val.", "d.", "sav.", "mėn.", "m.") },
         { "lv", new("milisekunde", "sekunde", "minūte", "stunda", "diena", "nedēļa", "mēnesis", "gads") },
         { "ms", new("milisaat", "saat", "minit", "jam", "hari", "minggu", "bulan", "tahun") },
