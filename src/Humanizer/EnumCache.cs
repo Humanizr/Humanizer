@@ -73,10 +73,15 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
     {
         if (source == EnumHumanizeSource.Default)
         {
-            return DefaultText.Value.Humanized[input];
+            return DefaultText.Value.Humanized.TryGetValue(input, out var text) ? text : (input.ToString(), false);
         }
 
-        var (enumName, display) = ExplicitSources.Value[input];
+        if (!ExplicitSources.Value.TryGetValue(input, out var sources))
+        {
+            return (input.ToString(), false);
+        }
+
+        var (enumName, display) = sources;
         var metadata = source switch
         {
             EnumHumanizeSource.EnumName => null,
