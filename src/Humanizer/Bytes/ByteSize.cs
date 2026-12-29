@@ -1370,6 +1370,7 @@ public struct ByteSize(double byteSize) :
                     .Concat(nfi.NumberGroupSeparator)
                     .Concat(nfi.PositiveSign)
                     .Concat(nfi.NegativeSign)
+                    .Append('-')
             )
         );
 
@@ -1806,7 +1807,10 @@ public struct ByteSize(double byteSize) :
         var current = 1;
         if (!TryConsumeNumberFormatToken(value, ref current, numberFormat.PositiveSign))
         {
-            TryConsumeNumberFormatToken(value, ref current, numberFormat.NegativeSign);
+            if (!TryConsumeNumberFormatToken(value, ref current, numberFormat.NegativeSign))
+            {
+                TryConsumeNumberFormatToken(value, ref current, "-");
+            }
         }
 
         var digitStart = current;
@@ -1841,7 +1845,8 @@ public struct ByteSize(double byteSize) :
         numberFormat.NumberDecimalSeparator.Contains(value) ||
         numberFormat.NumberGroupSeparator.Contains(value) ||
         numberFormat.PositiveSign.Contains(value) ||
-        numberFormat.NegativeSign.Contains(value);
+        numberFormat.NegativeSign.Contains(value) ||
+        value == '-';
 
     static void ValidateUnitSystem(ByteSizeUnitSystem unitSystem)
     {
