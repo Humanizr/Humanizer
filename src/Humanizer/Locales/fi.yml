@@ -676,6 +676,7 @@ surfaces:
       bit:
         forms:
           default: 'bittiä'
+          singular: 'bitti'
         symbol: 'b'
       byte:
         forms:
@@ -685,10 +686,12 @@ surfaces:
       kilobyte:
         forms:
           default: 'kilotavua'
+          singular: 'kilotavu'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megatavua'
+          singular: 'megatavu'
         symbol: 'MB'
       gigabyte:
         forms:
@@ -698,6 +701,7 @@ surfaces:
       terabyte:
         forms:
           default: 'teratavua'
+          singular: 'teratavu'
         symbol: 'TB'
       decimalKilobyte:
         forms:
