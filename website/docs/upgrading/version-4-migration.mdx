@@ -372,7 +372,7 @@ inflection surface covered by #1892.
 When a culture argument is omitted or null, registry-backed formatter and
 converter paths now resolve from `CultureInfo.CurrentCulture`.
 `LocaliserRegistry.ResolveForUiCulture()` remains explicitly tied to
-`CurrentUICulture`. So do `ToHeading()` when its culture is omitted and
+`CurrentUICulture`. So do `ToHeading()` and `FromAbbreviatedHeading()` when their culture is omitted and
 `ToMetric(..., MetricNumeralFormats.UseScaleWord)` when selecting a localized
 scale word.
 
@@ -389,7 +389,7 @@ var words = 1.ToWords();
 | --- | --- |
 | **Affected callers** | Registry-backed calls without an explicit culture in applications where formatting culture and UI resource culture differ. |
 | **Before** | Default registries resolve formatting from `CurrentUICulture`. |
-| **After** | Registry-backed formatting resolves from `CurrentCulture`; `ResolveForUiCulture()`, culture-omitting `ToHeading()`, and localized `ToMetric` scale words continue to use `CurrentUICulture`. |
+| **After** | Registry-backed formatting resolves from `CurrentCulture`; `ResolveForUiCulture()`, culture-omitting `ToHeading()` and `FromAbbreviatedHeading()`, and localized `ToMetric` scale words continue to use `CurrentUICulture`. |
 | **Symptom** | Localized output changes language or number formatting even though the call site is unchanged. |
 | **Minimal action** | Pass `CultureInfo` at the call site when output language is part of the contract. Otherwise align both ambient cultures at the request or job boundary. |
 | **Verify** | Set the two ambient cultures to different values and exercise registry-backed numbers, ordinals, relative dates, durations, collections, and clock notation. Separately verify headings and localized metric scale words against `CurrentUICulture`. |
