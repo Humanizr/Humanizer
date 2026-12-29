@@ -129,6 +129,14 @@ public class LargeDataUnitTests
     }
 
     [Theory]
+    [InlineData(1d, "кибибайт")]
+    [InlineData(1.000000000000001d, "кибибайта")]
+    [InlineData(1000000000000020d, "кибибайт")]
+    [InlineData(1000000000000022d, "кибибайта")]
+    public void FormatterKeepsAllDigitsOfTheCount(double count, string expected) =>
+        Assert.Equal(expected, Configurator.GetFormatter(new CultureInfo("ru")).DataUnitHumanize(DataUnit.Kibibyte, count, toSymbol: false));
+
+    [Theory]
     [InlineData(double.PositiveInfinity)]
     [InlineData(double.NaN)]
     [InlineData(double.MaxValue)]

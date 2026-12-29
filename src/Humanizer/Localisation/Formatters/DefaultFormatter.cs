@@ -206,7 +206,7 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
             phrase.Forms is not null)
         {
             return Math.Abs(count) < (double)decimal.MaxValue
-                ? DataUnitHumanizeExact(equivalent, (decimal)count, toSymbol: false)
+                ? DataUnitHumanizeExact(equivalent, ToExactDecimal(count), toSymbol: false)
                 : DataUnitHumanize(equivalent, count, toSymbol: false);
         }
 
@@ -417,6 +417,13 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
 
         return true;
     }
+
+    // A cast keeps only 15 significant digits.
+    static decimal ToExactDecimal(double value) =>
+        decimal.Parse(
+            value.ToString("R", CultureInfo.InvariantCulture),
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture);
 
     static decimal NormalizeDecimal(decimal value) =>
         decimal.Parse(
