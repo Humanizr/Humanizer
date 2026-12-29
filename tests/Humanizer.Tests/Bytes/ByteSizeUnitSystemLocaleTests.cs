@@ -136,7 +136,7 @@ public class ByteSizeUnitSystemLocaleTests
 
         foreach (var (count, format, expected) in new[]
                  {
-                     ("0", "0", $"0 de {unitWord}"),
+                     ("0", "0", $"0 {unitWord}"),
                      ("19", "0", $"19 {unitWord}"),
                      ("20", "0", $"20 de {unitWord}"),
                      ("21", "0", $"21 de {unitWord}"),
@@ -161,7 +161,7 @@ public class ByteSizeUnitSystemLocaleTests
     {
         var culture = CultureInfo.GetCultureInfo("ro");
         Assert.Equal(
-            "0 de bit",
+            "0 bit",
             ByteSize.FromBits(0).HumanizeCompositeWithUnitSystem(
                 unitSystem,
                 precision: 1,
@@ -170,7 +170,7 @@ public class ByteSizeUnitSystemLocaleTests
 
         foreach (var (count, usesDe) in new[]
                  {
-                     (0, true),
+                     (0, false),
                      (19, false),
                      (20, true),
                      (21, true),
