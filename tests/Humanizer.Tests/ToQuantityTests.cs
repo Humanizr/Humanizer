@@ -154,8 +154,14 @@ public class ToQuantityTests
     [InlineData(0.4, "0", "0 cases")]
     [InlineData(1.6, "0", "2 cases")]
     [InlineData(0.01, "P0", "1 % cases")]
+    [InlineData(0.0, "0,", "0 cases")]
+    [InlineData(1.2, "0,", "0 cases")]
     public void ToDoubleQuantityAgreesWithTheDisplayedNumber(double quantity, string format, string expected) =>
         Assert.Equal(expected, "case".ToQuantity(quantity, format, CultureInfo.InvariantCulture));
+
+    [Fact]
+    public void ToDoubleQuantityKeepsADisplayedNegativeZeroPlural() =>
+        Assert.EndsWith("0 cases", "case".ToQuantity(-1.2, "0,", CultureInfo.InvariantCulture));
 
     [Theory]
     [InlineData("case", 0, "zero cases")]

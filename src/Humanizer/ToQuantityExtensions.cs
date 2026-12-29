@@ -124,7 +124,6 @@ public static class ToQuantityExtensions
     /// "request".ToQuantity(0.2) => "0.2 requests"
     /// "request".ToQuantity(10.6, format: "N0") => "10.6 requests"
     /// "request".ToQuantity(1.0, format: "N0") => "1 request"
-    /// "request".ToQuantity(1.2, format: "N0") => "1 request"
     /// </example>
     public static string ToQuantity(this string input, double quantity, string? format = null, IFormatProvider? formatProvider = null)
     {
@@ -132,7 +131,8 @@ public static class ToQuantityExtensions
         var isSingular = Math.Abs(quantity) == 1d ||
             (format is not null &&
              Math.Abs(quantity) < 2d &&
-             quantityStr == (quantity < 0 ? -1d : 1d).ToString(format, formatProvider));
+             quantityStr == (quantity < 0 ? -1d : 1d).ToString(format, formatProvider) &&
+             quantityStr != (quantity < 0 ? -0d : 0d).ToString(format, formatProvider));
 
         var transformedInput = isSingular
             ? input.Singularize(inputIsKnownToBePlural: false)
