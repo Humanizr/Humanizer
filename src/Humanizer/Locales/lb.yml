@@ -298,11 +298,11 @@ surfaces:
       day:
         symbol: 'd'
       week:
-        symbol: 'week'
+        symbol: 'W'
       month:
-        symbol: 'mo'
+        symbol: 'Mnt'
       year:
-        symbol: 'y'
+        symbol: 'J'
 
   number:
     words:

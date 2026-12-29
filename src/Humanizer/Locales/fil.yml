@@ -345,32 +345,32 @@ surfaces:
           name: 'libo'
       scaleLinkRules:
         -
-          suffix: ' isa'
-          replacement: ' isang'
+          suffix: 'isa'
+          replacement: 'isang'
         -
-          suffix: ' dalawa'
-          replacement: ' dalawang'
+          suffix: 'dalawa'
+          replacement: 'dalawang'
         -
-          suffix: ' tatlo'
-          replacement: ' tatlong'
+          suffix: 'tatlo'
+          replacement: 'tatlong'
         -
-          suffix: ' apat'
-          replacement: ' apat na'
+          suffix: 'apat'
+          replacement: 'apat na'
         -
-          suffix: ' lima'
-          replacement: ' limang'
+          suffix: 'lima'
+          replacement: 'limang'
         -
-          suffix: ' anim'
-          replacement: ' anim na'
+          suffix: 'anim'
+          replacement: 'anim na'
         -
-          suffix: ' pito'
-          replacement: ' pitong'
+          suffix: 'pito'
+          replacement: 'pitong'
         -
-          suffix: ' walo'
-          replacement: ' walong'
+          suffix: 'walo'
+          replacement: 'walong'
         -
-          suffix: ' siyam'
-          replacement: ' siyam na'
+          suffix: 'siyam'
+          replacement: 'siyam na'
 
     parse:
       decimalMarker: 'tuldok'

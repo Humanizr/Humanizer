@@ -64,11 +64,25 @@ public class EnumHumanizeTests
     [RequiresUnreferencedCode("The native code for the target enumeration might not be available at runtime.")]
     public void RuntimeEnumHumanizationPreservesInnerExceptionStack()
     {
-        Enum value = (EnumUnderTest)int.MaxValue;
+        Enum value = EnumUnderTest.MemberWithoutDescriptionAttribute;
 
-        var exception = Assert.Throws<KeyNotFoundException>(() => value.Humanize());
+        var exception = Assert.Throws<ArgumentOutOfRangeException>(() => value.Humanize((LetterCasing)42));
 
         Assert.Contains("Humanize[T]", exception.StackTrace);
+    }
+
+    [Theory]
+    [UseCulture("en-US")]
+    [InlineData(int.MaxValue, "2147483647")]
+    [InlineData(-1, "-1")]
+    public void UndefinedValueIsHumanizedAsItsNumber(int number, string expected)
+    {
+        var value = (EnumUnderTest)number;
+
+        Assert.Equal(expected, value.Humanize());
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title));
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title, EnumHumanizeSource.EnumName));
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title, EnumHumanizeSource.DisplayName));
     }
 
     [Fact]
