@@ -376,6 +376,11 @@ converter paths now resolve from `CultureInfo.CurrentCulture`.
 `ToMetric(..., MetricNumeralFormats.UseScaleWord)` when selecting a localized
 scale word.
 
+`FromAbbreviatedHeading()` changes in the other direction. Without a culture it
+now reads with `CurrentUICulture`, so that it accepts the text that
+`ToHeading()` writes. Pass `CultureInfo.CurrentCulture` to keep the previous
+behavior.
+
 ```csharp
 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
@@ -389,7 +394,7 @@ var words = 1.ToWords();
 | --- | --- |
 | **Affected callers** | Registry-backed calls without an explicit culture in applications where formatting culture and UI resource culture differ. |
 | **Before** | Default registries resolve formatting from `CurrentUICulture`. |
-| **After** | Registry-backed formatting resolves from `CurrentCulture`; `ResolveForUiCulture()`, culture-omitting `ToHeading()`, and localized `ToMetric` scale words continue to use `CurrentUICulture`. |
+| **After** | Registry-backed formatting resolves from `CurrentCulture`; `ResolveForUiCulture()`, culture-omitting `ToHeading()`, and localized `ToMetric` scale words continue to use `CurrentUICulture`. Culture-omitting `FromAbbreviatedHeading()` moves from `CurrentCulture` to `CurrentUICulture`. |
 | **Symptom** | Localized output changes language or number formatting even though the call site is unchanged. |
 | **Minimal action** | Pass `CultureInfo` at the call site when output language is part of the contract. Otherwise align both ambient cultures at the request or job boundary. |
 | **Verify** | Set the two ambient cultures to different values and exercise registry-backed numbers, ordinals, relative dates, durations, collections, and clock notation. Separately verify headings and localized metric scale words against `CurrentUICulture`. |

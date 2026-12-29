@@ -150,7 +150,7 @@ public static class EnumHumanizeExtensions
             List<string>? flagValues = null;
             foreach (var value in values)
             {
-                if (value.CompareTo(zero) != 0 && input.HasFlag(value))
+                if (value.CompareTo(zero) != 0 && input.HasFlag(value) && !IsPartOfListedCombination(input, value, values))
                 {
                     flagValues ??= new List<string>();
                     var flag = EnumCache<T>.GetHumanized(value, source);
@@ -173,6 +173,21 @@ public static class EnumHumanizeExtensions
         }
 
         return humanizedEnum.IsMetadata ? humanizedEnum.Text : humanizedEnum.Text.ApplyCase(enumCasing);
+    }
+
+    // A named combination such as ReadWrite already states Read and Write.
+    static bool IsPartOfListedCombination<T>(T input, T flag, T[] values)
+        where T : struct, Enum
+    {
+        foreach (var value in values)
+        {
+            if (input.HasFlag(value) && value.HasFlag(flag) && value.CompareTo(flag) != 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
