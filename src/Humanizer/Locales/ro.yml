@@ -338,29 +338,33 @@ surfaces:
     dataUnits:
       bit:
         forms:
-          default: 'bit'
+          default: 'biți'
+          singular: 'bit'
         symbol: 'b'
       byte:
         forms:
-          default: 'bytes'
+          default: 'byți'
           singular: 'byte'
         symbol: 'B'
       kilobyte:
         forms:
-          default: 'kilobytes'
+          default: 'kilobyți'
+          singular: 'kilobyte'
         symbol: 'KB'
       megabyte:
         forms:
-          default: 'megabytes'
+          default: 'megabyți'
+          singular: 'megabyte'
         symbol: 'MB'
       gigabyte:
         forms:
-          default: 'gigabytes'
+          default: 'gigabyți'
           singular: 'gigabyte'
         symbol: 'GB'
       terabyte:
         forms:
-          default: 'terabytes'
+          default: 'terabyți'
+          singular: 'terabyte'
         symbol: 'TB'
       decimalKilobyte:
         forms:

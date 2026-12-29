@@ -372,6 +372,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 _ => throw new UnreachableException()
             };
 
+    internal override string GetDataUnitPhrasePrefix(double count) =>
+        profile.PrepositionMode == FormatterPrepositionMode.RomanianDe &&
+        count % 1 is 0 &&
+        Math.Abs(count) < long.MaxValue &&
+        ShouldUseRomanianPreposition((long)count)
+            ? "de "
+            : string.Empty;
+
     internal override string GetDataUnitPhrasePrefix(
         DataUnit dataUnit,
         decimal count,
