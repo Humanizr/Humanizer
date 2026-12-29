@@ -45,6 +45,18 @@ public enum LargeBitFieldEnumUnderTest
     L = 2048
 }
 
+[Flags]
+public enum CombinedBitFieldEnumUnderTest
+{
+    None = 0,
+    Read = 1,
+    Write = 2,
+    ReadWrite = Read | Write,
+    Delete = 4,
+    WriteDelete = Write | Delete,
+    Share = 8
+}
+
 #pragma warning disable CA1069 // Duplicate values verify that an aliased flag is listed once.
 [Flags]
 public enum AliasedBitFieldEnumUnderTest
