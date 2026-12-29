@@ -78,8 +78,12 @@ public class NamespaceMigrationCodeFixProvider : CodeFixProvider
         if (root is null)
             return document;
 
-        // Replace the namespace with "Humanizer"
-        var newName = SyntaxFactory.IdentifierName("Humanizer");
+        var fullName = usingDirective.Name!.ToString();
+        if (!TryGetMatchingNamespace(fullName, out var matchedNamespace))
+            return document;
+
+        // Replace the old namespace with "Humanizer", keeping a type named by an alias or a static directive
+        var newName = SyntaxFactory.ParseName(GetReplacementName(fullName, matchedNamespace!));
         var newUsingDirective = usingDirective.WithName(newName);
 
         var updatedRoot = root.ReplaceNode(usingDirective, newUsingDirective);

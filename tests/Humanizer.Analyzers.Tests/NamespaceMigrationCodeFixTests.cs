@@ -35,6 +35,20 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
+    [Theory]
+    [InlineData("using Size = Humanizer.Bytes.ByteSize;", "using Size = Humanizer.ByteSize;", 14, 38, "Humanizer.Bytes")]
+    [InlineData("using Bytes = Humanizer.Bytes;", "using Bytes = Humanizer;", 15, 30, "Humanizer.Bytes")]
+    [InlineData("using static Humanizer.Configuration.Configurator;", "using static Humanizer.Configurator;", 14, 50, "Humanizer.Configuration")]
+    [InlineData("using static Humanizer.Localisation.Formatters.Outer.Inner;", "using static Humanizer.Outer.Inner;", 14, 59, "Humanizer.Localisation.Formatters")]
+    public async Task FixAliasAndStaticUsings(string directive, string fixedDirective, int startColumn, int endColumn, string oldNamespace)
+    {
+        var expected = VerifyCS.Diagnostic(NamespaceMigrationAnalyzer.DiagnosticId)
+            .WithSpan(1, startColumn, 1, endColumn)
+            .WithArguments(oldNamespace);
+
+        await VerifyCS.VerifyCodeFixAsync(directive, expected, fixedDirective);
+    }
+
     [Fact]
     public async Task FixUsingHumanizerLocalisation()
     {
