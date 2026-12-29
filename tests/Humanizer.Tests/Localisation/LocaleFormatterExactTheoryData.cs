@@ -462,7 +462,7 @@ public static class LocaleFormatterExactTheoryData
         { "hr", new("ms", "s", "min", "sat", "dan", "tjedan", "mjesec", "godina") },
         { "bs", new("ms", "s", "min", "sat", "dan", "sedmica", "mjesec", "godina") },
         { "hr-HR", new("ms", "s", "min", "sat", "dan", "tjedan", "mjesec", "godina") },
-        { "hu", new("ms", "m", "p", "ó", "n", "hét", "h", "é") },
+        { "hu", new("ms", "mp", "p", "ó", "n", "hét", "h", "é") },
         { "hy", new("մվ", "վ", "ր", "ժամ", "օր", "շաբաթ", "ամիս", "տարի") },
         { "id", new("milidetik", "detik", "menit", "jam", "hari", "minggu", "bulan", "tahun") },
         { "ig", new("ms", "s", "min", "awa", "ụb", "izu", "ọnw", "afọ") },
