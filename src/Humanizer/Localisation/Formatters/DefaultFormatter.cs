@@ -263,6 +263,9 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
         CardinalPluralCategory category) =>
         category == CardinalPluralCategory.One ? FormatterNumberForm.Singular : FormatterNumberForm.Default;
 
+    internal virtual string GetDataUnitPhrasePrefix(double count) =>
+        string.Empty;
+
     internal virtual string GetDataUnitPhrasePrefix(
         DataUnit dataUnit,
         decimal count,
@@ -329,7 +332,13 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
         }
 
         var form = GetDataUnitPhraseForm(dataUnit, count);
-        return TryFormatDataUnitFromPhraseTable(dataUnit, count, form, toSymbol: false, exactCategory: null, out result);
+        if (!TryFormatDataUnitFromPhraseTable(dataUnit, count, form, toSymbol: false, exactCategory: null, out result))
+        {
+            return false;
+        }
+
+        result = GetDataUnitPhrasePrefix(count) + result;
+        return true;
     }
 
     internal string DataUnitHumanizeExact(DataUnit dataUnit, decimal count, bool toSymbol)
