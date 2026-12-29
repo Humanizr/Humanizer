@@ -171,6 +171,40 @@ public class ParsingTests
         Assert.Equal(resultByteSize, ByteSize.Parse(value, numberFormat));
     }
 
+#if NET
+    [Fact]
+    public void TryParseAcceptsHyphenMinusWhenTheCultureUsesTheMinusSign()
+    {
+        // Swedish, Norwegian, Finnish and others use U+2212; double.Parse also accepts the keyboard hyphen there.
+        var numberFormat = new NumberFormatInfo { NegativeSign = "\u2212" };
+
+        foreach (var sign in new[] { "\u2212", "-" })
+        {
+            Assert.True(ByteSize.TryParse(sign + "1.5 KB", numberFormat, out var legacy));
+            Assert.Equal(ByteSize.FromKilobytes(-1.5), legacy);
+
+            Assert.True(ByteSize.TryParseWithUnitSystem(sign + "1.5 kB", ByteSizeUnitSystem.DecimalSi, numberFormat, out var si));
+            Assert.Equal(-1500, si.Bytes);
+
+            Assert.True(ByteSize.TryParseWithUnitSystem("15e" + sign + "1 kB", ByteSizeUnitSystem.DecimalSi, numberFormat, out var exponent));
+            Assert.Equal(1500, exponent.Bytes);
+        }
+    }
+
+    [Theory]
+    [InlineData("5-KB")]
+    [InlineData("5 -KB")]
+    [InlineData("--5 KB")]
+    [InlineData("- KB")]
+    public void TryParseRejectsAMisplacedHyphen(string value)
+    {
+        var numberFormat = new NumberFormatInfo { NegativeSign = "\u2212" };
+
+        Assert.False(ByteSize.TryParse(value, numberFormat, out _));
+        Assert.False(ByteSize.TryParseWithUnitSystem(value, ByteSizeUnitSystem.DecimalSi, numberFormat, out _));
+    }
+#endif
+
     [Fact]
     public void TryParseWithArabicCulture()
     {

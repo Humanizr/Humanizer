@@ -23,4 +23,13 @@ public class FilipinoWordsToNumberTests
             Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
         }
     }
+
+    [Fact]
+    public void ToNumberReadsWhatToWordsWritesForThousands()
+    {
+        for (var number = 10_000; number < 1_000_000; number += 1_000)
+        {
+            Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
+        }
+    }
 }
