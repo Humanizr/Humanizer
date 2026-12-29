@@ -1044,6 +1044,9 @@ surfaces:
       bit:
         forms:
           default: 'bitów'
+          singular: 'bit'
+          paucal: 'bity'
+          many: 'bita'
         symbol: 'b'
       byte:
         forms:
