@@ -70,6 +70,14 @@ public class BitFieldEnumHumanizeTests
             "A and B",
             (AliasedBitFieldEnumUnderTest.A | AliasedBitFieldEnumUnderTest.B).Humanize());
 
+    [Theory]
+    [InlineData(CombinedBitFieldEnumUnderTest.ReadWrite, "Read write")]
+    [InlineData(CombinedBitFieldEnumUnderTest.ReadWrite | CombinedBitFieldEnumUnderTest.Share, "Read write and Share")]
+    [InlineData(CombinedBitFieldEnumUnderTest.Read | CombinedBitFieldEnumUnderTest.Share, "Read and Share")]
+    [InlineData(CombinedBitFieldEnumUnderTest.Read | CombinedBitFieldEnumUnderTest.WriteDelete, "Read write and Write delete")]
+    public void BitFieldEnumListsNamedCombinationWithoutItsParts(CombinedBitFieldEnumUnderTest input, string expected) =>
+        Assert.Equal(expected, input.Humanize());
+
     [Fact]
     public void UnknownBitFieldValueHumanizesToEmptyString() =>
         Assert.Equal(string.Empty, ((BitFieldEnumUnderTest)4).Humanize());

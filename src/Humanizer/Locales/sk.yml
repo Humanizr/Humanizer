@@ -938,6 +938,9 @@ surfaces:
       bit:
         forms:
           default: 'bitov'
+          singular: 'bit'
+          paucal: 'bity'
+          many: 'bitu'
         symbol: 'b'
       byte:
         forms:

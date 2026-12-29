@@ -159,7 +159,12 @@ enum FormatterSecondaryPlaceholderMode
     /// <summary>
     /// Use the Luxembourgish Eifeler-rule placeholder.
     /// </summary>
-    LuxembourgishEifelerN
+    LuxembourgishEifelerN,
+
+    /// <summary>
+    /// Link a number in words to the noun after it: -ng after a vowel, -g after n, and na after any other consonant.
+    /// </summary>
+    FilipinoLinker
 }
 
 [Flags]
@@ -426,7 +431,9 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         GetSecondaryPlaceholder(unit, count);
 
     internal override string GetTimeSpanPhraseSecondaryPlaceholder(TimeUnit unit, decimal count, bool toWords) =>
-        GetSecondaryPlaceholder(unit, count);
+        profile.SecondaryPlaceholderMode == FormatterSecondaryPlaceholderMode.FilipinoLinker && toWords
+            ? GetFilipinoLinker(NumberToWords(unit, decimal.ToInt32(count), Culture))
+            : GetSecondaryPlaceholder(unit, count);
 
     /// <summary>
     /// Detects the grammatical form for data-unit counts.
@@ -624,7 +631,8 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
     string GetSecondaryPlaceholder(TimeUnit unit, decimal number) =>
         (profile.PrepositionMode, profile.SecondaryPlaceholderMode) switch
         {
-            (FormatterPrepositionMode.None, FormatterSecondaryPlaceholderMode.None) => string.Empty,
+            (FormatterPrepositionMode.None, FormatterSecondaryPlaceholderMode.None or FormatterSecondaryPlaceholderMode.FilipinoLinker) =>
+                string.Empty,
             (FormatterPrepositionMode.RomanianDe, FormatterSecondaryPlaceholderMode.None) =>
                 ShouldUseRomanianPreposition(number) ? " de" : string.Empty,
             (FormatterPrepositionMode.None, FormatterSecondaryPlaceholderMode.LuxembourgishEifelerN) =>
@@ -638,6 +646,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                     ? string.Empty
                     : LuxembourgishEifelerSuffix.ToString(),
             _ => throw new UnreachableException()
+        };
+
+    static string GetFilipinoLinker(string words) =>
+        words[^1] switch
+        {
+            'a' or 'e' or 'i' or 'o' or 'u' => "ng",
+            'n' => "g",
+            _ => " na"
         };
 
     bool HasExactDateTwoForm(TimeUnit unit, Tense tense, int number)
