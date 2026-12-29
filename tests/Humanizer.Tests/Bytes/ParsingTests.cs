@@ -110,6 +110,23 @@ public class ParsingTests
         }
     }
 
+    [Fact]
+    public void TryParseReadsTheNumberThatToStringWritesInEveryCulture()
+    {
+        foreach (var culture in CultureInfo.GetCultures(CultureTypes.AllCultures))
+        {
+            foreach (var kilobytes in new[] { 5, -5, 1.5, -1.5 })
+            {
+                var size = ByteSize.FromKilobytes(kilobytes);
+                var localized = size.ToString("KB", culture);
+                var text = localized[..localized.LastIndexOf(' ')] + " KB"; // only the English symbols can be parsed
+
+                Assert.True(ByteSize.TryParse(text, culture, out var parsed), $"{culture.Name}: {text}");
+                Assert.Equal(size, parsed);
+            }
+        }
+    }
+
     [Theory]
     [InlineData("2000.01KB", "")] // Invariant
     [InlineData("2,000.01KB", "")]

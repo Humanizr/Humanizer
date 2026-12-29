@@ -1342,6 +1342,16 @@ public struct ByteSize(double byteSize) :
 
     public static bool TryParse(CharSpan s, IFormatProvider? formatProvider, out ByteSize result)
     {
+        formatProvider ??= CultureInfo.CurrentCulture;
+
+        // ToString can write another negative sign or group separator than the culture itself has.
+        return TryParseLegacy(s, formatProvider, out result) ||
+            (formatProvider is CultureInfo culture &&
+             TryParseLegacy(s, LocaleNumberFormattingOverrides.GetFormattingNumberFormat(culture), out result));
+    }
+
+    static bool TryParseLegacy(CharSpan s, IFormatProvider formatProvider, out ByteSize result)
+    {
         // Arg checking
         s = s.TrimStart(); // Protect against leading spaces
         if (s.IsEmpty)
@@ -1349,8 +1359,6 @@ public struct ByteSize(double byteSize) :
             result = default;
             return false;
         }
-
-        formatProvider ??= CultureInfo.CurrentCulture;
 
         // Acquiring culture-specific parsing info — apply decimal separator override for culture-backed providers
         if (formatProvider is CultureInfo parseCulture
