@@ -706,6 +706,7 @@ public class InflectorTests
     [InlineData("\u02BBolelo hawai\u02BBi", "\u02BBOlelo Hawai\u02BBi")]
     [InlineData("\U00010400\U00010429\U00010401\U00010429", "\U00010400\U00010429 \U00010401\U00010429")]
     [InlineData("thisIs3.5mmLong", "This Is 3.5mm Long")]
+    [InlineData("version 1.2.3", "Version 1.2.3")]
     public void Titleize(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Titleize());
 

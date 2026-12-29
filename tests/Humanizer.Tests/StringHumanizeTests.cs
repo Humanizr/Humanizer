@@ -1,11 +1,14 @@
 public class StringHumanizeTests
 {
-    [Theory]
+    [Theory, UseCulture("en-US")]
     [InlineData("PascalCaseInputStringIsTurnedIntoSentence", "Pascal case input string is turned into sentence")]
     [InlineData("WhenIUseAnInputAHere", "When I use an input a here")]
     [InlineData("10IsInTheBegining", "10 is in the begining")]
     [InlineData("NumberIsFollowedByLowerCase5th", "Number is followed by lower case 5th")]
     [InlineData("NumberIsAtTheEnd100", "Number is at the end 100")]
+    [InlineData("Version1.2.3IsReleased", "Version 1.2.3 is released")]
+    [InlineData("ip 10.0.0.1", "Ip 10.0.0.1")]
+    [InlineData("Upgrade to 1.2.3.", "Upgrade to 1.2.3")]
     [InlineData("XIsFirstWordInTheSentence", "X is first word in the sentence")]
     [InlineData("XIsFirstWordInTheSentence ThenThereIsASpace", "X is first word in the sentence then there is a space")]
     [InlineData("ContainsSpecial?)@Characters", "Contains special characters")]

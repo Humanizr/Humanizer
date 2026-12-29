@@ -14,7 +14,7 @@ public static partial class StringHumanizeExtensions
     const string UncasedLetter = @"[\p{Lo}\p{Lm}\p{Nl}]";
 
     const string PascalCaseWordPartsPattern =
-        $@"(\p{{Lm}}*(\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)?(\p{{Ll}}{Modifiers})*|\p{{Lm}}*(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
+        $@"(\p{{Lm}}*(\p{{Lu}}{Modifiers})?(\p{{Ll}}{Modifiers})+|\p{{Nd}}+(?:\.\p{{Nd}}+)*(\p{{Ll}}{Modifiers})*|\p{{Lm}}*(\p{{Lu}}{Modifiers})+(?![\p{{Ll}}\p{{M}}\p{{Lm}}])|({UncasedLetter}{Modifiers})+)[,;]?|&";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(PascalCaseWordPartsPattern, RegexOptions.IgnorePatternWhitespace | RegexOptions.ExplicitCapture)]
