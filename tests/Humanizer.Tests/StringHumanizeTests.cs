@@ -1,6 +1,6 @@
 public class StringHumanizeTests
 {
-    [Theory]
+    [Theory, UseCulture("en-US")]
     [InlineData("PascalCaseInputStringIsTurnedIntoSentence", "Pascal case input string is turned into sentence")]
     [InlineData("WhenIUseAnInputAHere", "When I use an input a here")]
     [InlineData("10IsInTheBegining", "10 is in the begining")]
