@@ -4,6 +4,7 @@ namespace Humanizer.Tests.Localisation.ro;
 public class RomanianDataUnitTests
 {
     [Theory]
+    [InlineData(0, "0 biți")]
     [InlineData(1, "1 kilobyte")]
     [InlineData(1.5, "1,5 kilobyți")]
     [InlineData(2, "2 kilobyți")]
