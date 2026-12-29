@@ -690,7 +690,7 @@ public static class LocaleFormatterExactTheoryData
         { "en-US", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
         { "es", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
         { "fa", new("1 بیت", "1 بایت", "2 بایت", "2 کیلوبایت", "2 مگابایت") },
-        { "fi", new("1 bittiä", "1 tavu", "2 tavua", "2 kilotavua", "2 megatavua") },
+        { "fi", new("1 bitti", "1 tavu", "2 tavua", "2 kilotavua", "2 megatavua") },
         { "fil", new("1 bit", "1 byte", "2 bytes", "2 kilobytes", "2 megabytes") },
         { "fr", new("1 bit", "1 octet", "2 octets", "2 kilooctets", "2 mégaoctets") },
         { "fr-BE", new("1 bit", "1 octet", "2 octets", "2 kilooctets", "2 mégaoctets") },
