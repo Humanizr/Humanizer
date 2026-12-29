@@ -202,9 +202,12 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
 
         if (!toSymbol &&
             GetUnitSystemEquivalent(dataUnit) is { } equivalent &&
-            TryFormatDataUnitFromPhraseTable(equivalent, count, toSymbol: false, out generated))
+            phraseTable.TryGetDataUnitPhrase(equivalent, out var phrase) &&
+            phrase.Forms is not null)
         {
-            return generated;
+            return Math.Abs(count) < (double)decimal.MaxValue
+                ? DataUnitHumanizeExact(equivalent, (decimal)count, toSymbol: false)
+                : DataUnitHumanize(equivalent, count, toSymbol: false);
         }
 
         if (dataUnit is DataUnit.Petabyte or DataUnit.Exabyte or DataUnit.Pebibyte or

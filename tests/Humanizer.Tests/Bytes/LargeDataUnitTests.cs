@@ -111,6 +111,30 @@ public class LargeDataUnitTests
     public void NamesIecUnitsInTheLanguageOfTheCulture(string format, string expected) =>
         Assert.Equal(expected, ByteSize.FromPebibytes(1).ToFullWords(format, new CultureInfo("ru")));
 
+    [Theory]
+    [InlineData("am", 0, "0 ኪቢባይት")]
+    [InlineData("am", 1, "1 ኪቢባይት")]
+    [InlineData("am", 2, "2 ኪቢባይቶች")]
+    [InlineData("ro", 1, "1 kibibyte")]
+    [InlineData("ro", 19, "19 kibibyți")]
+    [InlineData("ro", 20, "20 de kibibyți")]
+    [InlineData("ro", -20, "-20 de kibibyți")]
+    public void NamesUnitsLikeTheUnitSystemApi(string culture, double kibibytes, string expected)
+    {
+        var provider = new CultureInfo(culture);
+        var size = ByteSize.FromKibibytes(kibibytes);
+
+        Assert.Equal(expected, size.ToFullWords("0 KiB", provider));
+        Assert.Equal(expected, size.FormatFullWords(ByteSizeUnitSystem.BinaryIec, "0 KiB", provider));
+    }
+
+    [Theory]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NaN)]
+    [InlineData(double.MaxValue)]
+    public void FormatterAcceptsCountsOutsideTheDecimalRange(double count) =>
+        Assert.Equal("Petabyte", Configurator.GetFormatter(new CultureInfo("de")).DataUnitHumanize(DataUnit.Petabyte, count, toSymbol: false));
+
     [Fact]
     public void CompositeUsesOneLanguage() =>
         Assert.Equal(
