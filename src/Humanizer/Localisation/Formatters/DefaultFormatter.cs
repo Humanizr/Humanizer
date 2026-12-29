@@ -200,6 +200,13 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
             return generated;
         }
 
+        if (!toSymbol &&
+            GetUnitSystemEquivalent(dataUnit) is { } equivalent &&
+            TryFormatDataUnitFromPhraseTable(equivalent, count, toSymbol: false, out generated))
+        {
+            return generated;
+        }
+
         if (dataUnit is DataUnit.Petabyte or DataUnit.Exabyte or DataUnit.Pebibyte or
             DataUnit.Kibibyte or DataUnit.Mebibyte or DataUnit.Gibibyte or DataUnit.Tebibyte &&
             !Culture.Name.Equals("en", StringComparison.OrdinalIgnoreCase))
@@ -209,6 +216,20 @@ public class DefaultFormatter : IGrammaticalCaseTimeSpanFormatter
 
         throw new InvalidOperationException($"Missing generated data-unit phrase for '{Culture.Name}' and unit '{dataUnit}'.");
     }
+
+    // Most locales name these units only for the unit-system API.
+    static DataUnit? GetUnitSystemEquivalent(DataUnit dataUnit) =>
+        dataUnit switch
+        {
+            DataUnit.Petabyte => DataUnit.DecimalPetabyte,
+            DataUnit.Exabyte => DataUnit.DecimalExabyte,
+            DataUnit.Kibibyte => DataUnit.BinaryKibibyte,
+            DataUnit.Mebibyte => DataUnit.BinaryMebibyte,
+            DataUnit.Gibibyte => DataUnit.BinaryGibibyte,
+            DataUnit.Tebibyte => DataUnit.BinaryTebibyte,
+            DataUnit.Pebibyte => DataUnit.BinaryPebibyte,
+            _ => null
+        };
 
     /// <inheritdoc/>
     public virtual string TimeUnitHumanize(TimeUnit timeUnit)

@@ -85,14 +85,37 @@ public class LargeDataUnitTests
                 .Humanize());
 
     [Fact]
-    public void FallsBackToEnglishWhenTheLocaleDoesNotYetDefineLargeUnits()
+    public void UsesTheEnglishSymbolWhenTheLocaleDefinesOnlyTheWords()
     {
-        var spanish = new CultureInfo("es");
+        var russian = new CultureInfo("ru");
         var size = ByteSize.FromExabytes(1);
 
-        Assert.Equal("1 EB", size.Humanize(spanish));
-        Assert.Equal("1 exabyte", size.ToFullWords(provider: spanish));
+        Assert.Equal("1 EB", size.Humanize(russian));
+        Assert.Equal("1 эксабайт", size.ToFullWords(provider: russian));
     }
+
+    [Theory]
+    [InlineData("de", "5,5 Petabyte")]
+    [InlineData("ja", "5.5 ペタバイト")]
+    [InlineData("pl", "5,5 petabajta")]
+    [InlineData("ru", "5,5 петабайта")]
+    public void NamesPetabytesInTheLanguageOfTheCulture(string culture, string expected) =>
+        Assert.Equal(expected, ByteSize.FromPetabytes(5.5).ToFullWords(provider: new CultureInfo(culture)));
+
+    [Theory]
+    [InlineData("0 KiB", "1099511627776 кибибайт")]
+    [InlineData("0 MiB", "1073741824 мебибайта")]
+    [InlineData("0 GiB", "1048576 гибибайт")]
+    [InlineData("0 TiB", "1024 тебибайта")]
+    [InlineData("0 PiB", "1 пебибайт")]
+    public void NamesIecUnitsInTheLanguageOfTheCulture(string format, string expected) =>
+        Assert.Equal(expected, ByteSize.FromPebibytes(1).ToFullWords(format, new CultureInfo("ru")));
+
+    [Fact]
+    public void CompositeUsesOneLanguage() =>
+        Assert.Equal(
+            "2 петабайта 3 терабайта",
+            ByteSize.FromPetabytes(2).AddTerabytes(3).HumanizeComposite(2, new CultureInfo("ru"), toWords: true));
 
     [Fact]
     public void UsesLocalizedLargeUnitPhrasesWhenAvailable()
