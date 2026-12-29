@@ -314,7 +314,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
 
     // The number detectors give one form for every fraction and count 0 as a plural, which is wrong in some languages.
     bool NeedsPluralCategory(double count) =>
-        (count is 0 || count % 1 != 0) &&
+        (count is 0 || count % 1 is not 0) &&
         profile.DataUnitDetector != FormatterNumberDetectorKind.None &&
         profile.DataUnitNonIntegralForm == FormatterNumberForm.Default;
 
