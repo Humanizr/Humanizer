@@ -62,11 +62,17 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         if (usingDirective.Name is null)
             return;
 
-        var namespaceName = usingDirective.Name.ToString();
+        var name = usingDirective.Name.ToString();
+        string? matchingNamespace = null;
 
-        if (OldNamespaces.Contains(namespaceName))
+        // An alias or a static directive can name a type inside an old namespace.
+        var isMatch = usingDirective.Alias is not null || usingDirective.StaticKeyword.IsKind(SyntaxKind.StaticKeyword)
+            ? TryGetMatchingNamespace(name, out matchingNamespace)
+            : OldNamespaces.Contains(name);
+
+        if (isMatch)
         {
-            var diagnostic = Diagnostic.Create(Rule, usingDirective.Name.GetLocation(), namespaceName);
+            var diagnostic = Diagnostic.Create(Rule, usingDirective.Name.GetLocation(), matchingNamespace ?? name);
             context.ReportDiagnostic(diagnostic);
         }
     }
