@@ -2538,7 +2538,7 @@ static class LocalePhraseTheoryData
         { "ro", 14, TimeUnit.Second, false, "14 secunde" },
         { "ro", 21, TimeUnit.Second, false, "21 de secunde" },
         { "ro", 156, TimeUnit.Second, false, "2 minute" },
-        { "ro", 0, TimeUnit.Millisecond, false, "0 de milisecunde" },
+        { "ro", 0, TimeUnit.Millisecond, false, "0 milisecunde" },
         { "ro", 0, TimeUnit.Millisecond, true, "0 secunde" },
         { "ru", 1, TimeUnit.Second, false, "1 секунда" },
         { "ru", 2, TimeUnit.Second, false, "2 секунды" },
@@ -4168,7 +4168,7 @@ static class LocalePhraseTheoryData
         { "es", 34390862500, TimeUnit.Week, false, "1 año, 1 mes" },
         { "es", 34390862500, TimeUnit.Month, false, "1 año, 1 mes" },
         { "es", 34390862500, TimeUnit.Year, false, "1 año" },
-        { "ro", 0, TimeUnit.Second, false, "0 de secunde" },
+        { "ro", 0, TimeUnit.Second, false, "0 secunde" },
     };
 
     public static TheoryData<string, long, int, bool, string> TimeSpanPrecisionCases => new()
@@ -4548,7 +4548,7 @@ static class LocalePhraseTheoryData
         { "nb", true, "ingen tid" },
         { "nb-NO", false, "0 millisekunder" },
         { "nb-NO", true, "ingen tid" },
-        { "ro", false, "0 de milisecunde" },
+        { "ro", false, "0 milisecunde" },
         { "ro", true, "0 secunde" },
         { "zh-HK", false, "0 毫秒" },
         { "zh-HK", true, "沒有時間" },
