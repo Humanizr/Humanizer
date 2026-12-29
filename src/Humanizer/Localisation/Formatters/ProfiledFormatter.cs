@@ -307,7 +307,16 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
         profile.DataUnitDetector == FormatterNumberDetectorKind.None &&
         dataUnit is >= DataUnit.DecimalKilobyte and <= DataUnit.BinaryPebibyte
             ? base.GetDataUnitPhraseForm(dataUnit, count)
-            : DetectDataUnitForm(count, profile.DataUnitDetector, profile.DataUnitNonIntegralForm);
+            : NeedsPluralCategory(count) &&
+              LocalizedInflectionCatalog.TrySelectCategory(Culture, count, out var category)
+                ? GetDataUnitPhraseForm(dataUnit, (decimal)count, category)
+                : DetectDataUnitForm(count, profile.DataUnitDetector, profile.DataUnitNonIntegralForm);
+
+    // The number detectors give one form for every fraction and count 0 as a plural, which is wrong in some languages.
+    bool NeedsPluralCategory(double count) =>
+        (count is 0 || count % 1 is not 0) &&
+        profile.DataUnitDetector != FormatterNumberDetectorKind.None &&
+        profile.DataUnitNonIntegralForm == FormatterNumberForm.Default;
 
     internal override FormatterNumberForm GetDataUnitPhraseForm(
         DataUnit dataUnit,
