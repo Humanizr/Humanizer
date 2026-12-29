@@ -233,6 +233,13 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 CardinalPluralCategory.Many when seconds is >= 3 and <= 10 => FormatterNumberForm.Plural,
                 _ => FormatterNumberForm.Default
             },
+            FormatterNumberDetectorKind.ArabicCardinal => category switch
+            {
+                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                CardinalPluralCategory.Few => FormatterNumberForm.Plural,
+                CardinalPluralCategory.Many => FormatterNumberForm.Many,
+                _ => FormatterNumberForm.Default
+            },
             FormatterNumberDetectorKind.Between2And4Paucal => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
