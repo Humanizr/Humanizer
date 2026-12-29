@@ -28,6 +28,11 @@ enum FormatterNumberDetectorKind
     ArabicCardinal,
 
     /// <summary>
+    /// Use the Maltese categories, where eleven through nineteen take a linked singular noun.
+    /// </summary>
+    Maltese,
+
+    /// <summary>
     /// Use singular for values ending in one, except eleven, and the default form for every other value.
     /// </summary>
     SingularEndingInOne,
@@ -233,6 +238,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 CardinalPluralCategory.Many when seconds is >= 3 and <= 10 => FormatterNumberForm.Plural,
                 _ => FormatterNumberForm.Default
             },
+            FormatterNumberDetectorKind.Maltese => category switch
+            {
+                CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                CardinalPluralCategory.Few => FormatterNumberForm.Plural,
+                CardinalPluralCategory.Many => FormatterNumberForm.Many,
+                _ => FormatterNumberForm.Default
+            },
             FormatterNumberDetectorKind.Between2And4Paucal => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
@@ -302,6 +315,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                     CardinalPluralCategory.Two => FormatterNumberForm.Dual,
                     CardinalPluralCategory.Few => FormatterNumberForm.Plural,
                     CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
+                    _ => FormatterNumberForm.Default
+                },
+                FormatterNumberDetectorKind.Maltese => category switch
+                {
+                    CardinalPluralCategory.One => FormatterNumberForm.Singular,
+                    CardinalPluralCategory.Two => FormatterNumberForm.Dual,
+                    CardinalPluralCategory.Few => FormatterNumberForm.Plural,
+                    CardinalPluralCategory.Many => FormatterNumberForm.Many,
                     _ => FormatterNumberForm.Default
                 },
                 FormatterNumberDetectorKind.Between2And4Paucal => category switch
@@ -457,6 +478,15 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 2 => FormatterNumberForm.Dual,
                 _ when absoluteNumber % 100 is >= 3 and <= 10 => FormatterNumberForm.Plural,
                 _ when absoluteNumber % 100 is >= 11 and <= 99 => FormatterNumberForm.Many,
+                _ => FormatterNumberForm.Default
+            },
+            FormatterNumberDetectorKind.Maltese => absoluteNumber switch
+            {
+                0 => FormatterNumberForm.Plural,
+                1 => FormatterNumberForm.Singular,
+                2 => FormatterNumberForm.Dual,
+                _ when absoluteNumber % 100 is >= 3 and <= 10 => FormatterNumberForm.Plural,
+                _ when absoluteNumber % 100 is >= 11 and <= 19 => FormatterNumberForm.Many,
                 _ => FormatterNumberForm.Default
             },
             FormatterNumberDetectorKind.Between2And4Paucal => absoluteNumber switch
