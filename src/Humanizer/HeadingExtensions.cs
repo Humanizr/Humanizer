@@ -75,7 +75,7 @@ public static class HeadingExtensions
     {
         ArgumentNullException.ThrowIfNull(heading);
 
-        culture ??= CultureInfo.CurrentCulture;
+        culture ??= CultureInfo.CurrentUICulture;
         return HeadingTableCatalog.Resolve(culture).TryParseAbbreviated(heading, culture, out var result)
             ? result
             : -1;

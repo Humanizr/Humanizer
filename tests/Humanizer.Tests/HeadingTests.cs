@@ -106,6 +106,20 @@ public class HeadingTests
     public void FromShortHeading(string heading, double expected) =>
         Assert.Equal(expected, heading.FromAbbreviatedHeading());
 
+    [Theory]
+    [InlineData("en-US", "de")]
+    [InlineData("de", "fr")]
+    public void ShortHeadingRoundTripsWhenTheCulturesDiffer(string culture, string uiCulture)
+    {
+        CultureInfo.CurrentCulture = new(culture);
+        CultureInfo.CurrentUICulture = new(uiCulture);
+
+        for (var heading = 0d; heading < 360; heading += 22.5)
+        {
+            Assert.Equal(heading, heading.ToHeading().FromAbbreviatedHeading());
+        }
+    }
+
     [InlineData(0, '↑')]
     [InlineData(11.2, '↑')]
     [InlineData(11.3, '↑')]
