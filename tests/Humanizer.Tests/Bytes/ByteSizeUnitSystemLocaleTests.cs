@@ -161,7 +161,7 @@ public class ByteSizeUnitSystemLocaleTests
     {
         var culture = CultureInfo.GetCultureInfo("ro");
         Assert.Equal(
-            "0 de bit",
+            "0 de biți",
             ByteSize.FromBits(0).HumanizeCompositeWithUnitSystem(
                 unitSystem,
                 precision: 1,
@@ -178,8 +178,8 @@ public class ByteSizeUnitSystemLocaleTests
                      (120, true)
                  })
         {
-            verify(ByteSize.FromBits(count), "b", "bit", count, usesDe);
-            verify(ByteSize.FromBytes(count), "B", count == 1 ? "byte" : "bytes", count, usesDe);
+            verify(ByteSize.FromBits(count), "b", "biți", count, usesDe);
+            verify(ByteSize.FromBytes(count), "B", "byți", count, usesDe);
         }
 
         void verify(ByteSize size, string symbol, string unitWord, int count, bool usesDe)
@@ -236,7 +236,7 @@ public class ByteSizeUnitSystemLocaleTests
                  })
         {
             var multipart = ByteSize.FromBytes(20 * bytesPerUnit + byteCount);
-            var bytePhrase = usesDe ? $"{byteCount} de bytes" : $"{byteCount} bytes";
+            var bytePhrase = usesDe ? $"{byteCount} de byți" : $"{byteCount} byți";
             var expected = $"20 de {unitWord} {bytePhrase}";
 
             Assert.Equal(
