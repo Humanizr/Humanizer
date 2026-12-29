@@ -26,8 +26,8 @@ namespace Humanizer;
 public static partial class InflectorExtensions
 {
     private const string PascalizePattern = @"(?:[ _.-]+|^)(.)?";
-    private const string UnderscorePattern1 = @"(\p{Lu}\p{M}*)(\p{Lu}\p{M}*\p{Ll})";
-    private const string UnderscorePattern2 = @"([\p{Ll}\d]\p{M}*)(\p{Lu})";
+    private const string UnderscorePattern1 = @"([\p{Lu}\p{Lt}]\p{M}*)([\p{Lu}\p{Lt}]\p{M}*\p{Ll})";
+    private const string UnderscorePattern2 = @"([\p{Ll}\d]\p{M}*)([\p{Lu}\p{Lt}])";
     private const string UnderscorePattern3 = @"[-\s]";
 
 #if NET7_0_OR_GREATER

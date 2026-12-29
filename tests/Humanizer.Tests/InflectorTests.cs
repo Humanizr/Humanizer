@@ -837,11 +837,14 @@ public class InflectorTests
     [InlineData("CaféNoir", "café_noir")]
     [InlineData("CAFÉNoir", "café_noir")]
     [InlineData("HTMLÉcole", "html_école")]
+    [InlineData("XMLᾈδης", "xml_ᾀδης")]
+    [InlineData("aᾈδης", "a_ᾀδης")]
     [InlineData("SomeForeignWordsLikeÄgyptenÑu", "some_foreign_words_like_ägypten_ñu")]
-    public void UnderscoreSeparatesWordsWithDecomposedCharacters(string input, string expectedOutput)
+    public void UnderscoreSeparatesWordsInComposedAndDecomposedText(string input, string expectedOutput)
     {
         var decomposed = input.Normalize(System.Text.NormalizationForm.FormD);
 
+        Assert.Equal(expectedOutput, input.Underscore());
         Assert.Equal(expectedOutput, decomposed.Underscore().Normalize(System.Text.NormalizationForm.FormC));
         Assert.Equal(expectedOutput.Replace('_', '-'), decomposed.Kebaberize().Normalize(System.Text.NormalizationForm.FormC));
     }
