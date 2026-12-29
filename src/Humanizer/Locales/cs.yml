@@ -938,6 +938,9 @@ surfaces:
       bit:
         forms:
           default: 'bitů'
+          singular: 'bit'
+          paucal: 'bity'
+          many: 'bitu'
         symbol: 'b'
       byte:
         forms:
