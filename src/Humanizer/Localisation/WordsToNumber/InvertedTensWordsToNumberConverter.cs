@@ -38,8 +38,8 @@ internal class InvertedTensWordsToNumberConverter(InvertedTensWordsToNumberProfi
             throw new ArgumentException("Input words cannot be empty.");
         }
 
+        var negative = TokenMapWordsToNumberNormalizer.TryRemoveMinusSign(ref words);
         var normalized = Normalize(words);
-        var negative = false;
 
         foreach (var negativePrefix in profile.NegativePrefixes)
         {
