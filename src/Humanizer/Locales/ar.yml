@@ -418,7 +418,7 @@ surfaces:
   formatter:
     engine: 'profiled'
     dataUnitFallbackTransform: 'trim-trailing-s'
-    pluralRule: 'arabic-like'
+    pluralRule: 'arabic-cardinal'
     casePluralRule: 'arabic-cardinal'
     timeUnitGenders:
       millisecond: 'feminine'
@@ -482,15 +482,19 @@ surfaces:
               dual: 'منذ يومين'
               paucal: 'منذ يومين'
               plural: 'منذ {count} أيام'
+              many: 'منذ {count} يوما'
           template:
             name: 'two'
             value: 'أول أمس'
         week:
           single: 'منذ أسبوع واحد'
           multiple:
+            countPlacement: none
             forms:
-              default: 'أسبوع'
-            beforeCount: 'منذ'
+              default: 'منذ {count} أسبوع'
+              dual: 'منذ أسبوعين'
+              plural: 'منذ {count} أسابيع'
+              many: 'منذ {count} أسبوعا'
         month:
           single: 'منذ شهر واحد'
           multiple:
@@ -501,6 +505,7 @@ surfaces:
               dual: 'منذ شهرين'
               paucal: 'منذ شهرين'
               plural: 'منذ {count} أشهر'
+              many: 'منذ {count} شهرا'
         year:
           single: 'العام السابق'
           multiple:
@@ -511,6 +516,7 @@ surfaces:
               dual: 'منذ عامين'
               paucal: 'منذ عامين'
               plural: 'منذ {count} أعوام'
+              many: 'منذ {count} عاما'
       future:
         millisecond:
           single: 'في غضون مللي ثانية واحدة من الآن'
@@ -559,16 +565,19 @@ surfaces:
               dual: 'في غضون يومين من الآن'
               paucal: 'في غضون يومين من الآن'
               plural: 'في غضون {count} أيام من الآن'
+              many: 'في غضون {count} يوما من الآن'
           template:
             name: 'two'
             value: 'بعد غد'
         week:
           single: 'في غضون أسبوع واحد من الآن'
           multiple:
+            countPlacement: none
             forms:
-              default: 'أسبوع'
-            beforeCount: 'في غضون'
-            afterCount: 'من الآن'
+              default: 'في غضون {count} أسبوع من الآن'
+              dual: 'في غضون أسبوعين من الآن'
+              plural: 'في غضون {count} أسابيع من الآن'
+              many: 'في غضون {count} أسبوعا من الآن'
         month:
           single: 'في غضون شهر واحد من الآن'
           multiple:
@@ -579,6 +588,7 @@ surfaces:
               dual: 'في غضون شهرين من الآن'
               paucal: 'في غضون شهرين من الآن'
               plural: 'في غضون {count} أشهر من الآن'
+              many: 'في غضون {count} شهرا من الآن'
         year:
           single: 'في غضون سنة واحدة من الآن'
           multiple:
@@ -652,6 +662,7 @@ surfaces:
             dual: 'يومين'
             paucal: 'يومين'
             plural: '{count} أيام'
+            many: '{count} يوما'
       week:
         single:
           numeric: 'أسبوع واحد'
@@ -664,6 +675,7 @@ surfaces:
             dual: 'أسبوعين'
             paucal: 'أسبوعين'
             plural: '{count} أسابيع'
+            many: '{count} أسبوعا'
       month:
         single:
           numeric: 'شهر واحد'
@@ -676,6 +688,7 @@ surfaces:
             dual: 'شهرين'
             paucal: 'شهرين'
             plural: '{count} أشهر'
+            many: '{count} شهرا'
       year:
         single:
           numeric: 'سنة واحدة'
