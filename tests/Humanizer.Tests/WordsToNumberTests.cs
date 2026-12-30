@@ -2073,6 +2073,52 @@ public class WordsToNumberTests_CatalanOrdinals
         Assert.Equal(expectedNumber, words.ToNumber(Catalan));
 }
 
+public class WordsToNumberTests_MinusSign
+{
+    [Theory]
+    [InlineData("en", "-5th", -5)]
+    [InlineData("en-US", " -22nd ", -22)]
+    [InlineData("ga", "-1ú", -1)]
+    [InlineData("gl", "-1.º", -1)]
+    [InlineData("pt", "-1º", -1)]
+    [InlineData("pt-BR", "-1º", -1)]
+    [InlineData("da", "-1000", -1000)]
+    [InlineData("da", "-3.", -3)]
+    [InlineData("de", "-1000", -1000)]
+    [InlineData("de", "-1.000", -1000)]
+    [InlineData("de", "-3.", -3)]
+    [InlineData("de-CH", "-1000", -1000)]
+    [InlineData("de-LI", "-1000", -1000)]
+    [InlineData("hu", "-1000", -1000)]
+    [InlineData("hu", "-3.", -3)]
+    public void MinusSignBeforeDigitsIsKept(string cultureName, string words, long expected)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.Equal(expected, words.ToNumber(culture));
+        Assert.True(words.TryToNumber(out var parsedNumber, culture));
+        Assert.Equal(expected, parsedNumber);
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("ga")]
+    [InlineData("gl")]
+    [InlineData("pt")]
+    [InlineData("da")]
+    [InlineData("de")]
+    [InlineData("hu")]
+    public void NegativeOrdinalsRoundTrip(string cultureName)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        foreach (var number in new[] { -1, -2, -3, -11, -21, -100, -1000, 1, 21 })
+        {
+            Assert.Equal(number, number.Ordinalize(culture).ToNumber(culture));
+        }
+    }
+}
+
 public class WordsToNumberTests_BareAffixes
 {
     [Theory]

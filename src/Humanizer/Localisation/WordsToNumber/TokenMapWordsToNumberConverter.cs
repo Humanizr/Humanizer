@@ -55,7 +55,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
 
         var normalizedSource = words.Trim();
-        var negative = false;
+        var negative = TokenMapWordsToNumberNormalizer.TryRemoveMinusSign(ref normalizedSource);
 
         foreach (var negativePrefix in rules.NegativePrefixes)
         {
@@ -1461,6 +1461,23 @@ internal enum TokenMapNormalizationProfile
 static class TokenMapWordsToNumberNormalizer
 {
     const char ZeroWidthNonJoiner = (char)0x200C;
+
+    /// <summary>
+    /// Removes a minus sign written directly before a digit, which normalization would drop as a hyphen.
+    /// </summary>
+    /// <param name="words">The text to read; the minus sign is removed when present.</param>
+    /// <returns><c>true</c> if a minus sign was removed; otherwise, <c>false</c>.</returns>
+    public static bool TryRemoveMinusSign(ref string words)
+    {
+        var source = words.AsSpan().TrimStart();
+        if (source.Length < 2 || source[0] != '-' || source[1] is < '0' or > '9')
+        {
+            return false;
+        }
+
+        words = source[1..].ToString();
+        return true;
+    }
 
     /// <summary>
     /// Normalizes a number phrase using the supplied profile.
