@@ -82,7 +82,7 @@ class AppendedGroupNumberToWordsConverter(AppendedGroupNumberToWordsConverter.Pr
                         {
                             // Some locales suppress the leading unit in higher groups such as "ten
                             // thousand"; preserve that shape instead of forcing an explicit "one".
-                            process += " ";
+                            process = profile.Groups[groupLevel];
                         }
                         else
                         {
@@ -122,7 +122,7 @@ class AppendedGroupNumberToWordsConverter(AppendedGroupNumberToWordsConverter.Pr
             if (!string.IsNullOrEmpty(process))
             {
                 string? groupWord = null;
-                if (groupLevel > 0 && groupNumber != 2)
+                if (groupLevel > 0 && groupNumber > 2)
                 {
                     groupWord = groupNumber switch
                     {
