@@ -17,7 +17,7 @@ surfaces:
       - 'cldr48'
 
   list:
-    engine: 'conjunction'
+    engine: 'spanish'
     value: 'y'
 
   phrases:

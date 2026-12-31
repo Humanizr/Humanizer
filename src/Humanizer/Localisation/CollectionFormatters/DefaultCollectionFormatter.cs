@@ -92,6 +92,7 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
             return items[0];
         }
 
+        separator = ResolveSeparator(separator, items[^1]);
         var conjunctionFormat = GetConjunctionFormatString(count);
         if (conjunctionFormat == "{0} {1} {2}")
         {
@@ -124,6 +125,11 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
 
         return builder.ToString();
     }
+
+    /// <summary>
+    /// Returns the separator to write before the final item, which may change its form.
+    /// </summary>
+    protected virtual string ResolveSeparator(string separator, string lastItem) => separator;
 
     /// <summary>
     /// Returns the format string used to combine the final two items.
