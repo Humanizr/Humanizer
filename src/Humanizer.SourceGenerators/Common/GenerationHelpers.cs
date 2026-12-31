@@ -40,6 +40,7 @@ public sealed partial class HumanizerSourceGenerator
                 "conjunction" => StringConstructor("DefaultCollectionFormatter", argument),
                 "clitic" => StringConstructor("CliticCollectionFormatter", argument),
                 "delimited" => StringConstructor("DelimitedCollectionFormatter", argument),
+                "spanish" => StringConstructor("SpanishCollectionFormatter", argument),
                 _ => null
             };
 

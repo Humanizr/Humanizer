@@ -11,13 +11,23 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
     protected string DefaultSeparator { get; } = defaultSeparator;
 
     public virtual string Humanize<T>(IEnumerable<T> collection) =>
-        Humanize(collection, o => o?.ToString(), DefaultSeparator);
+        Humanize(collection, o => o?.ToString());
 
-    public virtual string Humanize<T>(IEnumerable<T> collection, Func<T, string?> objectFormatter) =>
-        Humanize(collection, objectFormatter, DefaultSeparator);
+    public virtual string Humanize<T>(IEnumerable<T> collection, Func<T, string?> objectFormatter)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        ArgumentNullException.ThrowIfNull(objectFormatter);
 
-    public string Humanize<T>(IEnumerable<T> collection, Func<T, object?> objectFormatter) =>
-        Humanize(collection, objectFormatter, DefaultSeparator);
+        return HumanizeDisplayStrings(collection, objectFormatter, GetDefaultSeparator);
+    }
+
+    public string Humanize<T>(IEnumerable<T> collection, Func<T, object?> objectFormatter)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        ArgumentNullException.ThrowIfNull(objectFormatter);
+
+        return HumanizeDisplayObjects(collection, objectFormatter, GetDefaultSeparator);
+    }
 
     public virtual string Humanize<T>(IEnumerable<T> collection, string separator) =>
         Humanize(collection, o => o?.ToString(), separator);
@@ -27,7 +37,7 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
         ArgumentNullException.ThrowIfNull(collection);
         ArgumentNullException.ThrowIfNull(objectFormatter);
 
-        return HumanizeDisplayStrings(collection, objectFormatter, separator);
+        return HumanizeDisplayStrings(collection, objectFormatter, _ => separator);
     }
 
     public string Humanize<T>(IEnumerable<T> collection, Func<T, object?> objectFormatter, string separator)
@@ -35,10 +45,10 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
         ArgumentNullException.ThrowIfNull(collection);
         ArgumentNullException.ThrowIfNull(objectFormatter);
 
-        return HumanizeDisplayObjects(collection, objectFormatter, separator);
+        return HumanizeDisplayObjects(collection, objectFormatter, _ => separator);
     }
 
-    string HumanizeDisplayStrings<T>(IEnumerable<T> collection, Func<T, string?> objectFormatter, string separator)
+    string HumanizeDisplayStrings<T>(IEnumerable<T> collection, Func<T, string?> objectFormatter, Func<string, string> getSeparator)
     {
         var items = CreateDisplayItems(collection);
         foreach (var item in collection)
@@ -46,10 +56,10 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
             AddDisplayString(items, objectFormatter(item));
         }
 
-        return HumanizeDisplayItems(items, separator);
+        return HumanizeDisplayItems(items, getSeparator);
     }
 
-    string HumanizeDisplayObjects<T>(IEnumerable<T> collection, Func<T, object?> objectFormatter, string separator)
+    string HumanizeDisplayObjects<T>(IEnumerable<T> collection, Func<T, object?> objectFormatter, Func<string, string> getSeparator)
     {
         var items = CreateDisplayItems(collection);
         foreach (var item in collection)
@@ -57,7 +67,7 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
             AddDisplayString(items, objectFormatter(item)?.ToString());
         }
 
-        return HumanizeDisplayItems(items, separator);
+        return HumanizeDisplayItems(items, getSeparator);
     }
 
     static List<string> CreateDisplayItems<T>(IEnumerable<T> collection) =>
@@ -78,7 +88,7 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
         items.Add(item!.Trim());
     }
 
-    string HumanizeDisplayItems(List<string> items, string separator)
+    string HumanizeDisplayItems(List<string> items, Func<string, string> getSeparator)
     {
         var count = items.Count;
 
@@ -92,6 +102,7 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
             return items[0];
         }
 
+        var separator = getSeparator(items[^1]);
         var conjunctionFormat = GetConjunctionFormatString(count);
         if (conjunctionFormat == "{0} {1} {2}")
         {
@@ -124,6 +135,11 @@ class DefaultCollectionFormatter(string defaultSeparator) : ICollectionFormatter
 
         return builder.ToString();
     }
+
+    /// <summary>
+    /// Returns the separator to write before <paramref name="lastItem"/> when callers do not provide one.
+    /// </summary>
+    protected virtual string GetDefaultSeparator(string lastItem) => DefaultSeparator;
 
     /// <summary>
     /// Returns the format string used to combine the final two items.
