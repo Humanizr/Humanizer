@@ -7,6 +7,7 @@ public class SpanishCollectionTests
     [InlineData("Pedro", "Ignacio", "Pedro e Ignacio")]
     [InlineData("padres", "hijos", "padres e hijos")]
     [InlineData("francés", "íbero", "francés e íbero")]
+    [InlineData("aes", "íes", "aes e íes")]
     [InlineData("Dell", "IBM", "Dell e IBM")]
     [InlineData("a", "i", "a e i")]
     public void UsesEBeforeAnISound(string first, string second, string expected) =>
@@ -27,7 +28,9 @@ public class SpanishCollectionTests
     public void ChecksOnlyTheLastItem(string names, string expected) =>
         Assert.Equal(expected, names.Split(' ').Humanize());
 
-    [Fact]
-    public void KeepsAnExplicitSeparator() =>
-        Assert.Equal("Pedro o Ignacio", "Pedro Ignacio".Split(' ').Humanize("o"));
+    [Theory]
+    [InlineData("o", "Pedro o Ignacio")]
+    [InlineData("y", "Pedro y Ignacio")]
+    public void KeepsAnExplicitSeparator(string separator, string expected) =>
+        Assert.Equal(expected, "Pedro Ignacio".Split(' ').Humanize(separator));
 }

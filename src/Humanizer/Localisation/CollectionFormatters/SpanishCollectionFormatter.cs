@@ -5,10 +5,10 @@ namespace Humanizer;
 /// </summary>
 class SpanishCollectionFormatter(string conjunction) : DefaultCollectionFormatter(conjunction)
 {
-    protected override string ResolveSeparator(string separator, string lastItem) =>
-        separator == DefaultSeparator && StartsWithVowelI(lastItem)
+    protected override string GetDefaultSeparator(string lastItem) =>
+        StartsWithVowelI(lastItem)
             ? "e"
-            : separator;
+            : DefaultSeparator;
 
     static bool StartsWithVowelI(string word)
     {
@@ -18,8 +18,9 @@ class SpanishCollectionFormatter(string conjunction) : DefaultCollectionFormatte
             return false;
         }
 
-        // "hielo" and "ion" start with a diphthong, and "iPhone" is read as in English.
+        // "hielo" and "ion" start with a diphthong, unlike "íes", and "iPhone" is read as in English.
         return word.Length == index + 1 ||
+            word[index] is 'í' or 'Í' ||
             !IsOtherVowel(word[index + 1]) && !(word[index] is 'i' && char.IsUpper(word[index + 1]));
     }
 
