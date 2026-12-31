@@ -115,9 +115,9 @@ surfaces:
           multiple:
             forms:
               default: 'días'
-              singular: 'dÃ­a'
-              dual: 'dÃ­as'
-              plural: 'dÃ­as'
+              singular: 'día'
+              dual: 'días'
+              plural: 'días'
             beforeCount: 'en'
           template:
             name: 'two'
@@ -140,10 +140,10 @@ surfaces:
           multiple:
             forms:
               default: 'años'
-              singular: 'aÃ±o'
-              dual: 'aÃ±os'
-              paucal: 'aÃ±os'
-              plural: 'aÃ±os'
+              singular: 'año'
+              dual: 'años'
+              paucal: 'años'
+              plural: 'años'
             beforeCount: 'en'
     duration:
       zero: 'nada'
@@ -173,7 +173,7 @@ surfaces:
           forms:
             default: 'minutos'
             singular: 'minuto'
-            plural: 'mintuos'
+            plural: 'minutos'
       hour:
         single:
           numeric: '1 hora'
@@ -390,7 +390,7 @@ surfaces:
         - 'séxtuple'
         - 'séptuple'
         - 'óctuple'
-        - 'nonuplo'
+        - 'nónuplo'
         - 'décuplo'
         - 'undécuplo'
         - 'duodécuplo'
