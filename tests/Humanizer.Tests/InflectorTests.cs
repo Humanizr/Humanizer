@@ -127,6 +127,25 @@ public class InflectorTests
         Assert.Equal("SPANDEX", vocabulary.Singularize("SPANDICES"));
     }
 
+    [Fact, UseCulture("tr-TR")]
+    public void BuiltInUncountablesMatchAsciiIWhenBuiltInTurkish()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+
+        Assert.Equal("POLICE", vocabulary.Pluralize("POLICE"));
+        Assert.Equal("FISH", vocabulary.Pluralize("FISH"));
+        Assert.Equal("SERIES", vocabulary.Singularize("SERIES"));
+    }
+
+    [Fact, UseCulture("tr-TR")]
+    public void CustomUncountablesKeepTheRegistrationCulture()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+        vocabulary.AddUncountable("kit");
+
+        Assert.Equal("kİt", vocabulary.Pluralize("kİt"));
+    }
+
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void PluralizeWordsWithUnknownPlurality(string singular, string plural)

@@ -21,6 +21,7 @@ public partial class Vocabulary
     readonly List<Rule> plurals = [];
     readonly List<Rule> singulars = [];
     readonly List<Rule> acronyms = [];
+    readonly HashSet<string> builtInUncountables = new(StringComparer.InvariantCultureIgnoreCase);
     readonly HashSet<string> uncountables = new(StringComparer.CurrentCultureIgnoreCase);
 
     private const string LetterSPattern = "^([sS])[sS]*$";
@@ -89,7 +90,7 @@ public partial class Vocabulary
     /// </summary>
     /// <param name="word">Word to be added to the list of uncountables.</param>
     public void AddUncountable(string word) =>
-        uncountables.Add(word);
+        (ruleOptions.HasFlag(RegexOptions.CultureInvariant) ? builtInUncountables : uncountables).Add(word);
 
     /// <summary>
     /// Adds a rule to the vocabulary that does not follow trivial rules for pluralization, e.g. "bus" -> "buses"
@@ -263,7 +264,7 @@ public partial class Vocabulary
     }
 
     bool IsUncountable(string word) =>
-        uncountables.Contains(word);
+        builtInUncountables.Contains(word) || uncountables.Contains(word);
 
     static int CompoundHeadLength(string word)
     {
