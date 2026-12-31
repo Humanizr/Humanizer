@@ -441,6 +441,8 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "zeroWord", null, null, null, null, null, null),
                             Member("string", "negativeWord", null, null, null, null, null, null),
                             Member("string", "ordinalSuffix", null, null, null, null, null, null),
+                            Member("string", "elidedOrdinalEndings", null, null, null, null, null, null),
+                            Member("string", "elidedOrdinalSuffix", null, null, null, null, null, null),
                             Member("string", "quintillionWord", null, null, null, null, null, null),
                             Member("string", "quadrillionWord", null, null, null, null, null, null),
                             Member("string", "lakhWord", null, null, null, null, null, null),
