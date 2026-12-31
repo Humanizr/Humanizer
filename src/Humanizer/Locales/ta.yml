@@ -655,7 +655,10 @@ surfaces:
       engine: 'indian-grouping'
       zeroWord: 'சுழியம்'
       negativeWord: 'கழித்தல்'
-      ordinalSuffix: 'வது'
+      # The suffix ஆவது replaces a final ு or ் (ஆறு, ஆறாவது) and follows other vowels after ய (கோடியாவது).
+      ordinalSuffix: 'யாவது'
+      elidedOrdinalEndings: 'ு்'
+      elidedOrdinalSuffix: 'ாவது'
       quintillionWord: 'அர்த்தம்'
       quadrillionWord: 'சங்கம்'
       lakhWord: 'இலட்ச'

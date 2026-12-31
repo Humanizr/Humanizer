@@ -17,6 +17,8 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
     /// <param name="ZeroWord">The cardinal zero word.</param>
     /// <param name="NegativeWord">The word used to prefix negative values.</param>
     /// <param name="OrdinalSuffix">The suffix appended when an ordinal does not use an exact exception.</param>
+    /// <param name="ElidedOrdinalEndings">The final characters that give way to <paramref name="ElidedOrdinalSuffix"/>.</param>
+    /// <param name="ElidedOrdinalSuffix">The suffix that replaces one of <paramref name="ElidedOrdinalEndings"/>.</param>
     /// <param name="QuintillionWord">The quintillion scale word.</param>
     /// <param name="QuadrillionWord">The quadrillion scale word.</param>
     /// <param name="LakhWord">The lakh scale word used after rendered counts.</param>
@@ -48,6 +50,8 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
         string ZeroWord,
         string NegativeWord,
         string OrdinalSuffix,
+        string ElidedOrdinalEndings,
+        string ElidedOrdinalSuffix,
         string QuintillionWord,
         string QuadrillionWord,
         string LakhWord,
@@ -129,7 +133,7 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
 
         if (number / 100_000 > 0)
         {
-            parts.Add(GetLakhsValue(ref number, isOrdinal));
+            parts.Add(GetLakhsValue(ref number));
         }
 
         if (number / 1000 > 0)
@@ -148,11 +152,19 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
         }
         else if (isOrdinal)
         {
-            parts[^1] += profile.OrdinalSuffix;
+            parts[^1] = AppendOrdinalSuffix(parts[^1]);
         }
 
         return string.Join(" ", parts);
     }
+
+    /// <summary>
+    /// Appends the ordinal suffix, replacing the final character when the locale elides it.
+    /// </summary>
+    string AppendOrdinalSuffix(string word) =>
+        profile.ElidedOrdinalEndings.Contains(word[^1])
+            ? word[..^1] + profile.ElidedOrdinalSuffix
+            : word + profile.OrdinalSuffix;
 
     /// <summary>
     /// Returns the locale-specific unit word, applying ordinal exceptions when required.
@@ -166,7 +178,7 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
                 return exceptionString;
             }
 
-            return profile.UnitsMap[(int)number] + profile.OrdinalSuffix;
+            return AppendOrdinalSuffix(profile.UnitsMap[(int)number]);
         }
 
         return profile.UnitsMap[(int)number];
@@ -221,6 +233,11 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
             lastPart += quotient == 9
                 ? profile.ExactTensNineSuffix
                 : profile.ExactTensDefaultSuffix;
+
+            if (isOrdinal)
+            {
+                lastPart = AppendOrdinalSuffix(lastPart);
+            }
         }
 
         return lastPart;
@@ -229,13 +246,13 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
     /// <summary>
     /// Builds the lakhs segment and consumes the part of <paramref name="number"/> that it covers.
     /// </summary>
-    string GetLakhsValue(ref ulong number, bool isOrdinal)
+    string GetLakhsValue(ref ulong number)
     {
         var numberAboveTen = number / 100_000;
         string localWord;
         if (numberAboveTen >= 20)
         {
-            localWord = GetTensValue(numberAboveTen, isOrdinal) + " " + profile.LakhWord;
+            localWord = GetTensValue(numberAboveTen, false) + " " + profile.LakhWord;
         }
         else if (numberAboveTen == 1)
         {
@@ -243,7 +260,7 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
         }
         else
         {
-            localWord = GetTensValue(numberAboveTen, isOrdinal) + " " + profile.LakhWord;
+            localWord = GetTensValue(numberAboveTen, false) + " " + profile.LakhWord;
         }
 
         localWord += number % 1_000_000 == 0 || number % 100_000 == 0
@@ -278,7 +295,7 @@ class IndianGroupingNumberToWordsConverter(IndianGroupingNumberToWordsConverter.
         {
             // Very large crore counts recurse through the lakh helper first because the same Indian
             // grouping grammar repeats inside the count that precedes "crore".
-            localWord = GetLakhsValue(ref numberAboveTen, false) + " ";
+            localWord = GetLakhsValue(ref numberAboveTen) + " ";
         }
 
         if (numberAboveTen is > 999 and <= 99_999)
