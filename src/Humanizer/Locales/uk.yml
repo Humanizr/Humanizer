@@ -2071,10 +2071,14 @@ surfaces:
         defaultSuffix: '-й'
       feminine:
         defaultSuffix: '-а'
+        lastTwoDigitSuffixes:
+          13: '-а'
         lastDigitSuffixes:
           3: '-я'
       neuter:
         defaultSuffix: '-е'
+        lastTwoDigitSuffixes:
+          13: '-е'
         lastDigitSuffixes:
           3: '-є'
 

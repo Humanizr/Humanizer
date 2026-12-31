@@ -4322,6 +4322,9 @@ surfaces:
       engine: 'template'
       masculine:
         defaultSuffix: '-ы'
+        lastTwoDigitSuffixes:
+          12: '-ы'
+          13: '-ы'
         lastDigitSuffixes:
           2: '-і'
           3: '-і'
