@@ -45,6 +45,7 @@ public class BasqueLocaleParityTests
     [InlineData("hogeita hamabosgarren", 35)]
     [InlineData("hogeita hamabostgarren", 35)]
     [InlineData("ehun eta bosgarren", 105)]
+    [InlineData("ehun eta hamabosgarren", 115)]
     [InlineData("milioigarren", 1000000)]
     [InlineData("mila milioigarren", 1000000000)]
     [InlineData("bi mila milioigarren", 2000000000)]
