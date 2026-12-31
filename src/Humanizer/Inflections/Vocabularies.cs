@@ -175,8 +175,8 @@ public static class Vocabularies
         _default.AddSingular("(alumn|cact|foc|fung|nucle|radi|stimul|syllab)uses$", "$1us");
         _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
-        _default.AddSingular("(matr|d)ices$", "$1ix");
-        _default.AddSingular("(cod|cort|spand|vort)ices$", "$1ex");
+        _default.AddSingular("(hel|matr|d)ices$", "$1ix");
+        _default.AddSingular("(ap|cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
         _default.AddSingular($"({NounsEndingInZ})es$", "$1");
         _default.AddSingular("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)zes$", "$1");
@@ -198,6 +198,7 @@ public static class Vocabularies
         _default.AddIrregular("move", "moves");
         _default.AddIrregular("goose", "geese");
         _default.AddIrregular("mongoose", "mongooses");
+        _default.AddIrregular("dormouse", "dormice");
         _default.AddIrregular("wave", "waves");
         _default.AddIrregular("foot", "feet");
         _default.AddIrregular("tooth", "teeth");
@@ -236,6 +237,7 @@ public static class Vocabularies
         _default.AddUncountable("staff");
         _default.AddUncountable("training");
         _default.AddUncountable("software");
+        _default.AddUncountable("hardware");
         _default.AddUncountable("equipment");
         _default.AddUncountable("information");
         _default.AddUncountable("corn");
@@ -248,6 +250,7 @@ public static class Vocabularies
         _default.AddUncountable("sheep");
         _default.AddUncountable("deer");
         _default.AddUncountable("aircraft");
+        _default.AddUncountable("spacecraft");
         _default.AddUncountable("oz");
         _default.AddUncountable("tsp");
         _default.AddUncountable("tbsp");
@@ -277,6 +280,8 @@ public static class Vocabularies
         _default.AddUncountable("trout");
         _default.AddUncountable("tuna");
         _default.AddUncountable("corps");
+        _default.AddUncountable("headquarters");
+        _default.AddUncountable("police");
         _default.AddUncountable("scissors");
         _default.AddUncountable("means");
         _default.AddUncountable("mail");

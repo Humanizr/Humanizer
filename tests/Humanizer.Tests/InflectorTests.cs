@@ -127,6 +127,25 @@ public class InflectorTests
         Assert.Equal("SPANDEX", vocabulary.Singularize("SPANDICES"));
     }
 
+    [Fact, UseCulture("tr-TR")]
+    public void BuiltInUncountablesMatchAsciiIWhenBuiltInTurkish()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+
+        Assert.Equal("POLICE", vocabulary.Pluralize("POLICE"));
+        Assert.Equal("FISH", vocabulary.Pluralize("FISH"));
+        Assert.Equal("SERIES", vocabulary.Singularize("SERIES"));
+    }
+
+    [Fact, UseCulture("tr-TR")]
+    public void CustomUncountablesKeepTheRegistrationCulture()
+    {
+        var vocabulary = Vocabularies.BuildDefault();
+        vocabulary.AddUncountable("kit");
+
+        Assert.Equal("kİt", vocabulary.Pluralize("kİt"));
+    }
+
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void PluralizeWordsWithUnknownPlurality(string singular, string plural)
@@ -358,6 +377,14 @@ public class InflectorTests
     [InlineData("serves", "serve")]
     [InlineData("solves", "solve")]
     public void SingularizeVesEdgeCases(string plural, string expected) =>
+        Assert.Equal(expected, plural.Singularize());
+
+    [Theory]
+    [InlineData("helices", "helix")]
+    [InlineData("apices", "apex")]
+    [InlineData("matrices", "matrix")]
+    [InlineData("vertices", "vertex")]
+    public void SingularizeIcesEdgeCases(string plural, string expected) =>
         Assert.Equal(expected, plural.Singularize());
 
     [Theory]
@@ -1061,6 +1088,11 @@ class PluralTestSource : IEnumerable<object[]>
         yield return ["wolf", "wolves"];
         yield return ["volcano", "volcanoes"];
         yield return ["aircraft", "aircraft"];
+        yield return ["spacecraft", "spacecraft"];
+        yield return ["hardware", "hardware"];
+        yield return ["headquarters", "headquarters"];
+        yield return ["police", "police"];
+        yield return ["dormouse", "dormice"];
         yield return ["alumna", "alumnae"];
         yield return ["alumnus", "alumni"];
         yield return ["fungus", "fungi"];
