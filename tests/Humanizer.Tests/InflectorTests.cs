@@ -361,6 +361,14 @@ public class InflectorTests
         Assert.Equal(expected, plural.Singularize());
 
     [Theory]
+    [InlineData("helices", "helix")]
+    [InlineData("apices", "apex")]
+    [InlineData("matrices", "matrix")]
+    [InlineData("vertices", "vertex")]
+    public void SingularizeIcesEdgeCases(string plural, string expected) =>
+        Assert.Equal(expected, plural.Singularize());
+
+    [Theory]
     [InlineData("stomach", "stomachs")]
     [InlineData("monarch", "monarchs")]
     [InlineData("Patriarch", "Patriarchs")]
@@ -1061,6 +1069,11 @@ class PluralTestSource : IEnumerable<object[]>
         yield return ["wolf", "wolves"];
         yield return ["volcano", "volcanoes"];
         yield return ["aircraft", "aircraft"];
+        yield return ["spacecraft", "spacecraft"];
+        yield return ["hardware", "hardware"];
+        yield return ["headquarters", "headquarters"];
+        yield return ["police", "police"];
+        yield return ["dormouse", "dormice"];
         yield return ["alumna", "alumnae"];
         yield return ["alumnus", "alumni"];
         yield return ["fungus", "fungi"];
