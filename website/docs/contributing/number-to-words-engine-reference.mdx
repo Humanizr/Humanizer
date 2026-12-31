@@ -602,6 +602,7 @@ Fields:
   - `omitOneWhenSingular` (optional)
 - `ordinalExceptions`
 - `compoundOrdinalExcludedValues`
+- `ordinalTerminalReplacements`: ordinal forms keyed by the final cardinal word they replace; other words take `defaultOrdinalSuffix`
 - `ordinal`: optional gendered word-ordinal profile. When present, it overrides the legacy `defaultOrdinalSuffix`/`ordinalExceptions` path for `ToOrdinalWords(number, gender, culture)`.
   - `masculine`: gender block with `defaultSuffix` and optional `exactReplacements`.
   - `feminine`: optional gender block with the same shape as `masculine`.

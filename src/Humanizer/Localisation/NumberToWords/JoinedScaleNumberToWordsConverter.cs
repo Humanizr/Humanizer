@@ -133,6 +133,15 @@ class JoinedScaleNumberToWordsConverter(JoinedScaleNumberToWordsProfile profile)
             return words;
         }
 
+        foreach (var replacement in profile.OrdinalTerminalReplacements)
+        {
+            if (words.EndsWith(replacement.Key, StringComparison.Ordinal) &&
+                (words.Length == replacement.Key.Length || words[words.Length - replacement.Key.Length - 1] == ' '))
+            {
+                return words[..^replacement.Key.Length] + replacement.Value;
+            }
+        }
+
         if (!string.IsNullOrEmpty(profile.OrdinalSuffixMatchCharacters) &&
             profile.MatchingOrdinalSuffix is not null &&
             profile.OrdinalSuffixMatchCharacters.Contains(words[^1]))
@@ -287,6 +296,7 @@ class JoinedScaleNumberToWordsConverter(JoinedScaleNumberToWordsProfile profile)
 /// <param name="compoundOrdinalRemainder">The trailing digit used by compound ordinal shortcut rules.</param>
 /// <param name="compoundOrdinalWord">The word used by compound ordinal shortcut rules.</param>
 /// <param name="compoundOrdinalExcludedValues">Values that must not use the compound ordinal shortcut.</param>
+/// <param name="ordinalTerminalReplacements">Ordinal forms keyed by the final cardinal word they replace.</param>
 internal sealed class JoinedScaleNumberToWordsProfile(
     long maximumValue,
     string zeroWord,
@@ -312,7 +322,8 @@ internal sealed class JoinedScaleNumberToWordsProfile(
     JoinedScaleCompositionalOrdinalProfile? compositionalOrdinal = null,
     int? compoundOrdinalRemainder = null,
     string? compoundOrdinalWord = null,
-    FrozenSet<int>? compoundOrdinalExcludedValues = null)
+    FrozenSet<int>? compoundOrdinalExcludedValues = null,
+    FrozenDictionary<string, string>? ordinalTerminalReplacements = null)
 {
     /// <summary>Gets the maximum supported absolute value.</summary>
     public long MaximumValue { get; } = maximumValue;
@@ -364,6 +375,8 @@ internal sealed class JoinedScaleNumberToWordsProfile(
     public string? CompoundOrdinalWord { get; } = compoundOrdinalWord;
     /// <summary>Gets the values that must not use the compound ordinal shortcut.</summary>
     public FrozenSet<int> CompoundOrdinalExcludedValues { get; } = compoundOrdinalExcludedValues ?? FrozenSet<int>.Empty;
+    /// <summary>Gets the ordinal forms keyed by the final cardinal word they replace.</summary>
+    public FrozenDictionary<string, string> OrdinalTerminalReplacements { get; } = ordinalTerminalReplacements ?? FrozenDictionary<string, string>.Empty;
     /// <summary>Gets a value indicating whether the profile can represent <see cref="long.MinValue"/>.</summary>
     public bool AllowLongMinValue { get; } = maximumValue == long.MaxValue;
 

@@ -582,7 +582,8 @@ public sealed partial class HumanizerSourceGenerator
                             ),
                             Member("nullable-int64", "compoundOrdinalRemainder", null, null, null, null, null, null),
                             Member("nullable-string", "compoundOrdinalWord", null, null, null, null, null, null),
-                            Member("nullable-int-set", "compoundOrdinalExcludedValues", null, null, null, null, null, null)
+                            Member("nullable-int-set", "compoundOrdinalExcludedValues", null, null, null, null, null, null),
+                            Member("nullable-string-string-dictionary", "ordinalTerminalReplacements", null, null, null, null, null, "empty")
                         )
             ),
                 ["linking-scale"] = Schema("linking-scale", null,
