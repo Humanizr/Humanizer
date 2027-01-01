@@ -695,6 +695,8 @@ public class InflectorTests
     [InlineData("catharsis", "catharses")]
     [InlineData("sepsis", "sepses")]
     [InlineData("epiphysis", "epiphyses")]
+    [InlineData("costbasis", "costbases")]
+    [InlineData("CostBasis", "CostBases")]
     [InlineData("codebase", "codebases")]
     [InlineData("wheelbase", "wheelbases")]
     [InlineData("dose", "doses")]
