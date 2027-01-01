@@ -13,10 +13,50 @@ public class TransformersTests
     [InlineData("titles with, commas work too", "Titles With, Commas Work Too")]
     [InlineData("", "")]
     [InlineData("NASA and the fbi", "NASA and the Fbi")]
+    [InlineData("NASA's mission", "NASA's Mission")]
+    [InlineData("the USA's flag", "The USA's Flag")]
+    [InlineData("PETE'S DRAGON", "PETE'S DRAGON")]
+    [InlineData("mp3 and MP3 player", "Mp3 and MP3 Player")]
+    [InlineData("H2O levels in 3D", "H2O Levels in 3D")]
+    [InlineData("I'M here", "I'm Here")]
+    [InlineData("O'BRIEN won", "O'brien Won")]
+    [InlineData("the 1990's", "The 1990's")]
     [InlineData("the lord of the rings", "The Lord of the Rings")]
     [InlineData("rock-and-roll by night", "Rock-and-Roll by Night")]
     [InlineData("hello – world", "Hello – World")]
     public void TransformToTitleCase(string input, string expectedOutput) =>
+        Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
+
+    [Theory]
+    [InlineData("“hello world”", "“Hello World”")]
+    [InlineData("“IBM” report", "“IBM” Report")]
+    [InlineData("he read “the lord of the rings”", "He Read “the Lord of the Rings”")]
+    [InlineData("‘single’ «double»", "‘Single’ «Double»")]
+    [InlineData("¿qué pasa?", "¿Qué Pasa?")]
+    [InlineData("…and more", "…And More")]
+    [InlineData("before—after", "Before—After")]
+    [InlineData("non\u00A0breaking", "Non\u00A0Breaking")]
+    [InlineData("🎉party", "🎉Party")]
+    public void TransformToTitleCaseIgnoresPunctuationAroundWords(string input, string expectedOutput) =>
+        Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
+
+    [Theory]
+    [InlineData("don’t stop", "Don’t Stop")]
+    [InlineData("NASA’s mission", "NASA’s Mission")]
+    [InlineData("MP3 – player", "MP3 – Player")]
+    [InlineData("I’M here", "I’m Here")]
+    [InlineData("rock’n’roll", "Rock’n’roll")]
+    [InlineData("col·lecció", "Col·lecció")]
+    [InlineData("ի՞նչ", "Ի՞նչ")]
+    [InlineData("cafe\u0301 ole\u0301", "Cafe\u0301 Ole\u0301")]
+    [InlineData("soft\u00ADhyphen", "Soft\u00ADhyphen")]
+    [InlineData("élan’s end", "Élan’s End")]
+    [InlineData("d'aujourd’hui", "D'aujourd’hui")]
+    [InlineData("l'a\u093Ebc", "L'a\u093Ebc")]
+    [InlineData("a\U00010428b", "A\U00010428b")]
+    [InlineData("a\U000E0100b", "A\U000E0100b")]
+    [InlineData("\U00020000a b", "\U00020000a B")]
+    public void TransformToTitleCaseKeepsMarksInsideWords(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
 
     [Theory, UseCulture("tr-TR")]

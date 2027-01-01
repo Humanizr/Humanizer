@@ -53,7 +53,7 @@ class ContractedScaleWordsToNumberConverter(ContractedScaleWordsToNumberProfile 
             normalized = normalized[(profile.MinusWord.Length + 1)..].Trim();
         }
 
-        if (TryParseCardinal(normalized, out var value))
+        if (TryParseCardinalWithinRange(normalized, negative, out var value))
         {
             parsedValue = value;
             if (negative)
@@ -86,14 +86,28 @@ class ContractedScaleWordsToNumberConverter(ContractedScaleWordsToNumberProfile 
             @"\s+",
             " ");
 
+    bool TryParseCardinalWithinRange(string words, bool negative, out long value)
+    {
+        try
+        {
+            return TryParseCardinal(words, negative, out value);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            return false;
+        }
+    }
+
     /// <summary>
     /// Parses a normalized cardinal phrase that may contain contracted tens, teens, and scale
     /// tokens.
     /// </summary>
     /// <param name="words">A normalized phrase ready for token-by-token parsing.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string words, out long value)
+    bool TryParseCardinal(string words, bool negative, out long value)
     {
         if (profile.Cardinals.TryGetValue(words, out value))
         {
@@ -146,7 +160,10 @@ class ContractedScaleWordsToNumberConverter(ContractedScaleWordsToNumberProfile 
             }
         }
 
-        value = checked(total + current);
+        // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+        value = negative && unchecked(total + current) == long.MinValue
+            ? long.MinValue
+            : checked(total + current);
         return true;
     }
 }

@@ -11,8 +11,8 @@ example: illustrative
 
 Humanizer 4 includes its analyzers in the `Humanizer` package; no separate
 analyzer package is required. `HUMANIZER001` finds old Humanizer sub-namespace
-using directives and qualified names that must move to the root `Humanizer`
-namespace.
+using directives, including alias and `using static` directives, and qualified
+names that must move to the root `Humanizer` namespace.
 
 The diagnostic is enabled by default with severity `error`, so it can fail a
 local or CI build even when `TreatWarningsAsErrors` is false.

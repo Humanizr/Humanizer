@@ -437,9 +437,9 @@ public sealed partial class HumanizerSourceGenerator
 
             var builder = new StringBuilder();
             builder.AppendLine("#nullable enable");
-            builder.AppendLine("using System.Collections.Concurrent;");
             builder.AppendLine("using System.Collections.Generic;");
             builder.AppendLine("using System.Globalization;");
+            builder.AppendLine("using System.Runtime.CompilerServices;");
             builder.AppendLine();
             builder.AppendLine("namespace Humanizer;");
             builder.AppendLine();
@@ -450,57 +450,80 @@ public sealed partial class HumanizerSourceGenerator
             EmitOverrideDictionary(builder, "NegativeSignOverrides", negativeSignOverrides);
             EmitOverrideDictionary(builder, "GroupSeparatorOverrides", groupSeparatorOverrides);
 
-            builder.AppendLine("    static readonly ConcurrentDictionary<string, NumberFormatInfo> CachedNumberFormats = new(System.StringComparer.OrdinalIgnoreCase);");
+            builder.AppendLine("    static readonly ConditionalWeakTable<CultureInfo, NumberFormatInfo> ParsingNumberFormats = new();");
+            builder.AppendLine("    static readonly ConditionalWeakTable<CultureInfo, NumberFormatInfo> FormattingNumberFormats = new();");
             builder.AppendLine();
 
             EmitTryGetOverride(builder, "TryGetDecimalSeparator", "DecimalSeparatorOverrides");
             EmitTryGetOverride(builder, "TryGetNegativeSign", "NegativeSignOverrides");
             EmitTryGetOverride(builder, "TryGetGroupSeparator", "GroupSeparatorOverrides");
 
+            // Only read-only cultures are cached, per instance: a customized culture can share its name with another one.
             // Existing parse-path method: applies only decimal separator override
             builder.AppendLine("    internal static NumberFormatInfo GetCachedNumberFormat(CultureInfo culture, string decimalSeparator)");
             builder.AppendLine("    {");
-            builder.AppendLine("        return CachedNumberFormats.GetOrAdd(culture.Name, _ =>");
+            builder.AppendLine("        return culture.IsReadOnly ? ParsingNumberFormats.GetValue(culture, Create) : Create(culture);");
+            builder.AppendLine();
+            builder.AppendLine("        NumberFormatInfo Create(CultureInfo source)");
             builder.AppendLine("        {");
-            builder.AppendLine("            var nfi = (NumberFormatInfo)culture.NumberFormat.Clone();");
+            builder.AppendLine("            var nfi = (NumberFormatInfo)source.NumberFormat.Clone();");
             builder.AppendLine("            nfi.NumberDecimalSeparator = decimalSeparator;");
             builder.AppendLine("            return nfi;");
-            builder.AppendLine("        });");
+            builder.AppendLine("        }");
             builder.AppendLine("    }");
             builder.AppendLine();
 
             // New formatting-path method: applies all overrides (decimal, negative sign, group separator)
             builder.AppendLine("    internal static NumberFormatInfo GetFormattingNumberFormat(CultureInfo culture)");
             builder.AppendLine("    {");
-            builder.AppendLine("        var hasDecimal = TryGetDecimalSeparator(culture, out var decSep);");
-            builder.AppendLine("        var hasNegative = TryGetNegativeSign(culture, out var negSign);");
-            builder.AppendLine("        var hasGroup = TryGetGroupSeparator(culture, out var grpSep);");
+            builder.AppendLine("        if (!GeneratedCultureResolver.TryResolve(culture.Name, out var resolution))");
+            builder.AppendLine("        {");
+            builder.AppendLine("            return culture.NumberFormat;");
+            builder.AppendLine("        }");
+            builder.AppendLine();
+            builder.AppendLine("        var owner = resolution.LocaleProfileOwner;");
+            builder.AppendLine("        var hasDecimal = DecimalSeparatorOverrides.TryGetValue(owner, out var decSep);");
+            builder.AppendLine("        var hasNegative = NegativeSignOverrides.TryGetValue(owner, out var negSign);");
+            builder.AppendLine("        var hasGroup = GroupSeparatorOverrides.TryGetValue(owner, out var grpSep);");
             builder.AppendLine();
             builder.AppendLine("        if (!hasDecimal && !hasNegative && !hasGroup)");
             builder.AppendLine("        {");
             builder.AppendLine("            return culture.NumberFormat;");
             builder.AppendLine("        }");
             builder.AppendLine();
-            builder.AppendLine("        return CachedNumberFormats.GetOrAdd(\"fmt:\" + culture.Name, _ =>");
+            builder.AppendLine("        if (!culture.IsReadOnly)");
             builder.AppendLine("        {");
-            builder.AppendLine("            var nfi = (NumberFormatInfo)culture.NumberFormat.Clone();");
-            builder.AppendLine("            if (hasDecimal)");
-            builder.AppendLine("            {");
-            builder.AppendLine("                nfi.NumberDecimalSeparator = decSep!;");
-            builder.AppendLine("            }");
+            builder.AppendLine("            return CreateFormattingNumberFormat(culture, decSep, negSign, grpSep);");
+            builder.AppendLine("        }");
             builder.AppendLine();
-            builder.AppendLine("            if (hasNegative)");
-            builder.AppendLine("            {");
-            builder.AppendLine("                nfi.NegativeSign = negSign!;");
-            builder.AppendLine("            }");
+            builder.AppendLine("        return FormattingNumberFormats.TryGetValue(culture, out var cached)");
+            builder.AppendLine("            ? cached");
+            builder.AppendLine("            : CacheFormattingNumberFormat(culture, decSep, negSign, grpSep);");
+            builder.AppendLine("    }");
             builder.AppendLine();
-            builder.AppendLine("            if (hasGroup)");
-            builder.AppendLine("            {");
-            builder.AppendLine("                nfi.NumberGroupSeparator = grpSep!;");
-            builder.AppendLine("            }");
+            builder.AppendLine("    // Separate method: the lambda allocates a closure, so only a cache miss pays for it.");
+            builder.AppendLine("    static NumberFormatInfo CacheFormattingNumberFormat(CultureInfo culture, string? decSep, string? negSign, string? grpSep) =>");
+            builder.AppendLine("        FormattingNumberFormats.GetValue(culture, source => CreateFormattingNumberFormat(source, decSep, negSign, grpSep));");
             builder.AppendLine();
-            builder.AppendLine("            return nfi;");
-            builder.AppendLine("        });");
+            builder.AppendLine("    static NumberFormatInfo CreateFormattingNumberFormat(CultureInfo source, string? decSep, string? negSign, string? grpSep)");
+            builder.AppendLine("    {");
+            builder.AppendLine("        var nfi = (NumberFormatInfo)source.NumberFormat.Clone();");
+            builder.AppendLine("        if (decSep is not null)");
+            builder.AppendLine("        {");
+            builder.AppendLine("            nfi.NumberDecimalSeparator = decSep;");
+            builder.AppendLine("        }");
+            builder.AppendLine();
+            builder.AppendLine("        if (negSign is not null)");
+            builder.AppendLine("        {");
+            builder.AppendLine("            nfi.NegativeSign = negSign;");
+            builder.AppendLine("        }");
+            builder.AppendLine();
+            builder.AppendLine("        if (grpSep is not null)");
+            builder.AppendLine("        {");
+            builder.AppendLine("            nfi.NumberGroupSeparator = grpSep;");
+            builder.AppendLine("        }");
+            builder.AppendLine();
+            builder.AppendLine("        return nfi;");
             builder.AppendLine("    }");
             builder.AppendLine();
 

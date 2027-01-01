@@ -11,6 +11,13 @@ public static class ModuleInitializer
         Configurator.Formatters.Register("en-150", new LegacyFormatter());
         Configurator.Formatters.Register("en-001", new CapturingFractionalFormatter());
         Configurator.Formatters.Register("en-MY", new DerivedLegacyFormatter());
+        Configurator.Formatters.Register("en-BZ", new DataUnitCountFormatter());
+    }
+
+    sealed class DataUnitCountFormatter() : DefaultFormatter("en")
+    {
+        public override string DataUnitHumanize(DataUnit dataUnit, double count, bool toSymbol = true) =>
+            count.ToString(CultureInfo.InvariantCulture);
     }
 
     sealed class LegacyFormatter : IFormatter

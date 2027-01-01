@@ -39,6 +39,11 @@ class FixedNumberOfWordsTruncator : ITruncator
             return value;
         }
 
+        if (length == 0)
+        {
+            return truncationString ?? string.Empty;
+        }
+
         return truncateFrom == TruncateFrom.Left
             ? TruncateFromLeft(value, length, truncationString)
             : TruncateFromRight(value, length, truncationString);

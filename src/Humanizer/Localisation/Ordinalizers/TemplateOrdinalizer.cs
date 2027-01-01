@@ -55,21 +55,15 @@ class TemplateOrdinalizer(TemplateOrdinalizer.Options options) : DefaultOrdinali
             return pattern.Prefix + numberString + exactSuffix;
         }
 
-        var lastDigit = (int)(GetAbsoluteValue(number) % 10);
-        if (pattern.LastDigitSuffixes.TryGetValue(lastDigit, out var lastDigitSuffix))
-        {
-            return pattern.Prefix + numberString + lastDigitSuffix;
-        }
-
-        return pattern.Prefix + numberString + pattern.DefaultSuffix;
+        return Format(GetAbsoluteValue(number), numberString, gender);
     }
 
     string Format(ulong number, string numberString, GrammaticalGender gender)
     {
         var pattern = GetPattern(gender);
-        var lastDigit = (int)(number % 10);
         return pattern.Prefix + numberString +
-               (pattern.LastDigitSuffixes.TryGetValue(lastDigit, out var suffix)
+               (pattern.LastTwoDigitSuffixes?.TryGetValue((int)(number % 100), out var suffix) == true ||
+                pattern.LastDigitSuffixes.TryGetValue((int)(number % 10), out suffix)
                    ? suffix
                    : pattern.DefaultSuffix);
     }
@@ -90,18 +84,21 @@ class TemplateOrdinalizer(TemplateOrdinalizer.Options options) : DefaultOrdinali
     /// <param name="ExactReplacements">Exact-number replacements that bypass the input text.</param>
     /// <param name="ExactSuffixes">Exact-number suffixes that append after the input text.</param>
     /// <param name="LastDigitSuffixes">Suffixes keyed by the absolute last digit.</param>
+    /// <param name="LastTwoDigitSuffixes">Suffixes keyed by the absolute last two digits, checked before <paramref name="LastDigitSuffixes"/>.</param>
     public readonly record struct Pattern(
         string Prefix,
         string DefaultSuffix,
         FrozenDictionary<int, string> ExactReplacements,
         FrozenDictionary<int, string> ExactSuffixes,
-        FrozenDictionary<int, string> LastDigitSuffixes)
+        FrozenDictionary<int, string> LastDigitSuffixes,
+        FrozenDictionary<int, string>? LastTwoDigitSuffixes = null)
     {
         public string Prefix { get; } = Prefix;
         public string DefaultSuffix { get; } = DefaultSuffix;
         public FrozenDictionary<int, string> ExactReplacements { get; } = ExactReplacements;
         public FrozenDictionary<int, string> ExactSuffixes { get; } = ExactSuffixes;
         public FrozenDictionary<int, string> LastDigitSuffixes { get; } = LastDigitSuffixes;
+        public FrozenDictionary<int, string>? LastTwoDigitSuffixes { get; } = LastTwoDigitSuffixes;
     }
 
     /// <summary>

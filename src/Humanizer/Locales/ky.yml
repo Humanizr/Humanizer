@@ -686,7 +686,7 @@ surfaces:
     duration:
       zero: 'убакыт айырмасы жок'
       age:
-        template: '{value} жашта'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 миллисекунд'

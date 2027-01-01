@@ -20,6 +20,15 @@ static partial class LocalizedInflectionCatalog
         return false;
     }
 
+    public static bool TrySelectCategory(
+        CultureInfo culture,
+        double quantity,
+        out CardinalPluralCategory category)
+    {
+        category = CardinalPluralCategory.Other;
+        return TryResolveRule(culture, out var rule) && CardinalPluralRules.TrySelect(rule, quantity, out category);
+    }
+
     internal static InflectionResult Inflect(
         string input,
         CultureInfo culture,

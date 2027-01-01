@@ -783,102 +783,86 @@ surfaces:
       never: 'कधीच नाही'
       past:
         millisecond:
-          single: 'एक मिलिसेकंद पूर्वी'
+          single: 'एका मिलिसेकंदापूर्वी'
           multiple:
             forms:
-              default: 'मिलिसेकंद'
-            afterCount: 'पूर्वी'
+              default: 'मिलिसेकंदांपूर्वी'
         second:
-          single: 'एक सेकंद पूर्वी'
+          single: 'एका सेकंदापूर्वी'
           multiple:
             forms:
-              default: 'सेकंद'
-            afterCount: 'पूर्वी'
+              default: 'सेकंदांपूर्वी'
         minute:
-          single: 'एक मिनिट पूर्वी'
+          single: 'एका मिनिटापूर्वी'
           multiple:
             forms:
-              default: 'मिनिटे'
-            afterCount: 'पूर्वी'
+              default: 'मिनिटांपूर्वी'
         hour:
-          single: 'एक तास पूर्वी'
+          single: 'एका तासापूर्वी'
           multiple:
             forms:
-              default: 'तास'
-            afterCount: 'पूर्वी'
+              default: 'तासांपूर्वी'
         day:
           single: 'काल'
           multiple:
             forms:
-              default: 'दिवस'
-            afterCount: 'पूर्वी'
+              default: 'दिवसांपूर्वी'
         week:
-          single: 'एक आठवडा पूर्वी'
+          single: 'एका आठवड्यापूर्वी'
           multiple:
             forms:
-              default: 'आठवडे'
-            afterCount: 'पूर्वी'
+              default: 'आठवड्यांपूर्वी'
         month:
-          single: 'एक महिना पूर्वी'
+          single: 'एका महिन्यापूर्वी'
           multiple:
             forms:
-              default: 'महिने'
-            afterCount: 'पूर्वी'
+              default: 'महिन्यांपूर्वी'
         year:
-          single: 'एक वर्ष पूर्वी'
+          single: 'एका वर्षापूर्वी'
           multiple:
             forms:
-              default: 'वर्षे'
-            afterCount: 'पूर्वी'
+              default: 'वर्षांपूर्वी'
       future:
         millisecond:
           single: 'एका मिलिसेकंदात'
           multiple:
             forms:
-              default: 'मिलिसेकंद'
-            afterCount: 'नंतर'
+              default: 'मिलिसेकंदांनंतर'
         second:
           single: 'एका सेकंदात'
           multiple:
             forms:
-              default: 'सेकंद'
-            afterCount: 'नंतर'
+              default: 'सेकंदांनंतर'
         minute:
           single: 'एका मिनिटात'
           multiple:
             forms:
-              default: 'मिनिटे'
-            afterCount: 'नंतर'
+              default: 'मिनिटांनंतर'
         hour:
           single: 'एका तासात'
           multiple:
             forms:
-              default: 'तास'
-            afterCount: 'नंतर'
+              default: 'तासांनंतर'
         day:
           single: 'उद्या'
           multiple:
             forms:
-              default: 'दिवस'
-            afterCount: 'नंतर'
+              default: 'दिवसांनंतर'
         week:
           single: 'एका आठवड्यात'
           multiple:
             forms:
-              default: 'आठवडे'
-            afterCount: 'नंतर'
+              default: 'आठवड्यांनंतर'
         month:
           single: 'एका महिन्यात'
           multiple:
             forms:
-              default: 'महिने'
-            afterCount: 'नंतर'
+              default: 'महिन्यांनंतर'
         year:
           single: 'एका वर्षात'
           multiple:
             forms:
-              default: 'वर्षे'
-            afterCount: 'नंतर'
+              default: 'वर्षांनंतर'
     duration:
       zero: 'आत्ता'
       age:

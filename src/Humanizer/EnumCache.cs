@@ -7,35 +7,21 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
 {
     [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)]
     static readonly Type TypeOfT = typeof(T);
-    static class DefaultInfo
-    {
-        public static readonly (
-            T Zero,
-            FrozenDictionary<T, (string Text, bool IsMetadata)> Humanized,
-            FrozenDictionary<string, T> Dehumanized,
-            FrozenSet<T> Values,
-            bool IsBitFieldEnum) Value = CreateInfo();
-    }
+    static readonly T Zero = (T)Convert.ChangeType(Enum.ToObject(TypeOfT, 0), TypeOfT);
+    static readonly T[] Values = Enum.GetValues<T>().Distinct().ToArray();
+    static readonly bool IsBitFieldEnum = TypeOfT.IsDefined(typeof(FlagsAttribute), false);
 
-    static class ExplicitInfo
-    {
-        public static readonly (
-            T Zero,
-            FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)> Sources,
-            FrozenSet<T> Values,
-            bool IsBitFieldEnum) Value = CreateExplicitInfo();
-    }
-
-    private static (
-        T Zero,
+    // Metadata can be localized and the casing of member names depends on the culture.
+    static readonly CultureCache<(
         FrozenDictionary<T, (string Text, bool IsMetadata)> Humanized,
-        FrozenDictionary<string, T> Dehumanized,
-        FrozenSet<T> Values,
-        bool IsBitFieldEnum) CreateInfo()
+        FrozenDictionary<string, T> Dehumanized)> DefaultText = new(CreateDefaultText);
+
+    static readonly CultureCache<FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)>> ExplicitSources = new(CreateExplicitSources);
+
+    static (FrozenDictionary<T, (string Text, bool IsMetadata)> Humanized, FrozenDictionary<string, T> Dehumanized) CreateDefaultText()
     {
         var valuesArray = Enum.GetValues<T>();
         var namesArray = Enum.GetNames<T>();
-        var zero = (T)Convert.ChangeType(Enum.ToObject(TypeOfT, 0), TypeOfT);
         var count = valuesArray.Length;
         var humanized = new Dictionary<T, (string Text, bool IsMetadata)>(count);
         var dehumanized = new Dictionary<string, T>(count * 6, StringComparer.OrdinalIgnoreCase);
@@ -51,32 +37,11 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
             dehumanized[description.Text] = value;
         }
 
-        var isBitFieldEnum = TypeOfT.IsDefined(typeof(FlagsAttribute), false);
-        return (
-            zero,
-            humanized.ToFrozenDictionary(),
-            dehumanized.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase),
-            valuesArray.ToFrozenSet(),
-            isBitFieldEnum);
+        return (humanized.ToFrozenDictionary(), dehumanized.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase));
     }
 
-    static (
-        T Zero,
-        FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)> Sources,
-        FrozenSet<T> Values,
-        bool IsBitFieldEnum) CreateExplicitInfo()
-    {
-        var valuesArray = Enum.GetValues<T>();
-        var zero = (T)Convert.ChangeType(Enum.ToObject(TypeOfT, 0), TypeOfT);
-        var sources = new Dictionary<T, (string EnumName, DisplayAttribute? Display)>(valuesArray.Length);
-        foreach (var value in valuesArray)
-        {
-            sources[value] = GetSources(value);
-        }
-
-        var isBitFieldEnum = TypeOfT.IsDefined(typeof(FlagsAttribute), false);
-        return (zero, sources.ToFrozenDictionary(), valuesArray.ToFrozenSet(), isBitFieldEnum);
-    }
+    static FrozenDictionary<T, (string EnumName, DisplayAttribute? Display)> CreateExplicitSources() =>
+        Values.ToFrozenDictionary(value => value, GetSources);
 
     static void AddAliases(Dictionary<string, T> dehumanized, string caseName, T value)
     {
@@ -101,19 +66,22 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         }
     }
 
-    public static (T Zero, FrozenSet<T> Values) GetInfo(EnumHumanizeSource source) =>
-        source == EnumHumanizeSource.Default
-            ? (DefaultInfo.Value.Zero, DefaultInfo.Value.Values)
-            : (ExplicitInfo.Value.Zero, ExplicitInfo.Value.Values);
+    public static (T Zero, T[] Values) GetInfo() =>
+        (Zero, Values);
 
     public static (string Text, bool IsMetadata) GetHumanized(T input, EnumHumanizeSource source)
     {
         if (source == EnumHumanizeSource.Default)
         {
-            return DefaultInfo.Value.Humanized[input];
+            return DefaultText.Value.Humanized.TryGetValue(input, out var text) ? text : (input.ToString(), false);
         }
 
-        var (enumName, display) = ExplicitInfo.Value.Sources[input];
+        if (!ExplicitSources.Value.TryGetValue(input, out var sources))
+        {
+            return (input.ToString(), false);
+        }
+
+        var (enumName, display) = sources;
         var metadata = source switch
         {
             EnumHumanizeSource.EnumName => null,
@@ -127,20 +95,10 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
     }
 
     public static FrozenDictionary<string, T> GetDehumanized() =>
-        DefaultInfo.Value.Dehumanized;
+        DefaultText.Value.Dehumanized;
 
-    public static bool TreatAsFlags(T input, EnumHumanizeSource source)
-    {
-        var isBitFieldEnum = source == EnumHumanizeSource.Default
-            ? DefaultInfo.Value.IsBitFieldEnum
-            : ExplicitInfo.Value.IsBitFieldEnum;
-        if (!isBitFieldEnum)
-        {
-            return false;
-        }
-
-        return !Enum.IsDefined(input);
-    }
+    public static bool TreatAsFlags(T input) =>
+        IsBitFieldEnum && !Enum.IsDefined(input);
 
     static (string Text, bool IsMetadata) GetDescription(T input)
     {

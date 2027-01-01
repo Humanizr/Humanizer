@@ -40,6 +40,7 @@ public sealed partial class HumanizerSourceGenerator
                 "conjunction" => StringConstructor("DefaultCollectionFormatter", argument),
                 "clitic" => StringConstructor("CliticCollectionFormatter", argument),
                 "delimited" => StringConstructor("DelimitedCollectionFormatter", argument),
+                "spanish" => StringConstructor("SpanishCollectionFormatter", argument),
                 _ => null
             };
 
@@ -1045,7 +1046,9 @@ public sealed partial class HumanizerSourceGenerator
             RequiredStringValue("plural"),
             RequiredEnumValue("countVariant", "SegmentedScaleVariant"),
             RequiredEnumValue("singularRemainderVariant", "SegmentedScaleVariant"),
-            RequiredEnumValue("pluralRemainderVariant", "SegmentedScaleVariant"));
+            RequiredEnumValue("pluralRemainderVariant", "SegmentedScaleVariant"),
+            OptionalStringValueOrFallback("singularFeminine", "singular"),
+            OptionalStringValueOrFallback("singularMasculine", "singular"));
 
     static string CreateLinkedVigesimalScaleArrayExpression(JsonElement arrayElement)
         => CreateTypedConstructorArrayExpression(
@@ -1058,7 +1061,8 @@ public sealed partial class HumanizerSourceGenerator
             OptionalStringValueOrFallback("nameWithRemainder", "name"),
             OptionalStringValue("countJoiner", " "),
             static element => CreateFrozenDictionaryOrEmpty(element, "countOverrides"),
-            static element => CreateFrozenDictionaryOrEmpty(element, "countOverridesWithRemainder"));
+            static element => CreateFrozenDictionaryOrEmpty(element, "countOverridesWithRemainder"),
+            OptionalBooleanValue("countFirst"));
 
     static string CreateFrozenDictionaryOrEmpty(JsonElement element, string propertyName)
     {

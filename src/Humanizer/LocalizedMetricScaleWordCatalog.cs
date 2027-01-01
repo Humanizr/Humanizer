@@ -35,12 +35,15 @@ static class MetricScaleWordForms
         string singular,
         string plural,
         string? two,
-        string? few) =>
+        string? few,
+        string? many = null,
+        string? other = null) =>
         category switch
         {
             CardinalPluralCategory.One => singular,
             CardinalPluralCategory.Two => two ?? few ?? plural,
             CardinalPluralCategory.Few => few ?? plural,
-            _ => plural
+            CardinalPluralCategory.Many => many ?? plural,
+            _ => other ?? plural
         };
 }

@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Humanizer.Tests.Localisation;
 
 public class EnumHumanizeTests
 {
@@ -63,11 +64,25 @@ public class EnumHumanizeTests
     [RequiresUnreferencedCode("The native code for the target enumeration might not be available at runtime.")]
     public void RuntimeEnumHumanizationPreservesInnerExceptionStack()
     {
-        Enum value = (EnumUnderTest)int.MaxValue;
+        Enum value = EnumUnderTest.MemberWithoutDescriptionAttribute;
 
-        var exception = Assert.Throws<KeyNotFoundException>(() => value.Humanize());
+        var exception = Assert.Throws<ArgumentOutOfRangeException>(() => value.Humanize((LetterCasing)42));
 
         Assert.Contains("Humanize[T]", exception.StackTrace);
+    }
+
+    [Theory]
+    [UseCulture("en-US")]
+    [InlineData(int.MaxValue, "2147483647")]
+    [InlineData(-1, "-1")]
+    public void UndefinedValueIsHumanizedAsItsNumber(int number, string expected)
+    {
+        var value = (EnumUnderTest)number;
+
+        Assert.Equal(expected, value.Humanize());
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title));
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title, EnumHumanizeSource.EnumName));
+        Assert.Equal(expected, value.Humanize(LetterCasing.Title, EnumHumanizeSource.DisplayName));
     }
 
     [Fact]
@@ -440,6 +455,53 @@ public class EnumHumanizeTests
     {
         [System.ComponentModel.DataAnnotations.Display(ShortName = "Display short name")]
         RawEnumName
+    }
+
+    [Fact]
+    public void LocalizedMetadataFollowsTheCurrentCulture()
+    {
+        using (new CultureSwap(new("en")))
+        {
+            Assert.Equal("Shipped", EnumCultureUnderTest.LocalizedMember.Humanize());
+            Assert.Equal(EnumCultureUnderTest.LocalizedMember, "Shipped".DehumanizeTo<EnumCultureUnderTest>());
+        }
+
+        using (new CultureSwap(new("de")))
+        {
+            Assert.Equal("Versandt", EnumCultureUnderTest.LocalizedMember.Humanize());
+            Assert.Equal(EnumCultureUnderTest.LocalizedMember, "Versandt".DehumanizeTo<EnumCultureUnderTest>());
+        }
+    }
+
+    [Theory]
+    [InlineData(EnumHumanizeSource.Default)]
+    [InlineData(EnumHumanizeSource.EnumName)]
+    public void MemberNameCasingFollowsTheCurrentCulture(EnumHumanizeSource source)
+    {
+        using (new CultureSwap(new("tr-TR")))
+        {
+            Assert.Equal("Import ıtem", EnumCultureUnderTest.ImportItem.Humanize(LetterCasing.Sentence, source));
+        }
+
+        using (new CultureSwap(new("en")))
+        {
+            Assert.Equal("Import item", EnumCultureUnderTest.ImportItem.Humanize(LetterCasing.Sentence, source));
+        }
+    }
+
+    enum EnumCultureUnderTest
+    {
+        [System.ComponentModel.DataAnnotations.Display(
+            Description = nameof(EnumCultureResources.Shipped),
+            ResourceType = typeof(EnumCultureResources))]
+        LocalizedMember,
+        ImportItem
+    }
+
+    public static class EnumCultureResources
+    {
+        public static string Shipped =>
+            CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "Versandt" : "Shipped";
     }
 
     enum EnumCustomAliasUnderTest

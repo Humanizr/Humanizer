@@ -63,6 +63,7 @@ Supported mapping engines:
 - `engine: 'clitic'`
 - `engine: 'conjunction'`
 - `engine: 'delimited'`
+- `engine: 'spanish'`
 
 Fields:
 
@@ -116,6 +117,7 @@ Fields:
 - `exactTimeSpanForms`
 - `resourceKeySuffixes`
 - `timeUnitGenders`
+- `timeUnitWordForm`
 - `prepositionMode`
 - `dataUnitDetector`
 - `dataUnitSuffixes`
@@ -130,6 +132,7 @@ Notes:
 - `exactTimeSpanForms` maps exact time-span counts to a specific grammatical form for selected units.
 - `resourceKeySuffixes` supplies suffix fragments appended during resource-key construction.
 - `timeUnitGenders` carries grammatical gender metadata for time-unit resources.
+- `timeUnitWordForm` selects the `WordForm` of the number before a unit that has a gender (e.g., `abbreviation` for Spanish "veintiún días"). The default is `normal`.
 - `prepositionMode` selects locale-specific preposition handling.
 - `dataUnitDetector` selects file-size/data-size plural behavior.
 - `dataUnitSuffixes` supplies unit-specific suffix overrides for data units.
@@ -496,10 +499,13 @@ These are the non-lexical option values that currently appear in checked-in loca
 
 `resourceKeyDetector`
 
+- `arabic-cardinal`
 - `arabic-like`
 - `between2-and4-paucal`
 - `lithuanian`
+- `maltese`
 - `russian`
+- `singular-ending-in-one`
 - `slovenian`
 - `south-slavic`
 
@@ -508,7 +514,9 @@ These are the non-lexical option values that currently appear in checked-in loca
 - `arabic-like`
 - `between2-and4-paucal`
 - `lithuanian`
+- `maltese`
 - `russian`
+- `singular-ending-in-one`
 - `singular-plural`
 - `slovenian`
 - `south-slavic`
@@ -528,6 +536,7 @@ These are the non-lexical option values that currently appear in checked-in loca
 
 `secondaryPlaceholderMode`
 
+- `filipino-linker`
 - `luxembourgish-eifeler-n`
 
 ### Ordinalizer Strategy Values
@@ -718,6 +727,7 @@ Fields:
 Notes:
 
 - The gendered template fields are numeric-string templates.
+- Each gendered block may set `lastTwoDigitSuffixes`, which is checked before `lastDigitSuffixes` (e.g., Catalan 11 through 14).
 - `negativeNumberMode` supports `None` and `AbsoluteInvariant`.
 - For compatibility, `minValueAsPlainNumber` emits `0` only when the input is
   exactly `Int32.MinValue`; other negative values, including `Int64.MinValue`,
@@ -813,6 +823,7 @@ Fields:
 - `exactTimeSpanForms`
 - `resourceKeySuffixes`
 - `timeUnitGenders`
+- `timeUnitWordForm`
 - `prepositionMode`
 - `dataUnitDetector`
 - `dataUnitSuffixes`
@@ -847,6 +858,8 @@ Explicit templates for each 5-minute increment. Templates use placeholders `{hou
 
 - `min0` through `min55`: templates for minutes 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55
 - `defaultTemplate`: catch-all fallback for non-bucketed minutes
+- `hourOneMin0`: optional replacement for `min0` at hour one, for locales whose number word or noun changes there (e.g., German "ein Uhr")
+- `hourOneDefaultTemplate`: optional replacement for `defaultTemplate` at hour one
 
 **Range-based default templates** (fill gaps between 5-minute bucket positions):
 
@@ -902,6 +915,7 @@ The `{dayPeriod}` placeholder allows inline day-period placement within bucket t
 **Paucal control:**
 
 - `paucalLowOnly`: boolean (default `false`) — restricts paucal suffixes to low values only
+- `paucalThroughNine`: boolean (default `false`) — uses the paucal suffixes for units 2-9, excluding teens (Lithuanian)
 
 **Eifeler Rule support** (Luxembourgish morphology):
 

@@ -51,6 +51,15 @@ public class HeadingTests
     [InlineData(348.8, "N")]
     [InlineData(360, "N")]
     [InlineData(720, "N")]
+    [InlineData(-11.2, "N")]
+    [InlineData(-11.3, "NNW")]
+    [InlineData(-22.5, "NNW")]
+    [InlineData(-45, "NW")]
+    [InlineData(-90, "W")]
+    [InlineData(-180, "S")]
+    [InlineData(-270, "E")]
+    [InlineData(-360, "N")]
+    [InlineData(-450, "W")]
     [Theory]
     public void ToHeadingAbbreviated(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading());
@@ -96,6 +105,20 @@ public class HeadingTests
     [Theory]
     public void FromShortHeading(string heading, double expected) =>
         Assert.Equal(expected, heading.FromAbbreviatedHeading());
+
+    [Theory]
+    [InlineData("en-US", "de")]
+    [InlineData("de", "fr")]
+    public void ShortHeadingRoundTripsWhenTheCulturesDiffer(string culture, string uiCulture)
+    {
+        CultureInfo.CurrentCulture = new(culture);
+        CultureInfo.CurrentUICulture = new(uiCulture);
+
+        for (var heading = 0d; heading < 360; heading += 22.5)
+        {
+            Assert.Equal(heading, heading.ToHeading().FromAbbreviatedHeading());
+        }
+    }
 
     [InlineData(0, '↑')]
     [InlineData(11.2, '↑')]
@@ -147,6 +170,14 @@ public class HeadingTests
     [InlineData(348.8, '↑')]
     [InlineData(360, '↑')]
     [InlineData(720, '↑')]
+    [InlineData(-22.4, '↑')]
+    [InlineData(-22.6, '↖')]
+    [InlineData(-45, '↖')]
+    [InlineData(-90, '←')]
+    [InlineData(-180, '↓')]
+    [InlineData(-270, '→')]
+    [InlineData(-360, '↑')]
+    [InlineData(-450, '←')]
     [Theory]
     public void ToHeadingArrow(double heading, char expected) =>
         Assert.Equal(expected, heading.ToHeadingArrow());

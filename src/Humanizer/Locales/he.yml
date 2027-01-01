@@ -32,6 +32,15 @@ surfaces:
       dual: '_Dual'
       plural: '_Plural'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'masculine'
+      month: 'masculine'
+      year: 'feminine'
 
   phrases:
     relativeDate:
@@ -281,10 +290,12 @@ surfaces:
       kilobyte:
         forms:
           default: 'קילובייטים'
+          singular: 'קילובייט'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'מגהבייטים'
+          singular: 'מגהבייט'
         symbol: 'MB'
       gigabyte:
         forms:
@@ -294,6 +305,7 @@ surfaces:
       terabyte:
         forms:
           default: 'טרהבייטים'
+          singular: 'טרהבייט'
         symbol: 'TB'
       decimalKilobyte:
         forms:
@@ -521,6 +533,7 @@ surfaces:
   clock:
     engine: 'phrase-clock'
     hourMode: 'h12'
+    hourGender: 'feminine'
     hourOneWord: 'אחת'
     min0: '{hour}'
     min5: '{hour} ו{minutes}'

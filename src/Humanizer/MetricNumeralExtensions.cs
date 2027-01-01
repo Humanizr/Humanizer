@@ -287,8 +287,14 @@ public static class MetricNumeralExtensions
     {
         ArgumentNullException.ThrowIfNull(input);
 
-        input = input.Trim();
-        input = ReplaceNameBySymbol(input);
+        input = ReplaceNameBySymbol(input.Trim());
+
+        // The micro prefix is often typed as the micro sign (U+00B5) instead of the Greek letter mu (U+03BC).
+        if (input.Length > 0 && input[^1] == '\u00B5')
+        {
+            input = input[..^1] + '\u03BC';
+        }
+
         if (input.Length == 0 || input.IsInvalidMetricNumeral())
         {
             throw new ArgumentException("Empty or invalid Metric string.", nameof(input));
@@ -306,7 +312,7 @@ public static class MetricNumeralExtensions
     static double BuildNumber(string input, char last) =>
         char.IsLetter(last)
             ? BuildMetricNumber(input, last)
-            : double.Parse(input);
+            : double.Parse(input, LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture));
 
     /// <summary>
     /// Build a number from a metric representation
@@ -316,7 +322,7 @@ public static class MetricNumeralExtensions
     /// <returns>A number build from a Metric representation</returns>
     static double BuildMetricNumber(string input, char last)
     {
-        var number = double.Parse(input[..^1]);
+        var number = double.Parse(input[..^1], LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture));
         var indexInPositive = Symbols[0].IndexOf(last);
         if (indexInPositive >= 0)
         {
@@ -550,6 +556,7 @@ public static class MetricNumeralExtensions
     /// <returns>A number in a Metric representation</returns>
     static string BuildMetricRepresentation(double input, int exponent, MetricNumeralFormats? formats, int? decimals)
     {
+        exponent = Math.Max(exponent, -Symbols[1].Count);
         var number = input * Math.Pow(1000, -exponent);
         if (decimals.HasValue)
         {
@@ -650,7 +657,11 @@ public static class MetricNumeralExtensions
         var index = input.Length - 1;
         var last = input[index];
         var isSymbol = UnitPrefixes.ContainsKey(last);
-        return !double.TryParse(isSymbol ? input[..index] : input, out _);
+        return !double.TryParse(
+            isSymbol ? input[..index] : input,
+            NumberStyles.Float | NumberStyles.AllowThousands,
+            LocaleNumberFormattingOverrides.GetFormattingNumberFormat(CultureInfo.CurrentCulture),
+            out _);
     }
 
     struct UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)

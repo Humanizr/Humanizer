@@ -25,4 +25,13 @@ public class StringDehumanizeTests
     [InlineData("Item 1", "Item1")]
     public void CanDehumanizeIntoAPascalCaseWord(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Dehumanize());
+
+    [Theory]
+    [UseCulture("tr-TR")]
+    [InlineData("Item id", "ItemId")]
+    [InlineData("some title item", "SomeTitleItem")]
+    [InlineData("ItemId", "ItemId")]
+    [InlineData("ité IDÉ", "ItéIDÉ")]
+    public void CasingDoesNotDependOnTheCurrentCulture(string input, string expectedResult) =>
+        Assert.Equal(expectedResult, input.Dehumanize());
 }

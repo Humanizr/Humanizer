@@ -147,6 +147,7 @@ public sealed partial class HumanizerSourceGenerator
             var secondaryPlaceholderMode = GetGrammarScalar(profile.Grammar, "secondaryPlaceholderMode") ?? GetOptionalString(profile.Root, "secondaryPlaceholderMode");
             var fallbackTransform = GetOptionalString(profile.Root, "dataUnitFallbackTransform");
             var caseTimeSpanDetector = GetGrammarScalar(profile.Grammar, "casePluralRule");
+            var timeUnitWordForm = GetGrammarScalar(profile.Grammar, "timeUnitWordForm");
 
             return "new FormatterProfile(" +
                    CreateFormatterNumberDetectorExpression(phraseDetector) + ", " +
@@ -159,6 +160,7 @@ public sealed partial class HumanizerSourceGenerator
                    CreateFormatterSecondaryPlaceholderModeExpression(secondaryPlaceholderMode) + ", " +
                    CreateTimeUnitGenderMapExpression(profile) + ", " +
                    CreateFormatterNumberDetectorExpression(caseTimeSpanDetector) +
+                   (timeUnitWordForm is null ? string.Empty : ", WordForm." + ToEnumMemberName(timeUnitWordForm)) +
                    ")";
         }
 

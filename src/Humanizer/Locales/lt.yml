@@ -39,7 +39,7 @@ surfaces:
                     singular: '{count} milisekundės'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundžių'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -53,7 +53,7 @@ surfaces:
                     singular: '{count} sekundės'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundžių'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -67,7 +67,7 @@ surfaces:
                     singular: '{count} minutės'
                     dual: '{count} minučių'
                     paucal: '{count} minučių'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -81,7 +81,7 @@ surfaces:
                     singular: '{count} valandos'
                     dual: '{count} valandų'
                     paucal: '{count} valandų'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -95,7 +95,7 @@ surfaces:
                     singular: '{count} dienos'
                     dual: '{count} dienų'
                     paucal: '{count} dienų'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -109,7 +109,7 @@ surfaces:
                     singular: '{count} savaitės'
                     dual: '{count} savaičių'
                     paucal: '{count} savaičių'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -123,7 +123,7 @@ surfaces:
                     singular: '{count} mėnesio'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesių'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -156,7 +156,7 @@ surfaces:
                     singular: '{count} milisekundei'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėms'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -170,7 +170,7 @@ surfaces:
                     singular: '{count} sekundei'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėms'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -184,7 +184,7 @@ surfaces:
                     singular: '{count} minutei'
                     dual: '{count} minučių'
                     paucal: '{count} minutėms'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -198,7 +198,7 @@ surfaces:
                     singular: '{count} valandai'
                     dual: '{count} valandų'
                     paucal: '{count} valandoms'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -212,7 +212,7 @@ surfaces:
                     singular: '{count} dienai'
                     dual: '{count} dienų'
                     paucal: '{count} dienoms'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -226,7 +226,7 @@ surfaces:
                     singular: '{count} savaitei'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėms'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -240,7 +240,7 @@ surfaces:
                     singular: '{count} mėnesiui'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiams'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -273,7 +273,7 @@ surfaces:
                     singular: '{count} milisekundę'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundes'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -287,7 +287,7 @@ surfaces:
                     singular: '{count} sekundę'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundes'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -301,7 +301,7 @@ surfaces:
                     singular: '{count} minutę'
                     dual: '{count} minučių'
                     paucal: '{count} minutes'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -315,7 +315,7 @@ surfaces:
                     singular: '{count} valandą'
                     dual: '{count} valandų'
                     paucal: '{count} valandas'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -329,7 +329,7 @@ surfaces:
                     singular: '{count} dieną'
                     dual: '{count} dienų'
                     paucal: '{count} dienas'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -343,7 +343,7 @@ surfaces:
                     singular: '{count} savaitę'
                     dual: '{count} savaičių'
                     paucal: '{count} savaites'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -357,7 +357,7 @@ surfaces:
                     singular: '{count} mėnesį'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesius'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -390,7 +390,7 @@ surfaces:
                     singular: '{count} milisekunde'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėmis'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -404,7 +404,7 @@ surfaces:
                     singular: '{count} sekunde'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėmis'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -418,7 +418,7 @@ surfaces:
                     singular: '{count} minute'
                     dual: '{count} minučių'
                     paucal: '{count} minutėms'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -432,7 +432,7 @@ surfaces:
                     singular: '{count} valanda'
                     dual: '{count} valandų'
                     paucal: '{count} valandomis'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -446,7 +446,7 @@ surfaces:
                     singular: '{count} diena'
                     dual: '{count} dienų'
                     paucal: '{count} dienomis'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -460,7 +460,7 @@ surfaces:
                     singular: '{count} savaite'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėmis'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -474,7 +474,7 @@ surfaces:
                     singular: '{count} mėnesiu'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiais'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -507,7 +507,7 @@ surfaces:
                     singular: '{count} milisekundėje'
                     dual: '{count} milisekundžių'
                     paucal: '{count} milisekundėse'
-                    plural: '{count} milisekundės'
+                    plural: '{count} milisekundžių'
               provenance:
                 - 'cldr48'
             second:
@@ -521,7 +521,7 @@ surfaces:
                     singular: '{count} sekundėje'
                     dual: '{count} sekundžių'
                     paucal: '{count} sekundėse'
-                    plural: '{count} sekundės'
+                    plural: '{count} sekundžių'
               provenance:
                 - 'cldr48'
             minute:
@@ -535,7 +535,7 @@ surfaces:
                     singular: '{count} minutėje'
                     dual: '{count} minučių'
                     paucal: '{count} minutėse'
-                    plural: '{count} minutės'
+                    plural: '{count} minučių'
               provenance:
                 - 'cldr48'
             hour:
@@ -549,7 +549,7 @@ surfaces:
                     singular: '{count} valandoje'
                     dual: '{count} valandų'
                     paucal: '{count} valandose'
-                    plural: '{count} valandos'
+                    plural: '{count} valandų'
               provenance:
                 - 'cldr48'
             day:
@@ -563,7 +563,7 @@ surfaces:
                     singular: '{count} dienoje'
                     dual: '{count} dienų'
                     paucal: '{count} dienose'
-                    plural: '{count} dienos'
+                    plural: '{count} dienų'
               provenance:
                 - 'cldr48'
             week:
@@ -577,7 +577,7 @@ surfaces:
                     singular: '{count} savaitėje'
                     dual: '{count} savaičių'
                     paucal: '{count} savaitėse'
-                    plural: '{count} savaitės'
+                    plural: '{count} savaičių'
               provenance:
                 - 'cldr48'
             month:
@@ -591,7 +591,7 @@ surfaces:
                     singular: '{count} mėnesyje'
                     dual: '{count} mėnesių'
                     paucal: '{count} mėnesiuose'
-                    plural: '{count} mėnesio'
+                    plural: '{count} mėnesių'
               provenance:
                 - 'cldr48'
             year:
@@ -620,6 +620,16 @@ surfaces:
     dataUnitFallbackTransform: 'trim-trailing-s'
     pluralRule: 'lithuanian'
     dataUnitPluralRule: 'lithuanian'
+    dataUnitNonIntegralForm: 'many'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:
@@ -631,6 +641,8 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundes'
+              singular: 'milisekundę'
+              plural: 'milisekundžių'
             beforeCount: 'prieš'
         second:
           single: 'prieš vieną sekundę'
@@ -680,6 +692,8 @@ surfaces:
           multiple:
             forms:
               default: 'savaites'
+              singular: 'savaitę'
+              plural: 'savaičių'
             beforeCount: 'prieš'
         month:
           single: 'prieš vieną mėnesį'
@@ -706,6 +720,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundžių'
+              singular: 'milisekundės'
             beforeCount: 'po'
         second:
           single: 'po vienos sekundės'
@@ -713,9 +728,9 @@ surfaces:
             forms:
               default: 'sekundžių'
               singular: 'sekundės'
-              dual: 'sekundės'
-              paucal: 'sekundės'
-              plural: 'sekundės'
+              dual: 'sekundžių'
+              paucal: 'sekundžių'
+              plural: 'sekundžių'
             beforeCount: 'po'
         minute:
           single: 'po minutės'
@@ -723,9 +738,9 @@ surfaces:
             forms:
               default: 'minučių'
               singular: 'minutės'
-              dual: 'minutės'
-              paucal: 'minutės'
-              plural: 'minutės'
+              dual: 'minučių'
+              paucal: 'minučių'
+              plural: 'minučių'
             beforeCount: 'po'
         hour:
           single: 'po valandos'
@@ -733,9 +748,9 @@ surfaces:
             forms:
               default: 'valandų'
               singular: 'valandos'
-              dual: 'valandos'
-              paucal: 'valandos'
-              plural: 'valandos'
+              dual: 'valandų'
+              paucal: 'valandų'
+              plural: 'valandų'
             beforeCount: 'po'
         day:
           single: 'rytoj'
@@ -743,9 +758,9 @@ surfaces:
             forms:
               default: 'dienų'
               singular: 'dienos'
-              dual: 'dienos'
-              paucal: 'dienos'
-              plural: 'dienos'
+              dual: 'dienų'
+              paucal: 'dienų'
+              plural: 'dienų'
             beforeCount: 'po'
           template:
             name: 'two'
@@ -755,6 +770,7 @@ surfaces:
           multiple:
             forms:
               default: 'savaičių'
+              singular: 'savaitės'
             beforeCount: 'po'
         month:
           single: 'po vieno mėnesio'
@@ -762,9 +778,9 @@ surfaces:
             forms:
               default: 'mėnesių'
               singular: 'mėnesio'
-              dual: 'mėnesio'
-              paucal: 'mėnesio'
-              plural: 'mėnesio'
+              dual: 'mėnesių'
+              paucal: 'mėnesių'
+              plural: 'mėnesių'
             beforeCount: 'po'
         year:
           single: 'po vienerių metų'
@@ -869,101 +885,119 @@ surfaces:
           default: 'bitai'
           singular: 'bitas'
           plural: 'bitų'
+          many: 'bito'
         symbol: 'b'
       byte:
         forms:
           default: 'baitai'
           singular: 'baitas'
           plural: 'baitų'
+          many: 'baito'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobaitai'
           singular: 'kilobaitas'
           plural: 'kilobaitų'
+          many: 'kilobaito'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabaitai'
           singular: 'megabaitas'
           plural: 'megabaitų'
+          many: 'megabaito'
         symbol: 'MB'
       gigabyte:
         forms:
-          default: 'gigabaitas'
+          default: 'gigabaitai'
+          singular: 'gigabaitas'
           plural: 'gigabaitų'
+          many: 'gigabaito'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabaitai'
           singular: 'terabaitas'
           plural: 'terabaitų'
+          many: 'terabaito'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobaitai'
           singular: 'kilobaitas'
           plural: 'kilobaitų'
+          many: 'kilobaito'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabaitai'
           singular: 'megabaitas'
           plural: 'megabaitų'
+          many: 'megabaito'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabaitai'
           singular: 'gigabaitas'
           plural: 'gigabaitų'
+          many: 'gigabaito'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabaitai'
           singular: 'terabaitas'
           plural: 'terabaitų'
+          many: 'terabaito'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabaitai'
           singular: 'petabaitas'
           plural: 'petabaitų'
+          many: 'petabaito'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'eksabaitai'
           singular: 'eksabaitas'
           plural: 'eksabaitų'
+          many: 'eksabaito'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibaitai'
           singular: 'kibibaitas'
           plural: 'kibibaitų'
+          many: 'kibibaito'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibaitai'
           singular: 'mebibaitas'
           plural: 'mebibaitų'
+          many: 'mebibaito'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibaitai'
           singular: 'gibibaitas'
           plural: 'gibibaitų'
+          many: 'gibibaito'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibaitai'
           singular: 'tebibaitas'
           plural: 'tebibaitų'
+          many: 'tebibaito'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibaitai'
           singular: 'pebibaitas'
           plural: 'pebibaitų'
+          many: 'pebibaito'
         symbol: 'PiB'
     timeUnits:
       millisecond:
@@ -1085,24 +1119,28 @@ surfaces:
           singular: 'kvintilijonas'
           paucal: 'kvintilijonai'
           plural: 'kvintilijonų'
+          many: 'kvintilijono'
         -
           value: 1000000000000000
           countGender: 'masculine'
           singular: 'kvadrilijonas'
           paucal: 'kvadrilijonai'
           plural: 'kvadrilijonų'
+          many: 'kvadrilijono'
         -
           value: 1000000000000
           countGender: 'masculine'
           singular: 'trilijonas'
           paucal: 'trilijonai'
           plural: 'trilijonų'
+          many: 'trilijono'
         -
           value: 1000000000
           countGender: 'masculine'
           singular: 'milijardas'
           paucal: 'milijardai'
           plural: 'milijardų'
+          many: 'milijardo'
           ordinalStem: 'milijard'
         -
           value: 1000000
@@ -1110,6 +1148,7 @@ surfaces:
           singular: 'milijonas'
           paucal: 'milijonai'
           plural: 'milijonų'
+          many: 'milijono'
           ordinalStem: 'milijon'
         -
           value: 1000
@@ -1117,6 +1156,7 @@ surfaces:
           singular: 'tūkstantis'
           paucal: 'tūkstančiai'
           plural: 'tūkstančių'
+          many: 'tūkstančio'
           ordinalStem: 'tūkstant'
 
     formatting:
@@ -1228,9 +1268,12 @@ surfaces:
     hourGender: 'feminine'
     minuteGender: 'feminine'
     hourSuffixSingular: 'valanda'
+    hourSuffixPaucal: 'valandos'
     hourSuffixPlural: 'valandų'
     minuteSuffixSingular: 'minutė'
-    minuteSuffixPlural: 'minutės'
+    minuteSuffixPaucal: 'minutės'
+    minuteSuffixPlural: 'minučių'
+    paucalThroughNine: true
     min0: '{hour}'
     defaultTemplate: '{hour} {minutes} {minuteSuffix}'
 

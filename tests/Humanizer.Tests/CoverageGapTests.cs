@@ -701,14 +701,14 @@ public class CoverageGapTests
         var fixedCharacters = new FixedNumberOfCharactersTruncator();
         Assert.Null(fixedCharacters.Truncate(null, 3, "..."));
         Assert.Equal("def", fixedCharacters.Truncate("abcdef", 3, "..........", TruncateFrom.Left));
-        Assert.Equal("abcde", fixedCharacters.Truncate("abcde", 2, ".."));
+        Assert.Equal("..", fixedCharacters.Truncate("abcde", 2, ".."));
 
         var fixedWords = new FixedNumberOfWordsTruncator();
         Assert.Null(fixedWords.Truncate(null, 1, "..."));
         Assert.Equal("one...", fixedWords.Truncate("one two", 1, "..."));
         Assert.Equal("...two", fixedWords.Truncate("one two", 1, "...", TruncateFrom.Left));
-        Assert.Equal("onetwo...", fixedWords.Truncate("onetwo", 0, "..."));
-        Assert.Equal("...onetwo", fixedWords.Truncate("onetwo", 0, "...", TruncateFrom.Left));
+        Assert.Equal("...", fixedWords.Truncate("onetwo", 0, "..."));
+        Assert.Equal("...", fixedWords.Truncate("onetwo", 0, "...", TruncateFrom.Left));
 
         var dynamicWords = new DynamicLengthAndPreserveWordsTruncator();
         Assert.Null(dynamicWords.Truncate(null, 1, "..."));
@@ -1951,6 +1951,14 @@ public class CoverageGapTests
             new LocalizedPhraseForms("units", Singular: "unit", Paucal: "units"),
             FormatterNumberForm.Paucal,
             FormatterNumberDetectorKind.SouthSlavic));
+        Assert.Equal("units", InvokePrivate<string>(
+            typeof(ProfiledFormatter),
+            null,
+            "ResolveProfiledPhraseForms",
+            [typeof(LocalizedPhraseForms), typeof(FormatterNumberForm), typeof(FormatterNumberDetectorKind)],
+            new LocalizedPhraseForms("units", Singular: "unit"),
+            FormatterNumberForm.Paucal,
+            FormatterNumberDetectorKind.SouthSlavic));
         Assert.Equal("dual", InvokePrivate<string>(
             typeof(ProfiledFormatter),
             null,
@@ -2821,10 +2829,12 @@ public class CoverageGapTests
             "one hundred",
             units,
             pluralUnits,
+            units,
             tens,
             hundreds,
             pluralHundreds,
-            [new(1000, "thousand", "thousands", SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Default)],
+            hundreds,
+            [new(1000, "thousand", "thousands", SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Pluralized, SegmentedScaleVariant.Default, "thousand", "thousand")],
             100,
             new Dictionary<int, string>
             {
@@ -3243,6 +3253,8 @@ public class CoverageGapTests
             CreateSouthSlavicHundreds(),
             "one-f",
             "two-f",
+            null,
+            null,
             string.Empty,
             " ",
             CreatePluralizedOrdinalUnits(),

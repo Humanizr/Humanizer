@@ -391,6 +391,7 @@ Render fields:
 - `ordinalSuffix`
 - `words` — dense cardinal words from zero through the highest lexicalized low number
 - `scales`
+- `feminineWords` (optional; feminine words keyed by number, used instead of `words` for the number itself or its last part)
 - `ordinalExceptions`
 
 Nested `scales` fields:
@@ -403,6 +404,7 @@ Nested `scales` fields:
 - `countJoiner` (optional; defaults to a space)
 - `countOverrides` (optional exact phrases keyed by scale count)
 - `countOverridesWithRemainder` (optional exact phrases keyed by scale count)
+- `countFirst` (optional; defaults to `false`; places generated counts before the scale noun, as in Welsh `cant a dwy fil`)
 
 Parse fields mirror render-side `words`, `scales`, `terminalRemainderJoiner`, and optional `terminalRemainderAlternateJoiner`, plus optional `negativePrefixes`, `ordinalSuffixes`, `ordinalMap`, and `additionalCardinals`. Parsers accept both the base and alternate terminal joiner tokens; parser profiles do not need `terminalRemainderAlternateJoinerInitials` because they match explicit joiner tokens rather than selecting a joiner while rendering.
 
@@ -508,6 +510,8 @@ Fields:
 - `lakhExactSuffix`
 - `croreContinuingSuffix`
 - `ordinalSuffix`
+- `elidedOrdinalEndings`: final characters that give way to `elidedOrdinalSuffix`; other words take `ordinalSuffix`
+- `elidedOrdinalSuffix`
 - `ordinalExceptions`
 
 ### `indian-grouping-gendered`
@@ -600,6 +604,7 @@ Fields:
   - `omitOneWhenSingular` (optional)
 - `ordinalExceptions`
 - `compoundOrdinalExcludedValues`
+- `ordinalTerminalReplacements`: ordinal forms keyed by the final cardinal word they replace; other words take `defaultOrdinalSuffix`
 - `ordinal`: optional gendered word-ordinal profile. When present, it overrides the legacy `defaultOrdinalSuffix`/`ordinalExceptions` path for `ToOrdinalWords(number, gender, culture)`.
   - `masculine`: gender block with `defaultSuffix` and optional `exactReplacements`.
   - `feminine`: optional gender block with the same shape as `masculine`.
@@ -805,12 +810,14 @@ Fields:
 - `exactOneHundredWord`
 - `unitsDefault`
 - `unitsPluralized`
+- `unitsMasculine`
 - `tensMap`
 - `hundredsDefault`
 - `hundredsPluralized`
-- `scales`
+- `hundredsMasculine`
+- `scales` (rows can add `singularFeminine` and `singularMasculine`, which default to `singular`)
 - `maximumOrdinal`
-- `ordinalMap`
+- `ordinalMap` (one word, or `masculine|feminine|neuter`)
 
 ### `south-slavic-cardinal`
 
@@ -828,6 +835,8 @@ Fields:
 - `hundredsMap`
 - `feminineOne`
 - `feminineTwo`
+- `neuterOne` (optional; defaults to the entry in `unitsMap`)
+- `neuterTwo` (optional; defaults to the entry in `unitsMap`)
 - `ordinalSuffix`
 - `ordinalCompoundJoiner`
 - `ordinalUnitsMap`
@@ -838,6 +847,12 @@ Fields:
 Each `scales` row includes `value`, `gender`, `singular`, `paucal`, and
 `plural`. It can also supply `oneForm`, `dual`, `trialQuadral`, `ordinal`, and
 pipe-delimited `ordinalCountPrefixes`.
+
+Rows can also supply `many` and `other`. Only metric `UseScaleWord` output reads
+them. They hold the form for the CLDR category of the same name, which some
+languages use after a fraction (for example, Polish "1,5 miliona") or after some
+whole numbers (for example, Romanian "21 de milioane"). The
+`east-slavic` and `west-slavic-gendered` scale entries accept the same two fields.
 
 ### `terminal-ordinal-scale`
 

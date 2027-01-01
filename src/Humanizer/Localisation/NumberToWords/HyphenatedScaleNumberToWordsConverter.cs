@@ -97,7 +97,7 @@ class HyphenatedScaleNumberToWordsConverter(HyphenatedScaleNumberToWordsProfile 
             return;
         }
 
-        var prefixNumber = GetUnderAThousandPart(result, isOrdinal, true, isLessThanTen);
+        var prefixNumber = GetUnderAThousandPart(result, false, true, isLessThanTen);
 
         number %= divisor;
         parts.Add(number == 0 && isOrdinal ? prefixNumber + scale.Ordinal : prefixNumber + scale.Cardinal);

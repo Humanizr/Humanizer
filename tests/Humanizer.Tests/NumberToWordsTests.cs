@@ -122,12 +122,18 @@ public class NumberToWordsTests
         Assert.Equal(expected, number.ToTuple());
 
     [Theory]
+    [InlineData("es", "dos mil ciento cuarenta y siete millones cuatrocientos ochenta y tres mil seiscientos cuarenta y ocho veces")]
+    [InlineData("gl", "dous mil cento corenta e sete millóns catrocentos oitenta e tres mil seiscentos corenta e oito veces")]
+    public void ToTupleAcceptsIntMinValue(string culture, string expected) =>
+        Assert.Equal(expected, int.MinValue.ToTuple(new CultureInfo(culture)));
+
+    [Theory]
     [InlineData(11, "en-US", "eleven")]
     [InlineData(22, "ar", "اثنان و عشرون")]
     [InlineData(40, "ru", "сорок")]
     [InlineData(1021, "hr", "tisuću dvadeset jedan")]
     [InlineData(11, "ta", "பதினொன்று")]
-    [InlineData(12, "ta", "பனிரெண்டு")]
+    [InlineData(12, "ta", "பன்னிரண்டு")]
     [InlineData(555, "ta", "ஐந்நூற்று ஐம்பத்து ஐந்து")]
     public void ToWords_CanSpecifyCultureExplicitly(int number, string culture, string expected) =>
         Assert.Equal(expected, number.ToWords(new(culture)));

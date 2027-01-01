@@ -5,7 +5,16 @@ partial class ToTitleCase : ICulturedStringTransformer
     public string Transform(string input) =>
         Transform(input, CultureInfo.CurrentCulture);
 
-    private const string WordPattern = @"(\w|[^\u0000-\u007F])+'?\w*";
+    // Apostrophes, the Catalan middle dot, Armenian intonation marks and format characters join letters but never start or end a word.
+    private const string WordPart = $@"{WordCharacter}*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{{Cf}}]+{WordCharacter}+)*";
+
+    // \uDB40 starts the supplementary variation selectors.
+    private const string WordCharacter = $@"(?:[\w\p{{M}}]|{SupplementaryLetter}|\uDB40[\uDC00-\uDFFF])";
+
+    // \w never matches surrogates. These ranges leave out the emoji planes.
+    private const string SupplementaryLetter = @"[\uD800-\uD83B\uD840-\uD888][\uDC00-\uDFFF]";
+
+    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordPart})?";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(WordPattern)]
@@ -88,7 +97,7 @@ partial class ToTitleCase : ICulturedStringTransformer
             }
 
             var wordLength = i - wordStart;
-            if (AllAsciiCapitals(input, wordStart, wordLength) ||
+            if (IsAcronym(input.AsSpan(wordStart, wordLength)) ||
                 (wordIndex > 0 && IsArticleOrConjunctionOrPreposition(input.AsSpan(wordStart, wordLength))))
             {
                 wordIndex++;
@@ -151,18 +160,34 @@ partial class ToTitleCase : ICulturedStringTransformer
         for (var i = 0; i < matches.Count; i++)
         {
             var word = matches[i];
-            if (AllCapitals(input, word.Index, word.Length) ||
+            if (IsAcronym(input.AsSpan(word.Index, word.Length)) ||
                 (i > 0 && IsArticleOrConjunctionOrPreposition(input.AsSpan(word.Index, word.Length))))
             {
                 continue;
             }
 
-            builder[word.Index] = textInfo.ToUpper(input[word.Index]);
-            OverwriteLowercase(builder, input, word.Index + 1, word.Length - 1, textInfo);
+            var end = word.Index + word.Length;
+            var first = word.Index;
+            while (first < end && CharUnicodeInfo.GetUnicodeCategory(input, first) is UnicodeCategory.ModifierLetter)
+            {
+                first += CharacterLength(input, first);
+            }
+
+            if (first == end)
+            {
+                continue;
+            }
+
+            var length = CharacterLength(input, first);
+            Overwrite(builder, first, textInfo.ToUpper(input.Substring(first, length)));
+            OverwriteLowercase(builder, input, first + length, end - first - length, textInfo);
         }
 
         return builder.ToString();
     }
+
+    static int CharacterLength(string input, int index) =>
+        char.IsSurrogatePair(input, index) ? 2 : 1;
 
     static void OverwriteLowercase(StringBuilder builder, string input, int index, int length, TextInfo textInfo)
     {
@@ -201,26 +226,23 @@ partial class ToTitleCase : ICulturedStringTransformer
         return false;
     }
 
-    static bool AllCapitals(string input, int index, int length)
+    static bool IsAcronym(ReadOnlySpan<char> word)
     {
-        var end = index + length;
-        for (var i = index; i < end; i++)
+        var apostrophe = word.IndexOfAny('\'', '\u2019');
+        if (apostrophe >= 0)
         {
-            if (!char.IsUpper(input[i]))
+            // A single capital is a prefix or a pronoun, as in O'Brien and I'm.
+            if (apostrophe < 2)
             {
                 return false;
             }
+
+            word = word[..apostrophe];
         }
 
-        return true;
-    }
-
-    static bool AllAsciiCapitals(string input, int index, int length)
-    {
-        var end = index + length;
-        for (var i = index; i < end; i++)
+        foreach (var c in word)
         {
-            if (input[i] is not (>= 'A' and <= 'Z'))
+            if (!char.IsUpper(c) && !char.IsDigit(c))
             {
                 return false;
             }

@@ -36,6 +36,7 @@ public class TruncatorTests
     [InlineData("Text with more characters than truncate length", 10, "Text with m…")]
     [InlineData("Text with number of characters equal to truncate length", 47, "Text with number of characters equal to truncate length")]
     [InlineData("Text with less characters than truncate length", 41, "Text with less characters than truncate length")]
+    [InlineData("Text with more characters than truncate length", 1, "…")]
     public void TruncateWithFixedNumberOfCharactersTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters));
 
@@ -47,6 +48,7 @@ public class TruncatorTests
     [InlineData("Text with number of words equal to truncate length", 9, "Text with number of words equal to truncate length")]
     [InlineData("Text with less words than truncate length", 8, "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "Words are\nsplit\rby…")]
+    [InlineData("Text with more words than truncate length", 0, "…")]
     public void TruncateWithFixedNumberOfWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords));
 
@@ -73,8 +75,21 @@ public class TruncatorTests
     [InlineData("Textual with delimiter length less than truncate length and starting word longer than truncate length to truncation string alone", 4, "…")]
     [InlineData("A Text with delimiter length less than truncate length and the first word fit", 2, "A…")]
     [InlineData("A Text with delimiter length equal to truncate length and the first word fit", 1, "…")]
+    [InlineData("Hello, world foo bar", 6, "Hello,…")]
+    [InlineData("Hello, world foo bar", 5, "…")]
+    [InlineData("Is it (really) true or not", 11, "Is it (really)…")]
+    [InlineData("I don't know them", 5, "I…")]
+    [InlineData("Version 3.5 is out now", 9, "Version…")]
     public void TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicNumberOfCharactersAndPreserveWords));
+
+    [Theory]
+    [InlineData("foo bar (world)", 6, "…(world)")]
+    [InlineData("foo bar (world)", 5, "…")]
+    [InlineData("foo bar \"big world\"", 9, "…\"big world\"")]
+    [InlineData("foo well-known", 6, "…")]
+    public void TruncateFromLeftKeepsPunctuationBeforeAWord(string input, int length, string expected) =>
+        Assert.Equal(expected, input.Truncate(length, "…", Truncator.DynamicNumberOfCharactersAndPreserveWords, TruncateFrom.Left));
 
     [Theory(DisplayName = "07 - TruncateWithTruncationString")]
     [InlineData(null, 10, "...", null)]
@@ -112,6 +127,12 @@ public class TruncatorTests
     [InlineData("Text with delimiter length greater than truncate length truncates to fixed length without truncation string", 2, "...", "Te")]
     [InlineData("Text     with additional spaces and null truncate string", 10, null, "Text     with ad")]
     [InlineData("Text     with additional spaces and empty string as truncate string", 10, "", "Text     with ad")]
+    [InlineData("Text with more characters than truncate length", 3, "...", "...")]
+    [InlineData("Text with more characters than truncate length", 0, "", "")]
+    [InlineData("short text", 20, "very long truncation string", "short text")]
+    [InlineData("short text", 10, "very long truncation string", "short text")]
+    [InlineData("short text", 9, "very long truncation string", "short text")]
+    [InlineData("short text", 8, "very long truncation string", "short te")]
     public void TruncateWithTruncationStringAndFixedNumberOfCharactersTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfCharacters));
 
@@ -125,6 +146,8 @@ public class TruncatorTests
     [InlineData("Text with less words than truncate length", 8, "...", "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "...", "Words are\nsplit\rby...")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "Null truncation string truncates")]
+    [InlineData("Text with more words than truncate length", 0, "...", "...")]
+    [InlineData("Text with more words than truncate length", 0, null, "")]
     public void TruncateWithTruncationStringAndFixedNumberOfWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfWords));
 
@@ -143,6 +166,9 @@ public class TruncatorTests
     [InlineData("Text with delimiter length less than truncate length and the last word fit", 5, "...", "...")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 3, null, "")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "Null")]
+    [InlineData("short text", 20, "very long truncation string", "short text")]
+    [InlineData("short text", 10, "very long truncation string", "short text")]
+    [InlineData("short text", 9, "very long truncation string", "short tex")]
     public void TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicLengthAndPreserveWords));
 
@@ -166,6 +192,11 @@ public class TruncatorTests
     [InlineData("Null truncation string truncates to truncate length without truncation string", 3, null, "")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "Null")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 5, null, "Null")]
+    [InlineData("Go home", 2, "...", "Go")]
+    [InlineData("Go! now", 2, "...", "Go!")]
+    [InlineData("A B C", 2, "...", "A B")]
+    [InlineData("Going home", 2, "...", "")]
+    [InlineData("Go home", 2, "..", "..")]
     public void TruncateWithTruncationStringAndDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicNumberOfCharactersAndPreserveWords));
 
@@ -187,6 +218,7 @@ public class TruncatorTests
     [InlineData("Text with number of characters equal to truncate length", 47, "Text with number of characters equal to truncate length")]
     [InlineData("Text with less characters than truncate length", 41, "Text with less characters than truncate length")]
     [InlineData("Text with strange characters ^$(*^ and more ^$**)%  ", 10, "…rs ^$(*^ and more ^$**)%  ")]
+    [InlineData("Text with more characters than truncate length", 1, "…")]
     public void TruncateWithFixedNumberOfCharactersTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters, TruncateFrom.Left));
 
@@ -199,6 +231,7 @@ public class TruncatorTests
     [InlineData("Text with less words than truncate length", 8, "Text with less words than truncate length")]
     [InlineData("Words are\nsplit\rby\twhitespace", 4, "…are\nsplit\rby\twhitespace")]
     [InlineData("Text with whitespace at the end  ", 4, "…whitespace at the end")]
+    [InlineData("Text with more words than truncate length", 0, "…")]
     public void TruncateWithFixedNumberOfWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords, TruncateFrom.Left));
 
@@ -213,6 +246,10 @@ public class TruncatorTests
     [InlineData("A Text with delimiter length less than truncate length and the last word fit", 5, "…fit")]
     [InlineData("A Text with delimiter length less than truncate length and the last word fit", 4, "…fit")]
     [InlineData("A Text with delimiter length less than truncate length and the last word fit", 3, "…")]
+    [InlineData("one two three", 10, "…two three")]
+    [InlineData("one two three", 9, "…three")]
+    [InlineData("one two three", 11, "…two three")]
+    [InlineData("one two three ", 11, "…two three ")]
     public void TruncateWithDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicLengthAndPreserveWords, TruncateFrom.Left));
 
@@ -253,6 +290,9 @@ public class TruncatorTests
     [InlineData("Text with less characters than truncate length", 41, "...", "Text with less characters than truncate length")]
     [InlineData("Text with delimiter length greater than truncate length truncates to fixed number of characters without truncation string", 2, "...", "ng")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 4, null, "ring")]
+    [InlineData("short text", 20, "very long truncation string", "short text")]
+    [InlineData("short text", 9, "very long truncation string", "short text")]
+    [InlineData("short text", 8, "very long truncation string", "ort text")]
     public void TruncateWithTruncationStringAndFixedNumberOfCharactersTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfCharacters, TruncateFrom.Left));
 
@@ -290,6 +330,10 @@ public class TruncatorTests
     [InlineData("Null truncation string truncates to truncate length without truncation string", 6, null, "string")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 7, null, "string")]
     [InlineData("Null truncation string truncates to truncate length without truncation string", 10, null, "string")]
+    [InlineData("short text", 20, "very long truncation string", "short text")]
+    [InlineData("short text", 9, "very long truncation string", "hort text")]
+    [InlineData("one\ttwo\nthree", 12, "...", "...two\nthree")]
+    [InlineData("one two three", 9, null, "two three")]
     public void TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicLengthAndPreserveWords, TruncateFrom.Left));
 
