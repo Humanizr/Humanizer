@@ -17,8 +17,8 @@ public class WelshLocaleParityTests
     [Theory]
     [InlineData(1, TimeUnit.Day, Tense.Past, "ddoe")]
     [InlineData(1, TimeUnit.Day, Tense.Future, "yfory")]
-    [InlineData(2, TimeUnit.Day, Tense.Past, "2 diwrnod yn ôl")]
-    [InlineData(2, TimeUnit.Day, Tense.Future, "mewn 2 diwrnod")]
+    [InlineData(2, TimeUnit.Day, Tense.Past, "2 ddiwrnod yn ôl")]
+    [InlineData(2, TimeUnit.Day, Tense.Future, "mewn 2 ddiwrnod")]
     [InlineData(0, TimeUnit.Second, Tense.Future, "nawr")]
     public void DateHumanize_UsesWelshPhrases(int count, TimeUnit unit, Tense tense, string expected)
     {
@@ -36,8 +36,8 @@ public class WelshLocaleParityTests
     [Theory]
     [InlineData(TimeUnit.Day, 1, false, "1 diwrnod")]
     [InlineData(TimeUnit.Day, 1, true, "un diwrnod")]
-    [InlineData(TimeUnit.Day, 2, false, "2 diwrnod")]
-    [InlineData(TimeUnit.Month, 2, false, "2 mis")]
+    [InlineData(TimeUnit.Day, 2, false, "2 ddiwrnod")]
+    [InlineData(TimeUnit.Month, 2, false, "2 fis")]
     public void TimeSpanHumanize_UsesWelshDurationPhrases(TimeUnit unit, int count, bool toWords, string expected)
     {
         var formatter = Configurator.Formatters.ResolveForCulture(Cy);
@@ -151,6 +151,43 @@ public class WelshLocaleParityTests
     }
 
     [Theory]
+    [InlineData(1100, "mil cant")]
+    [InlineData(100_000, "can mil")]
+    [InlineData(101_000, "cant ac un mil")]
+    [InlineData(102_000, "cant a dwy fil")]
+    [InlineData(121_000, "cant a dau ddeg un mil")]
+    [InlineData(200_000, "dau gan mil")]
+    [InlineData(300_000, "tri chan mil")]
+    [InlineData(600_000, "chwe chan mil")]
+    [InlineData(700_000, "saith can mil")]
+    [InlineData(1_200_000, "miliwn dau gan mil")]
+    [InlineData(100_000_000, "can miliwn")]
+    [InlineData(102_000_000, "cant a dwy filiwn")]
+    [InlineData(200_000_000_000, "dau gan biliwn")]
+    public void HundredsOfAScale_PutTheCountFirst(long number, string words)
+    {
+        Assert.Equal(words, number.ToWords(Cy));
+        Assert.Equal(number, words.ToNumber(Cy));
+        Assert.Equal(-number, (-number).ToWords(Cy).ToNumber(Cy));
+    }
+
+    [Fact]
+    public void HundredsOfEveryScale_RoundTrip()
+    {
+        for (var scale = 1000L; scale <= 1_000_000_000_000_000; scale *= 1000)
+        {
+            for (var count = 1; count < 1000; count++)
+            {
+                var number = count * scale + 321;
+                Assert.Equal(number, number.ToWords(Cy).ToNumber(Cy));
+            }
+        }
+
+        Assert.Equal(long.MaxValue, long.MaxValue.ToWords(Cy).ToNumber(Cy));
+        Assert.Equal(long.MinValue, long.MinValue.ToWords(Cy).ToNumber(Cy));
+    }
+
+    [Theory]
     [InlineData("cyntaf", 1)]
     [InlineData("unfed ar hugain", 21)]
     [InlineData("minws cyntaf", -1)]
@@ -207,6 +244,40 @@ public class WelshLocaleParityTests
 #endif
 
     [Theory]
+    [InlineData(5, "pump")]
+    [InlineData(6, "chwech")]
+    [InlineData(500, "pum cant")]
+    [InlineData(505, "pum cant a pump")]
+    [InlineData(600, "chwe chant")]
+    [InlineData(5_000, "pum mil")]
+    [InlineData(6_000, "chwe mil")]
+    [InlineData(25_000, "dau ddeg pum mil")]
+    [InlineData(36_000, "tri deg chwe mil")]
+    [InlineData(5_000_000, "pum miliwn")]
+    [InlineData(6_000_000, "chwe miliwn")]
+    [InlineData(5_000_000_000, "pum biliwn")]
+    [InlineData(16_000_000_000_000, "un deg chwe thriliwn")]
+    [InlineData(5_000_000_000_000_000_000, "pum cwintiliwn")]
+    public void FiveAndSixAreShortenedBeforeAScale(long number, string expected)
+    {
+        Assert.Equal(expected, number.ToWords(Cy));
+        Assert.Equal(number, expected.ToNumber(Cy));
+    }
+
+    [Theory]
+    [InlineData("pump cant", 500)]
+    [InlineData("pump cant a pump", 505)]
+    [InlineData("pump mil", 5_000)]
+    [InlineData("dau ddeg pump mil", 25_000)]
+    [InlineData("chwech mil", 6_000)]
+    [InlineData("un miliwn pump mil", 1_005_000)]
+    [InlineData("chwech miliwn", 6_000_000)]
+    [InlineData("un deg chwech triliwn", 16_000_000_000_000)]
+    [InlineData("pump cwintiliwn", 5_000_000_000_000_000_000)]
+    public void ToNumberStillReadsTheFullFormsBeforeAScale(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(Cy));
+
+    [Theory]
     [InlineData(0.0, "gogledd")]
     [InlineData(45.0, "gogledd-ddwyrain")]
     [InlineData(90.0, "dwyrain")]
@@ -218,6 +289,17 @@ public class WelshLocaleParityTests
     public void FullDirections_UseWelshNames(double angle, string expected)
     {
         Assert.Equal(expected, angle.ToHeading(HeadingStyle.Full));
+    }
+
+    [Fact]
+    public void AbbreviatedDirections_RoundTrip()
+    {
+        for (var angle = 0.0; angle < 360; angle += 22.5)
+        {
+            Assert.Equal(angle, angle.ToHeading(HeadingStyle.Abbreviated, Cy).FromAbbreviatedHeading(Cy));
+        }
+
+        Assert.Equal(270, "go".FromAbbreviatedHeading(Cy));
     }
 
     [Theory]

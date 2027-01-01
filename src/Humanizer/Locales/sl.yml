@@ -32,7 +32,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'milisekund'
-                    singular: 'milisekundi'
+                    singular: 'milisekunda'
                     dual: 'milisekundi'
                     paucal: 'milisekunde'
                     plural: 'milisekundi'
@@ -46,7 +46,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'sekund'
-                    singular: 'sekundi'
+                    singular: 'sekunda'
                     dual: 'sekundi'
                     paucal: 'sekunde'
                     plural: 'sekundi'
@@ -60,7 +60,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'minut'
-                    singular: 'minuti'
+                    singular: 'minuta'
                     dual: 'minuti'
                     paucal: 'minute'
                     plural: 'minuti'
@@ -74,7 +74,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'ur'
-                    singular: 'uri'
+                    singular: 'ura'
                     dual: 'uri'
                     paucal: 'ure'
                     plural: 'uri'
@@ -88,7 +88,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'dni'
-                    singular: 'dneva'
+                    singular: 'dan'
                     dual: 'dneva'
                     plural: 'dneva'
               provenance:
@@ -101,7 +101,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'tednov'
-                    singular: 'tedna'
+                    singular: 'teden'
                     dual: 'tedna'
                     paucal: 'tedne'
                     plural: 'tedna'
@@ -115,7 +115,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mesecev'
-                    singular: 'meseca'
+                    singular: 'mesec'
                     dual: 'meseca'
                     paucal: 'mesece'
                     plural: 'meseca'
@@ -129,7 +129,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'let'
-                    singular: 'leti'
+                    singular: 'leto'
                     dual: 'leti'
                     paucal: 'leta'
                     plural: 'leti'
@@ -723,6 +723,16 @@ surfaces:
     dataUnitFallbackTransform: 'trim-trailing-s'
     pluralRule: 'slovenian'
     dataUnitPluralRule: 'slovenian'
+    dataUnitNonIntegralForm: 'paucal'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'masculine'
+      month: 'masculine'
+      year: 'neuter'
 
   phrases:
     relativeDate:
@@ -734,13 +744,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundami'
+              singular: 'milisekundo'
+              dual: 'milisekundama'
             beforeCount: 'pred'
         second:
           single: 'pred eno sekundo'
           multiple:
             forms:
               default: 'sekundami'
-              singular: 'sekundama'
+              singular: 'sekundo'
               dual: 'sekundama'
               plural: 'sekundama'
             beforeCount: 'pred'
@@ -749,7 +761,7 @@ surfaces:
           multiple:
             forms:
               default: 'minutami'
-              singular: 'minutama'
+              singular: 'minuto'
               dual: 'minutama'
               plural: 'minutama'
             beforeCount: 'pred'
@@ -758,7 +770,7 @@ surfaces:
           multiple:
             forms:
               default: 'urami'
-              singular: 'urama'
+              singular: 'uro'
               dual: 'urama'
               plural: 'urama'
             beforeCount: 'pred'
@@ -767,7 +779,7 @@ surfaces:
           multiple:
             forms:
               default: 'dnevi'
-              singular: 'dnevoma'
+              singular: 'dnevom'
               dual: 'dnevoma'
               plural: 'dnevoma'
             beforeCount: 'pred'
@@ -779,13 +791,15 @@ surfaces:
           multiple:
             forms:
               default: 'tedni'
+              singular: 'tednom'
+              dual: 'tednoma'
             beforeCount: 'pred'
         month:
           single: 'pred enim mesecem'
           multiple:
             forms:
               default: 'meseci'
-              singular: 'mesecema'
+              singular: 'mesecem'
               dual: 'mesecema'
               plural: 'mesecema'
             beforeCount: 'pred'
@@ -794,7 +808,7 @@ surfaces:
           multiple:
             forms:
               default: 'leti'
-              singular: 'letoma'
+              singular: 'letom'
               dual: 'letoma'
               plural: 'letoma'
             beforeCount: 'pred'
@@ -804,13 +818,16 @@ surfaces:
           multiple:
             forms:
               default: 'milisekund'
+              singular: 'milisekundo'
+              dual: 'milisekundi'
+              paucal: 'milisekunde'
             beforeCount: 'čez'
         second:
           single: 'čez eno sekundo'
           multiple:
             forms:
               default: 'sekund'
-              singular: 'sekundi'
+              singular: 'sekundo'
               dual: 'sekundi'
               paucal: 'sekunde'
               plural: 'sekundi'
@@ -820,7 +837,7 @@ surfaces:
           multiple:
             forms:
               default: 'minut'
-              singular: 'minuti'
+              singular: 'minuto'
               dual: 'minuti'
               paucal: 'minute'
               plural: 'minuti'
@@ -830,7 +847,7 @@ surfaces:
           multiple:
             forms:
               default: 'ur'
-              singular: 'uri'
+              singular: 'uro'
               dual: 'uri'
               paucal: 'ure'
               plural: 'uri'
@@ -840,22 +857,27 @@ surfaces:
           multiple:
             forms:
               default: 'dni'
+              singular: 'dan'
+              dual: 'dneva'
             beforeCount: 'čez'
           template:
             name: 'two'
-            value: 'čez 2 dni'
+            value: 'čez 2 dneva'
         week:
           single: 'čez en teden'
           multiple:
             forms:
               default: 'tednov'
+              singular: 'teden'
+              dual: 'tedna'
+              paucal: 'tedne'
             beforeCount: 'čez'
         month:
           single: 'čez en mesec'
           multiple:
             forms:
               default: 'mesecev'
-              singular: 'meseca'
+              singular: 'mesec'
               dual: 'meseca'
               paucal: 'mesece'
               plural: 'meseca'
@@ -865,7 +887,7 @@ surfaces:
           multiple:
             forms:
               default: 'let'
-              singular: 'leti'
+              singular: 'leto'
               dual: 'leti'
               paucal: 'leta'
               plural: 'leti'
@@ -877,87 +899,87 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'ena milisekunda'
         multiple:
           forms:
             default: 'milisekund'
-            singular: 'milisekundi'
+            singular: 'milisekunda'
             dual: 'milisekundi'
             paucal: 'milisekunde'
             plural: 'milisekundi'
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'ena sekunda'
         multiple:
           forms:
             default: 'sekund'
-            singular: 'sekundi'
+            singular: 'sekunda'
             dual: 'sekundi'
             paucal: 'sekunde'
             plural: 'sekundi'
       minute:
         single:
           numeric: '1 minuta'
-          words: 'one minuta'
+          words: 'ena minuta'
         multiple:
           forms:
             default: 'minut'
-            singular: 'minuti'
+            singular: 'minuta'
             dual: 'minuti'
             paucal: 'minute'
             plural: 'minuti'
       hour:
         single:
           numeric: '1 ura'
-          words: 'one ura'
+          words: 'ena ura'
         multiple:
           forms:
             default: 'ur'
-            singular: 'uri'
+            singular: 'ura'
             dual: 'uri'
             paucal: 'ure'
             plural: 'uri'
       day:
         single:
           numeric: '1 dan'
-          words: 'one dan'
+          words: 'en dan'
         multiple:
           forms:
             default: 'dni'
-            singular: 'dneva'
+            singular: 'dan'
             dual: 'dneva'
             plural: 'dneva'
       week:
         single:
           numeric: '1 teden'
-          words: 'one teden'
+          words: 'en teden'
         multiple:
           forms:
             default: 'tednov'
-            singular: 'tedna'
+            singular: 'teden'
             dual: 'tedna'
             paucal: 'tedne'
             plural: 'tedna'
       month:
         single:
           numeric: '1 mesec'
-          words: 'one mesec'
+          words: 'en mesec'
         multiple:
           forms:
             default: 'mesecev'
-            singular: 'meseca'
+            singular: 'mesec'
             dual: 'meseca'
             paucal: 'mesece'
             plural: 'meseca'
       year:
         single:
           numeric: '1 leto'
-          words: 'one leto'
+          words: 'eno leto'
         multiple:
           forms:
             default: 'let'
-            singular: 'leti'
+            singular: 'leto'
             dual: 'leti'
             paucal: 'leta'
             plural: 'leti'
@@ -1154,6 +1176,8 @@ surfaces:
         - 'devetsto'
       feminineOne: 'ena'
       feminineTwo: 'dve'
+      neuterOne: 'eno'
+      neuterTwo: 'dve'
       ordinalSuffix: 'i|a|o'
       ordinalCompoundJoiner: ''
       ordinalUnitsMap:
@@ -1324,17 +1348,25 @@ surfaces:
         tisoc: 1000
         milijon: 1000000
         milijona: 1000000
+        milijone: 1000000
+        milijoni: 1000000
         milijonov: 1000000
         milijarda: 1000000000
         milijardi: 1000000000
+        milijarde: 1000000000
+        milijard: 1000000000
         bilijon: 1000000000000
         bilijona: 1000000000000
+        bilijoni: 1000000000000
         bilijonov: 1000000000000
         bilijarda: 1000000000000000
+        bilijardi: 1000000000000000
         bilijarde: 1000000000000000
         bilijard: 1000000000000000
         trilijon: 1000000000000000000
         trilijona: 1000000000000000000
+        trilijone: 1000000000000000000
+        trilijoni: 1000000000000000000
         trilijonov: 1000000000000000000
       unitMap:
         en: 1

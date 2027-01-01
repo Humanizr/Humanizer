@@ -17,7 +17,7 @@ surfaces:
       - 'cldr48'
 
   list:
-    engine: 'clitic'
+    engine: 'conjunction'
     value: 'و'
 
   formatter:

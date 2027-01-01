@@ -21,6 +21,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
     readonly FrozenDictionary<string, long>? ordinalScaleMap = rules.OrdinalScaleMap;
     readonly FrozenDictionary<string, long>? gluedOrdinalScaleSuffixes = rules.GluedOrdinalScaleSuffixes;
     readonly FrozenDictionary<string, long>? gluedScaleSuffixes = rules.GluedScaleSuffixes;
+    readonly bool hasTwoWordCardinals = rules.CardinalMap.Any(entry => entry.Value < rules.ScaleThreshold && entry.Key.Contains(' '));
     Dictionary<char, List<CompactGluedScaleToken>>? compactGluedScaleTokensByFirstCharacter;
 
     /// <inheritdoc />
@@ -54,7 +55,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
 
         var normalizedSource = words.Trim();
-        var negative = false;
+        var negative = TokenMapWordsToNumberNormalizer.TryRemoveMinusSign(ref normalizedSource);
 
         foreach (var negativePrefix in rules.NegativePrefixes)
         {
@@ -109,6 +110,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                 normalized = normalized[..^negativeSuffix.Length].Trim();
                 break;
             }
+        }
+
+        if (normalized.Length == 0)
+        {
+            parsedValue = default;
+            unrecognizedWord = words.Trim();
+            return false;
         }
 
         if (TryParseOrdinal(normalized, out var value) ||
@@ -241,6 +249,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
     bool TryParseCardinal(string words, bool allowLongMinMagnitude, int gluedScaleDepth, out long value, out string? unrecognizedWord)
     {
+        if (words.Length == 0)
+        {
+            value = default;
+            unrecognizedWord = string.Empty;
+            return false;
+        }
+
         var maxMagnitude = allowLongMinMagnitude
             ? (ulong)long.MaxValue + 1UL
             : (ulong)long.MaxValue;
@@ -264,6 +279,7 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
             }
 
             ulong total = 0;
+            ulong gluedTotal = 0;
             ulong current = 0;
             unrecognizedWord = null;
             var tokenizer = WordsToNumberTokenizer.Enumerate(words).GetEnumerator();
@@ -287,7 +303,11 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
                 if (TryGetCompositeScaleValue(token, ref tokenizer, ref pendingToken, out var compositeScaleValue))
                 {
-                    if (compositeScaleValue < 0 || !TryApplyCompositeScaledGroup(total, current, (ulong)compositeScaleValue, maxMagnitude, out total))
+                    // Only an ignored token joined to a scale contains a space here.
+                    if (compositeScaleValue < 0 ||
+                        !(token.Contains(' ')
+                            ? TryAddScaleWithOwnCount(total, current, (ulong)compositeScaleValue, maxMagnitude, out total)
+                            : TryApplyCompositeScaledGroup(total, current, (ulong)compositeScaleValue, maxMagnitude, out total)))
                     {
                         value = default;
                         unrecognizedWord = words;
@@ -295,6 +315,18 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                     }
 
                     current = 0;
+                    continue;
+                }
+
+                if (TryGetTwoWordCardinalValue(token, ref tokenizer, ref pendingToken, out var twoWordValue))
+                {
+                    if (!TryAddMagnitude(current, (ulong)twoWordValue, maxMagnitude, out current))
+                    {
+                        value = default;
+                        unrecognizedWord = words;
+                        return false;
+                    }
+
                     continue;
                 }
 
@@ -312,13 +344,14 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
                         continue;
                     }
 
-                    if (!TryAddGluedScaledGroup(total, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
+                    if (!TryAddGluedScaledGroup(total, gluedTotal, current, (ulong)gluedScaleCount, (ulong)gluedScaleTokenValue, maxMagnitude, out total))
                     {
                         value = default;
                         unrecognizedWord = words;
                         return false;
                     }
 
+                    gluedTotal = total;
                     current = 0;
                     continue;
                 }
@@ -408,43 +441,30 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
     }
 
-    static bool TryAddGluedScaledGroup(ulong total, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
+    static bool TryAddGluedScaledGroup(ulong total, ulong gluedTotal, ulong current, ulong count, ulong scaleValue, ulong maxMagnitude, out ulong value)
     {
-        if (current > 0 && current < scaleValue)
+        // Smaller values since the last glued scale are part of the count: Burmese writes 1234 * 10^7 as
+        // "one thousand", "two hundred" and "thirty-four" glued to the scale.
+        if (current < scaleValue)
         {
-            if (!TryAddMagnitude(current, count, maxMagnitude, out var combinedCount))
+            var lower = total < scaleValue ? total : total - gluedTotal;
+            if (lower >= scaleValue)
             {
-                value = default;
-                return false;
+                lower = 0;
             }
 
-            return TryAddScaledMagnitude(total, combinedCount, scaleValue, maxMagnitude, out value);
-        }
-
-        if (current == 0 && total > 0 && total < scaleValue)
-        {
-            if (!TryAddMagnitude(total, count, maxMagnitude, out var combinedCount))
+            if (TryAddMagnitude(lower + current, count, maxMagnitude, out var combinedCount))
             {
-                value = default;
-                return false;
+                return TryAddScaledMagnitude(total - lower, combinedCount, scaleValue, maxMagnitude, out value);
             }
-
-            return TryAddScaledMagnitude(0, combinedCount, scaleValue, maxMagnitude, out value);
         }
-
-        if (current != 0)
+        else if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent))
         {
-            if (TryAddMagnitude(total, current, maxMagnitude, out var withCurrent) &&
-                TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value))
-            {
-                return true;
-            }
-
-            value = default;
-            return false;
+            return TryAddScaledMagnitude(withCurrent, count, scaleValue, maxMagnitude, out value);
         }
 
-        return TryAddScaledMagnitude(total, count, scaleValue, maxMagnitude, out value);
+        value = default;
+        return false;
     }
 
     static bool TryApplyCompositeScaledGroup(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
@@ -462,6 +482,19 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         }
 
         return TryAddScaledGroup(total, current, scaleValue, maxMagnitude, out value);
+    }
+
+    static bool TryAddScaleWithOwnCount(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
+    {
+        // A dual such as 2000 counts two of the 1000 scale, so the open group counts thousands too.
+        var unit = 1UL;
+        while (scaleValue / unit >= 10)
+        {
+            unit *= 10;
+        }
+
+        return TryAddScaledMagnitude(total, current, unit, maxMagnitude, out value) &&
+            TryAddMagnitude(value, scaleValue, maxMagnitude, out value);
     }
 
     static bool TryAddScaledGroup(ulong total, ulong current, ulong scaleValue, ulong maxMagnitude, out ulong value)
@@ -650,6 +683,13 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
 
         try
         {
+            if (isOrdinalScale && total < ordinalScaleValue)
+            {
+                // A lower group before a larger scale is part of its count: "one thousand millionth" is 1000 * 10^6.
+                current = checked(total + current);
+                total = 0;
+            }
+
             value = isOrdinalScale
                 ? checked(total + checked((current == 0 ? 1 : current) * ordinalScaleValue))
                 : checked(total + current + ordinalValue);
@@ -1000,22 +1040,34 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
     }
 
     /// <summary>
-    /// Tries to resolve a scale value from two adjacent tokens.
+    /// Tries to resolve a scale value from the current token, or from it and the next token.
     /// </summary>
     /// <param name="token">The current token.</param>
     /// <param name="tokenizer">The active tokenizer.</param>
     /// <param name="pendingToken">A token that should be returned before reading from <paramref name="tokenizer"/>.</param>
     /// <param name="tokenValue">When this method returns, the combined scale value.</param>
-    /// <returns><c>true</c> if the token pair forms a composite scale; otherwise, <c>false</c>.</returns>
+    /// <returns><c>true</c> if the token, or the token pair, forms a composite scale; otherwise, <c>false</c>.</returns>
     bool TryGetCompositeScaleValue(
         string token,
         ref WordsToNumberTokenizer.Enumerator tokenizer,
         ref string? pendingToken,
         out long tokenValue)
     {
-        if (rules.CompositeScaleMap is null ||
-            rules.CompositeScaleMap.Count == 0 ||
-            !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        if (rules.CompositeScaleMap is null || rules.CompositeScaleMap.Count == 0)
+        {
+            tokenValue = default;
+            return false;
+        }
+
+        // A single-word entry marks a scale whose count can itself contain smaller scales.
+        if (rules.CompositeScaleMap.TryGetValue(token, out tokenValue))
+        {
+            return true;
+        }
+
+        // An ignored word between the two tokens separates them: Basque "milioi bat" is one million, but
+        // "bi milioi eta bat" is two million and one.
+        if (!WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var nextToken))
         {
             tokenValue = default;
             return false;
@@ -1024,7 +1076,42 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         // Composite scales are resolved before direct token lookup so phrases such as
         // "million billion" can collapse into a single grammar symbol instead of being parsed as
         // two unrelated magnitudes.
-        if (rules.CompositeScaleMap.TryGetValue(token + " " + nextToken, out tokenValue))
+        if (rules.CompositeScaleMap.TryGetValue(token + " " + NormalizeToken(nextToken), out tokenValue))
+        {
+            return true;
+        }
+
+        pendingToken = nextToken;
+        tokenValue = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Tries to read a cardinal below the scale threshold that the locale writes as two words.
+    /// </summary>
+    /// <param name="token">The current token.</param>
+    /// <param name="tokenizer">The active token stream.</param>
+    /// <param name="pendingToken">Token pushed back by a previous lookahead step.</param>
+    /// <param name="tokenValue">When this method returns, the value of the two-word cardinal.</param>
+    /// <returns><c>true</c> if the current and next token form a two-word cardinal; otherwise, <c>false</c>.</returns>
+    bool TryGetTwoWordCardinalValue(
+        string token,
+        ref WordsToNumberTokenizer.Enumerator tokenizer,
+        ref string? pendingToken,
+        out long tokenValue)
+    {
+        // A leading multiplier token applies to the open group, so it cannot start a pair.
+        if (!hasTwoWordCardinals ||
+            (rules.CardinalMap.TryGetValue(token, out var firstValue) && ShouldMultiplyToken(token, firstValue)) ||
+            !TryReadNextToken(ref tokenizer, ref pendingToken, out var nextToken))
+        {
+            tokenValue = default;
+            return false;
+        }
+
+        if (rules.CardinalMap.TryGetValue(token + " " + nextToken, out tokenValue) &&
+            tokenValue >= 0 &&
+            tokenValue < rules.ScaleThreshold)
         {
             return true;
         }
@@ -1087,8 +1174,26 @@ internal class TokenMapWordsToNumberConverter(TokenMapWordsToNumberRules rules) 
         while (WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var rawToken))
         {
             token = NormalizeToken(rawToken);
-            if (token.Length == 0 || ShouldIgnore(token))
+            if (token.Length == 0)
             {
+                continue;
+            }
+
+            if (ShouldIgnore(token))
+            {
+                if (rules.CompositeScaleMap is not null &&
+                    WordsToNumberTokenizer.TryReadNext(ref tokenizer, ref pendingToken, out var nextToken))
+                {
+                    var joined = token + " " + nextToken;
+                    if (rules.CompositeScaleMap.ContainsKey(joined))
+                    {
+                        token = joined;
+                        return true;
+                    }
+
+                    pendingToken = nextToken;
+                }
+
                 continue;
             }
 
@@ -1356,6 +1461,23 @@ internal enum TokenMapNormalizationProfile
 static class TokenMapWordsToNumberNormalizer
 {
     const char ZeroWidthNonJoiner = (char)0x200C;
+
+    /// <summary>
+    /// Removes a minus sign written directly before a digit, which normalization would drop as a hyphen.
+    /// </summary>
+    /// <param name="words">The text to read; the minus sign is removed when present.</param>
+    /// <returns><c>true</c> if a minus sign was removed; otherwise, <c>false</c>.</returns>
+    public static bool TryRemoveMinusSign(ref string words)
+    {
+        var source = words.AsSpan().TrimStart();
+        if (source.Length < 2 || source[0] != '-' || source[1] is < '0' or > '9')
+        {
+            return false;
+        }
+
+        words = source[1..].ToString();
+        return true;
+    }
 
     /// <summary>
     /// Normalizes a number phrase using the supplied profile.

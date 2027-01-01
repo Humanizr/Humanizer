@@ -48,7 +48,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             break;
         }
 
-        if (TryParseCardinal(normalized, out var value))
+        if (TryParseCardinalWithinRange(normalized, negative, out var value))
         {
             parsedValue = value;
             if (negative)
@@ -65,13 +65,27 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
         return false;
     }
 
+    bool TryParseCardinalWithinRange(string words, bool negative, out long value)
+    {
+        try
+        {
+            return TryParseCardinal(words, negative, out value);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            return false;
+        }
+    }
+
     /// <summary>
     /// Parses a normalized cardinal phrase with linked suffixes and teen prefixes.
     /// </summary>
     /// <param name="words">A normalized phrase ready for token-by-token parsing.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string words, out long value)
+    bool TryParseCardinal(string words, bool negative, out long value)
     {
         if (profile.CardinalMap.TryGetValue(words, out value))
         {
@@ -80,6 +94,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
 
         long total = 0;
         long current = 0;
+        var hasValue = false;
 
         foreach (var tokenSpan in WordsToNumberTokenizer.Enumerate(words))
         {
@@ -88,6 +103,9 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             {
                 continue;
             }
+
+            // Every later branch either reads a value or rejects the phrase.
+            hasValue = true;
 
             if (TryParseTeenToken(token, out var teenValue))
             {
@@ -122,8 +140,11 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             }
         }
 
-        value = checked(total + current);
-        return true;
+        // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+        value = negative && unchecked(total + current) == long.MinValue
+            ? long.MinValue
+            : checked(total + current);
+        return hasValue;
     }
 
     /// <summary>
@@ -167,7 +188,7 @@ internal class LinkingAffixWordsToNumberConverter(LinkingAffixWordsToNumberProfi
             return false;
         }
 
-        if (!hasMappedTerminal && !TryParseCardinal(remainder.ToString(), out terminalValue))
+        if (!hasMappedTerminal && !ShouldIgnore(remainder.ToString()) && !TryParseCardinal(remainder.ToString(), negative: false, out terminalValue))
         {
             value = default;
             return false;

@@ -56,6 +56,28 @@ public class BitFieldEnumHumanizeTests
     public void CanHumanizeBitFieldEnumWithZeroValue() =>
         Assert.Equal(BitFlagEnumTestsResources.None, BitFieldEnumUnderTest.NONE.Humanize());
 
+    [Theory]
+    [InlineData(EnumHumanizeSource.Default)]
+    [InlineData(EnumHumanizeSource.EnumName)]
+    public void LargeBitFieldEnumListsFlagsInValueOrder(EnumHumanizeSource source) =>
+        Assert.Equal(
+            "A, B, C, D, E, F, G, H, I, J, K, and L",
+            ((LargeBitFieldEnumUnderTest)0xFFF).Humanize(LetterCasing.Sentence, source));
+
+    [Fact]
+    public void BitFieldEnumListsAliasedValueOnce() =>
+        Assert.Equal(
+            "A and B",
+            (AliasedBitFieldEnumUnderTest.A | AliasedBitFieldEnumUnderTest.B).Humanize());
+
+    [Theory]
+    [InlineData(CombinedBitFieldEnumUnderTest.ReadWrite, "Read write")]
+    [InlineData(CombinedBitFieldEnumUnderTest.ReadWrite | CombinedBitFieldEnumUnderTest.Share, "Read write and Share")]
+    [InlineData(CombinedBitFieldEnumUnderTest.Read | CombinedBitFieldEnumUnderTest.Share, "Read and Share")]
+    [InlineData(CombinedBitFieldEnumUnderTest.Read | CombinedBitFieldEnumUnderTest.WriteDelete, "Read write and Write delete")]
+    public void BitFieldEnumListsNamedCombinationWithoutItsParts(CombinedBitFieldEnumUnderTest input, string expected) =>
+        Assert.Equal(expected, input.Humanize());
+
     [Fact]
     public void UnknownBitFieldValueHumanizesToEmptyString() =>
         Assert.Equal(string.Empty, ((BitFieldEnumUnderTest)4).Humanize());

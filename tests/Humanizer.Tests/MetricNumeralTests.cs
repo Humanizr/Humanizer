@@ -127,9 +127,45 @@ public class MetricNumeralTests
         Assert.Equal(expected, input.FromMetric());
 
     [Theory]
+    [InlineData("ar")]
+    [InlineData("fr-CH")]
+    [InlineData("km")]
+    [InlineData("ur-IN")]
+    public void FromMetricUsesTheDecimalSeparatorThatToMetricWrites(string cultureName)
+    {
+        CultureInfo.CurrentCulture = new(cultureName);
+
+        Assert.Equal(2250, 2250.ToMetric().FromMetric());
+        Assert.Equal(1.5, 1.5.ToMetric().FromMetric());
+    }
+
+    [Fact]
+    public void MetricKeepsTheCustomNumberFormatOfEachCulture()
+    {
+        foreach (var negativeSign in new[] { "!", "~", "\u00B5" })
+        {
+            var culture = new CultureInfo("ar");
+            culture.NumberFormat.NegativeSign = negativeSign;
+            CultureInfo.CurrentCulture = culture;
+
+            Assert.Equal(negativeSign + "2.25k", (-2250).ToMetric());
+            Assert.Equal(-2250, (negativeSign + "2.25k").FromMetric());
+        }
+    }
+
+    [Theory]
+    [InlineData("1\u00B5", 1E-6)]
+    [InlineData("1\u03BC", 1E-6)]
+    [InlineData("-2.5 \u00B5", -2.5E-6)]
+    public void FromMetricReadsBothMicroCharacters(string input, double expected) =>
+        Assert.Equal(expected, input.FromMetric(), 15);
+
+    [Theory]
     [InlineData("")]
     [InlineData(" ")]
     [InlineData("\t")]
+    [InlineData("\u00B5")]
+    [InlineData("12\u00B5\u00B5")]
     [InlineData("12yy")]
     [InlineData("-8e")]
     [InlineData("0.12c")]
@@ -550,6 +586,15 @@ public class MetricNumeralTests
     }
 
     [Theory]
+    [InlineData(5E-25, null, "0.5y")]
+    [InlineData(-5E-25, null, "-0.5y")]
+    [InlineData(2E-27, null, "0.002y")]
+    [InlineData(9.996E-25, 3, "1y")]
+    [InlineData(5E-25, 0, "0y")]
+    public void ToMetricWritesValuesBelowTheSmallestPrefix(double input, int? decimals, string expected) =>
+        Assert.Equal(expected, input.ToMetric(decimals: decimals));
+
+    [Theory]
     [InlineData(1E+27)]
     [InlineData(1E-27)]
     [InlineData(-1E+27)]
@@ -611,7 +656,7 @@ public class MetricNumeralTests
         using var _ = new Humanizer.Tests.Localisation.DistinctCultureSwap(new("en-US"), new("lt"));
 
         Assert.Equal(
-            "1.000000000000000001 kvintilijonų",
+            "1.000000000000000001 kvintilijono",
             1_000_000_000_000_000_001L.ToMetric(MetricNumeralFormats.WithSpace | MetricNumeralFormats.UseScaleWord));
     }
 

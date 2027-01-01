@@ -76,12 +76,14 @@ Console.WriteLine($"in {duration}"); // in einer Woche
 ```
 
 The method returns a bare duration phrase and never adds a preposition.
-`Nominative` also uses the case-aware locale data, so an authored singular
-one-word or article can differ from ordinary `Humanize`. The API deliberately
-has no `toWords` option: singular forms are complete locale-authored phrases,
-while counted forms follow the locale's verified duration grammar. Existing
-case-free `Humanize`, including `Humanize(toWords: true)`, continues to use the
-legacy duration surface unchanged.
+`Nominative` uses the case-aware locale data, so an authored singular
+number word or article can differ from numeric `Humanize`. Singular
+`Humanize(toWords: true)` uses the locale-authored words phrase on the legacy
+duration surface. That phrase is the locale's own wording, not the English
+word "one". The case-aware API has no `toWords` option: its singular forms
+are already complete phrases, while counted forms follow the locale's
+verified duration grammar. Case-free `Humanize` continues to read the legacy
+duration surface.
 
 Case coverage is explicit for every locale:
 

@@ -244,6 +244,8 @@ class SouthSlavicCardinalNumberToWordsConverter(SouthSlavicCardinalNumberToWords
         {
             (1, GrammaticalGender.Feminine) => profile.FeminineOne,
             (2, GrammaticalGender.Feminine) => profile.FeminineTwo,
+            (1, GrammaticalGender.Neuter) => profile.NeuterOne ?? profile.UnitsMap[1],
+            (2, GrammaticalGender.Neuter) => profile.NeuterTwo ?? profile.UnitsMap[2],
             _ => profile.UnitsMap[number]
         };
 
@@ -292,6 +294,8 @@ class SouthSlavicCardinalNumberToWordsConverter(SouthSlavicCardinalNumberToWords
 /// <param name="hundredsMap">The hundreds lexicon.</param>
 /// <param name="feminineOne">The feminine form used for one.</param>
 /// <param name="feminineTwo">The feminine form used for two.</param>
+/// <param name="neuterOne">The optional neuter form used for one.</param>
+/// <param name="neuterTwo">The optional neuter form used for two.</param>
 /// <param name="ordinalSuffix">The gendered suffix used by inverted compound ordinals.</param>
 /// <param name="ordinalCompoundJoiner">The separator before the terminal ordinal segment.</param>
 /// <param name="ordinalUnitsMap">The gendered ordinal forms from zero through nineteen.</param>
@@ -311,6 +315,8 @@ internal sealed class SouthSlavicCardinalNumberToWordsProfile(
     string[] hundredsMap,
     string feminineOne,
     string feminineTwo,
+    string? neuterOne,
+    string? neuterTwo,
     string ordinalSuffix,
     string ordinalCompoundJoiner,
     string[] ordinalUnitsMap,
@@ -342,6 +348,10 @@ internal sealed class SouthSlavicCardinalNumberToWordsProfile(
     public string FeminineOne { get; } = feminineOne;
     /// <summary>Gets the feminine form used for two.</summary>
     public string FeminineTwo { get; } = feminineTwo;
+    /// <summary>Gets the neuter form used for one, when it differs from the unit lexicon.</summary>
+    public string? NeuterOne { get; } = neuterOne;
+    /// <summary>Gets the neuter form used for two, when it differs from the unit lexicon.</summary>
+    public string? NeuterTwo { get; } = neuterTwo;
     /// <summary>Gets the gendered suffix used by inverted compound ordinals.</summary>
     public string OrdinalSuffix { get; } = ordinalSuffix;
     /// <summary>Gets the separator between cardinal prefixes and the terminal ordinal segment.</summary>

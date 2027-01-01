@@ -247,6 +247,16 @@ public class OrdinalizeTests
             .Ordinalize(culture, wordForm));
     }
 
+    [Fact]
+    public void OrdinalizeKeepsOneMinusWhenTheNegativeSignHasSeveralFormatCharacters()
+    {
+        var culture = new CultureInfo("en-US");
+        culture.NumberFormat.NegativeSign = "\u200E-\u200E";
+
+        Assert.Equal("-15th", (-15).Ordinalize(culture));
+        Assert.Equal("-15th", (-15).ToString(culture).Ordinalize(culture));
+    }
+
     [Theory]
     [InlineData(1, WordForm.Normal, GrammaticalGender.Masculine, "es-ES", "1.º")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "es-ES", "1.er")]

@@ -185,7 +185,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} сата'
+                    default: '{count} сати'
                     singular: '{count} сата'
                     dual: '{count} сата'
                     paucal: '{count} сата'
@@ -460,6 +460,15 @@ surfaces:
       singular: '_Singular'
       paucal: '_Paucal'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'masculine'
+      hour: 'masculine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'feminine'
 
   phrases:
     relativeDate:
@@ -471,6 +480,8 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунде'
+              paucal: 'милисекунде'
             beforeCount: 'пре'
         second:
           single: 'пре секунде'
@@ -512,6 +523,8 @@ surfaces:
           multiple:
             forms:
               default: 'недеља'
+              singular: 'недеље'
+              paucal: 'недеље'
             beforeCount: 'пре'
         month:
           single: 'пре месец дана'
@@ -539,13 +552,15 @@ surfaces:
           multiple:
             forms:
               default: 'милисекунди'
+              singular: 'милисекунду'
+              paucal: 'милисекунде'
             beforeCount: 'за'
         second:
           single: 'за секунду'
           multiple:
             forms:
               default: 'секунди'
-              singular: 'секунде'
+              singular: 'секунду'
               dual: 'секунде'
               paucal: 'секунде'
               plural: 'секунде'
@@ -555,13 +570,15 @@ surfaces:
           multiple:
             forms:
               default: 'минута'
+              singular: 'минут'
+              paucal: 'минута'
             beforeCount: 'за'
         hour:
           single: 'за сат времена'
           multiple:
             forms:
               default: 'сати'
-              singular: 'сата'
+              singular: 'сат'
               dual: 'сата'
               paucal: 'сата'
               plural: 'сата'
@@ -571,6 +588,8 @@ surfaces:
           multiple:
             forms:
               default: 'дана'
+              singular: 'дан'
+              paucal: 'дана'
             beforeCount: 'за'
           template:
             name: 'two'
@@ -580,13 +599,15 @@ surfaces:
           multiple:
             forms:
               default: 'недеља'
+              singular: 'недељу'
+              paucal: 'недеље'
             beforeCount: 'за'
         month:
           single: 'за месец дана'
           multiple:
             forms:
               default: 'месеци'
-              singular: 'месеца'
+              singular: 'месец'
               dual: 'месеца'
               paucal: 'месеца'
               plural: 'месеца'
@@ -596,7 +617,7 @@ surfaces:
           multiple:
             forms:
               default: 'година'
-              singular: 'године'
+              singular: 'годину'
               dual: 'године'
               paucal: 'године'
               plural: 'године'
@@ -608,80 +629,84 @@ surfaces:
       millisecond:
         single:
           numeric: '1 милисекунда'
-          words: 'one милисекунда'
+          words: 'једна милисекунда'
         multiple:
           forms:
             default: 'милисекунди'
-            singular: 'милисекунде'
+            singular: 'милисекунда'
             dual: 'милисекунде'
             paucal: 'милисекунде'
             plural: 'милисекунде'
       second:
         single:
           numeric: '1 секунда'
-          words: 'one секунда'
+          words: 'једна секунда'
         multiple:
           forms:
             default: 'секунди'
-            singular: 'секунде'
+            singular: 'секунда'
             dual: 'секунде'
             paucal: 'секунде'
             plural: 'секунде'
       minute:
         single:
           numeric: '1 минут'
-          words: 'one минут'
+          words: 'један минут'
         multiple:
           forms:
             default: 'минута'
+            singular: 'минут'
+            paucal: 'минута'
       hour:
         single:
           numeric: '1 сат'
-          words: 'one сат'
+          words: 'један сат'
         multiple:
           forms:
             default: 'сати'
-            singular: 'сата'
+            singular: 'сат'
             dual: 'сата'
             paucal: 'сата'
             plural: 'сата'
       day:
         single:
           numeric: '1 дан'
-          words: 'one дан'
+          words: 'један дан'
         multiple:
           forms:
             default: 'дана'
+            singular: 'дан'
+            paucal: 'дана'
       week:
         single:
           numeric: '1 недеља'
-          words: 'one недеља'
+          words: 'једна недеља'
         multiple:
           forms:
             default: 'недеља'
-            singular: 'недеље'
+            singular: 'недеља'
             dual: 'недеље'
             paucal: 'недеље'
             plural: 'недеље'
       month:
         single:
           numeric: '1 месец'
-          words: 'one месец'
+          words: 'један месец'
         multiple:
           forms:
             default: 'месеци'
-            singular: 'месеца'
+            singular: 'месец'
             dual: 'месеца'
             paucal: 'месеца'
             plural: 'месеца'
       year:
         single:
           numeric: '1 година'
-          words: 'one година'
+          words: 'једна година'
         multiple:
           forms:
             default: 'година'
-            singular: 'године'
+            singular: 'година'
             dual: 'године'
             paucal: 'године'
             plural: 'године'
@@ -840,11 +865,11 @@ surfaces:
         - 'двадесет'
         - 'тридесет'
         - 'четрдесет'
-        - 'петдесет'
-        - 'шестдесет'
+        - 'педесет'
+        - 'шездесет'
         - 'седамдесет'
         - 'осамдесет'
-        - 'деветдесет'
+        - 'деведесет'
       hundredsMap:
         - 'нула'
         - 'сто'
@@ -858,6 +883,7 @@ surfaces:
         - 'деветсто'
       feminineOne: 'једна'
       feminineTwo: 'две'
+      neuterOne: 'једно'
       ordinalUnitsMap:
         - 'нулти|нулта|нулто'
         - 'први|прва|прво'
@@ -986,10 +1012,13 @@ surfaces:
         'тридесет': 30
         'четрдесет': 40
         'педесет': 50
+        'петдесет': 50
+        'шездесет': 60
         'шестдесет': 60
         'седамдесет': 70
         'осамдесет': 80
         'деветдесет': 90
+        'деведесет': 90
         'сто': 100
         'двесто': 200
         'тристо': 300
@@ -1001,10 +1030,12 @@ surfaces:
         'деветсто': 900
         'хиљаду': 1000
         'хиљада': 1000
+        'хиљаде': 1000
         'милион': 1000000
         'милиона': 1000000
         'милијарда': 1000000000
         'милијарде': 1000000000
+        'милијарди': 1000000000
         'билион': 1000000000000
         'билиона': 1000000000000
         'билијарда': 1000000000000000
@@ -1014,6 +1045,7 @@ surfaces:
         'трилиона': 1000000000000000000
       negativePrefixes:
         - 'минус '
+        - '- '
 
   ordinal:
     numeric:

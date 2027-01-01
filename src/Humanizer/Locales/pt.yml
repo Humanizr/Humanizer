@@ -143,7 +143,7 @@ surfaces:
               singular: 'ano'
             beforeCount: 'daqui a'
     duration:
-      zero: 'sem horário'
+      zero: 'zero segundos'
       age:
         template: '{value}'
       millisecond:
@@ -349,7 +349,7 @@ surfaces:
           - 'onze'
           - 'doze'
           - 'treze'
-          - 'quatorze'
+          - 'catorze'
           - 'quinze'
           - 'dezasseis'
           - 'dezassete'
@@ -437,6 +437,7 @@ surfaces:
         onze: 11
         doze: 12
         treze: 13
+        catorze: 14
         quatorze: 14
         quinze: 15
         dezasseis: 16
@@ -472,11 +473,16 @@ surfaces:
         mil: 1000
         'milhão': 1000000
         'milhões': 1000000
+        'bilião': 1000000000000
+        'biliões': 1000000000000
+        'trilião': 1000000000000000000
+        'triliões': 1000000000000000000
         milhar: 1000
       ordinalNumberToWordsKind: 'self'
       ordinalGenderVariant: 'masculine-and-feminine'
       compositeScaleMap:
         'mil milhões': 1000000000
+        'mil biliões': 1000000000000000
       negativePrefixes:
         - 'menos '
       ignoredTokens:
@@ -913,6 +919,7 @@ surfaces:
     midnight: 'meia-noite'
     midday: 'meio-dia'
     min0: '{hour} horas'
+    hourOneMin0: 'uma hora'
     min15: '{hour} e um quarto'
     min30: '{hour} e meia'
     min40: '{nextHour} menos vinte'
@@ -959,3 +966,12 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    timeUnitGenders:
+      millisecond: 'masculine'
+      second: 'masculine'
+      minute: 'masculine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'

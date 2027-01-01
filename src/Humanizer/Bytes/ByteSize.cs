@@ -21,6 +21,7 @@
 //THE SOFTWARE.
 
 using System.Diagnostics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 using static System.Globalization.NumberStyles;
@@ -216,48 +217,20 @@ public struct ByteSize(double byteSize) :
 
     public readonly string LargestWholeNumberFullWord => GetLargestWholeNumberFullWord();
 
-    public readonly string GetLargestWholeNumberFullWord(IFormatProvider? provider = null)
-    {
-        var cultureFormatter = Configurator.GetFormatter(provider as CultureInfo);
+    public readonly string GetLargestWholeNumberFullWord(IFormatProvider? provider = null) =>
+        Configurator.GetFormatter(provider as CultureInfo)
+            .DataUnitHumanize(LargestWholeNumberUnit, LargestWholeNumberValue, toSymbol: false);
 
-        // Absolute value is used to deal with negative values
-        if (Math.Abs(Exabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Exabyte, Exabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Petabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Petabyte, Petabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Terabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Terabyte, Terabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Gigabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Gigabyte, Gigabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Megabytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Megabyte, Megabytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Kilobytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Kilobyte, Kilobytes, toSymbol: false);
-        }
-
-        if (Math.Abs(Bytes) >= 1)
-        {
-            return cultureFormatter.DataUnitHumanize(DataUnit.Byte, Bytes, toSymbol: false);
-        }
-
-        return cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol: false);
-    }
+    // Absolute values are used to deal with negative sizes
+    readonly DataUnit LargestWholeNumberUnit =>
+        Math.Abs(Exabytes) >= 1 ? DataUnit.Exabyte :
+        Math.Abs(Petabytes) >= 1 ? DataUnit.Petabyte :
+        Math.Abs(Terabytes) >= 1 ? DataUnit.Terabyte :
+        Math.Abs(Gigabytes) >= 1 ? DataUnit.Gigabyte :
+        Math.Abs(Megabytes) >= 1 ? DataUnit.Megabyte :
+        Math.Abs(Kilobytes) >= 1 ? DataUnit.Kilobyte :
+        Math.Abs(Bytes) >= 1 ? DataUnit.Byte :
+        DataUnit.Bit;
 
     public readonly double LargestWholeNumberValue
     {
@@ -493,10 +466,27 @@ public struct ByteSize(double byteSize) :
             provider = LocaleNumberFormattingOverrides.GetFormattingNumberFormat(culture);
         }
 
+        var size = PromoteRoundedUnit("0.##", provider);
         return string.Concat(
-            LargestWholeNumberValue.ToString("0.##", provider),
+            size.LargestWholeNumberValue.ToString("0.##", provider),
             " ",
-            GetLargestWholeNumberSymbol(culture));
+            size.GetLargestWholeNumberSymbol(culture));
+    }
+
+    // 1023.999 KB is displayed as "1 MB" instead of "1024 KB".
+    readonly ByteSize PromoteRoundedUnit(string format, IFormatProvider provider)
+    {
+        var value = LargestWholeNumberValue;
+        return Math.Abs(value) is >= BytesInKilobyte - 1 and < BytesInKilobyte &&
+            !format.Contains('%') &&
+            !format.Contains('‰') &&
+            !(IsStandardNumericFormat(format) && format[0] is 'P' or 'p') &&
+            TryGetDisplayedCount(value, format, provider, out var displayed) &&
+            Math.Abs(displayed) >= BytesInKilobyte &&
+            // A section with only literal text shows the same output for every value.
+            value.ToString(format, provider) != (value / 2).ToString(format, provider)
+            ? FromBytes(Math.Sign(value) * (Bytes / value) * BytesInKilobyte)
+            : this;
     }
 
     public readonly string ToString(string? format) =>
@@ -541,86 +531,97 @@ public struct ByteSize(double byteSize) :
 
         var cultureFormatter = Configurator.GetFormatter(culture);
 
+        // The word must agree with the number as displayed: 1025 bytes is "1 kilobyte", not "1 kilobytes".
+        // An empty literal replaces the unit symbol in numericFormat, so that "P0 B" doesn't turn into the standard format "P0".
+        string unitText(DataUnit unit, double value, string numericFormat) =>
+            cultureFormatter.DataUnitHumanize(
+                unit,
+                !toSymbol && TryGetCountWithLiterals(value, numericFormat, provider, out var displayed)
+                    ? (double)(value < 0 ? -Math.Abs(displayed) : Math.Abs(displayed))
+                    : value,
+                toSymbol);
+
         if (has(PebibyteSymbol))
         {
-            format = replace(format, PebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Pebibyte, Pebibytes, toSymbol));
+            format = replace(format, PebibyteSymbol, unitText(DataUnit.Pebibyte, Pebibytes, replace(format, PebibyteSymbol, "''")));
             return output(Pebibytes);
         }
 
         if (has(TebibyteSymbol))
         {
-            format = replace(format, TebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Tebibyte, Tebibytes, toSymbol));
+            format = replace(format, TebibyteSymbol, unitText(DataUnit.Tebibyte, Tebibytes, replace(format, TebibyteSymbol, "''")));
             return output(Tebibytes);
         }
 
         if (has(GibibyteSymbol))
         {
-            format = replace(format, GibibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Gibibyte, Gibibytes, toSymbol));
+            format = replace(format, GibibyteSymbol, unitText(DataUnit.Gibibyte, Gibibytes, replace(format, GibibyteSymbol, "''")));
             return output(Gibibytes);
         }
 
         if (has(MebibyteSymbol))
         {
-            format = replace(format, MebibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Mebibyte, Mebibytes, toSymbol));
+            format = replace(format, MebibyteSymbol, unitText(DataUnit.Mebibyte, Mebibytes, replace(format, MebibyteSymbol, "''")));
             return output(Mebibytes);
         }
 
         if (has(KibibyteSymbol))
         {
-            format = replace(format, KibibyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Kibibyte, Kibibytes, toSymbol));
+            format = replace(format, KibibyteSymbol, unitText(DataUnit.Kibibyte, Kibibytes, replace(format, KibibyteSymbol, "''")));
             return output(Kibibytes);
         }
 
         if (has(ExabyteSymbol))
         {
-            format = replace(format, ExabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Exabyte, Exabytes, toSymbol));
+            format = replace(format, ExabyteSymbol, unitText(DataUnit.Exabyte, Exabytes, replace(format, ExabyteSymbol, "''")));
             return output(Exabytes);
         }
 
         if (has(PetabyteSymbol))
         {
-            format = replace(format, PetabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Petabyte, Petabytes, toSymbol));
+            format = replace(format, PetabyteSymbol, unitText(DataUnit.Petabyte, Petabytes, replace(format, PetabyteSymbol, "''")));
             return output(Petabytes);
         }
 
         if (has(TerabyteSymbol))
         {
-            format = replace(format, TerabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Terabyte, Terabytes, toSymbol));
+            format = replace(format, TerabyteSymbol, unitText(DataUnit.Terabyte, Terabytes, replace(format, TerabyteSymbol, "''")));
             return output(Terabytes);
         }
 
         if (has(GigabyteSymbol))
         {
-            format = replace(format, GigabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Gigabyte, Gigabytes, toSymbol));
+            format = replace(format, GigabyteSymbol, unitText(DataUnit.Gigabyte, Gigabytes, replace(format, GigabyteSymbol, "''")));
             return output(Gigabytes);
         }
 
         if (has(MegabyteSymbol))
         {
-            format = replace(format, MegabyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Megabyte, Megabytes, toSymbol));
+            format = replace(format, MegabyteSymbol, unitText(DataUnit.Megabyte, Megabytes, replace(format, MegabyteSymbol, "''")));
             return output(Megabytes);
         }
 
         if (has(KilobyteSymbol))
         {
-            format = replace(format, KilobyteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Kilobyte, Kilobytes, toSymbol));
+            format = replace(format, KilobyteSymbol, unitText(DataUnit.Kilobyte, Kilobytes, replace(format, KilobyteSymbol, "''")));
             return output(Kilobytes);
         }
 
         // Byte and Bit symbol look must be case-sensitive
         if (format.Contains(ByteSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(ByteSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Byte, Bytes, toSymbol));
+            format = format.Replace(ByteSymbol, unitText(DataUnit.Byte, Bytes, format.Replace(ByteSymbol, "''")));
             return output(Bytes);
         }
 
         if (format.Contains(BitSymbol, StringComparison.Ordinal))
         {
-            format = format.Replace(BitSymbol, cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol));
+            format = format.Replace(BitSymbol, unitText(DataUnit.Bit, Bits, format.Replace(BitSymbol, "''")));
             return output(Bits);
         }
 
-        var formattedLargeWholeNumberValue = LargestWholeNumberValue.ToString(format, provider);
+        var size = PromoteRoundedUnit(format, provider);
+        var formattedLargeWholeNumberValue = size.LargestWholeNumberValue.ToString(format, provider);
 
         formattedLargeWholeNumberValue = formattedLargeWholeNumberValue.Equals(string.Empty)
             ? "0"
@@ -629,7 +630,9 @@ public struct ByteSize(double byteSize) :
         return string.Concat(
             formattedLargeWholeNumberValue,
             " ",
-            toSymbol ? GetLargestWholeNumberSymbol(culture) : GetLargestWholeNumberFullWord(culture));
+            toSymbol
+                ? size.GetLargestWholeNumberSymbol(culture)
+                : unitText(size.LargestWholeNumberUnit, size.LargestWholeNumberValue, format));
     }
 
     /// <summary>
@@ -762,8 +765,8 @@ public struct ByteSize(double byteSize) :
             {
                 var resolvedCountFormat = ReplaceFormatToken(countFormat, "#.##", "0.##");
                 var hasDisplayedCount = unit.DataUnit == DataUnit.Bit
-                    ? TryGetDisplayedCount(Bits, resolvedCountFormat, formatProvider, out var displayedDecimal)
-                    : TryGetDisplayedCount(value, resolvedCountFormat, formatProvider, out displayedDecimal);
+                    ? TryGetCountWithLiterals(Bits, resolvedCountFormat, formatProvider, out var displayedDecimal)
+                    : TryGetCountWithLiterals(value, resolvedCountFormat, formatProvider, out displayedDecimal);
                 if (hasDisplayedCount)
                 {
                     exactPhraseCount = displayedDecimal;
@@ -830,32 +833,52 @@ public struct ByteSize(double byteSize) :
         return string.Concat(value.ToString(ReplaceFormatToken(numericFormat, "#.##", "0.##"), formatProvider), " ", unitText);
     }
 
-    static bool TryGetDisplayedCount(
-        double value,
-        string format,
-        IFormatProvider formatProvider,
-        out decimal count)
+    // Literal digits and separators change the word after the number, but not the choice of the unit.
+    static bool TryGetCountWithLiterals(double value, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseFormattedCount(value.ToString(format, formatProvider), format, formatProvider, out count) ||
+        TryGetDisplayedCount(value, format, formatProvider, out count);
+
+    static bool TryGetCountWithLiterals(long value, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseFormattedCount(value.ToString(format, formatProvider), format, formatProvider, out count) ||
+        TryGetDisplayedCount(value, format, formatProvider, out count);
+
+    static bool TryGetDisplayedCount(double value, string format, IFormatProvider formatProvider, out decimal count)
     {
         var numericFormat = SanitizeNumericFormat(format);
-        return TryParseDisplayedCount(
-            value.ToString(numericFormat, formatProvider),
-            formatProvider,
-            IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
-            out count);
+        return TryParseFormattedCount(value.ToString(numericFormat, formatProvider), numericFormat, formatProvider, out count);
     }
 
-    static bool TryGetDisplayedCount(
-        long value,
-        string format,
-        IFormatProvider formatProvider,
-        out decimal count)
+    static bool TryGetDisplayedCount(long value, string format, IFormatProvider formatProvider, out decimal count)
     {
         var numericFormat = SanitizeNumericFormat(format);
-        return TryParseDisplayedCount(
-            value.ToString(numericFormat, formatProvider),
+        return TryParseFormattedCount(value.ToString(numericFormat, formatProvider), numericFormat, formatProvider, out count);
+    }
+
+    static bool TryParseFormattedCount(string text, string format, IFormatProvider formatProvider, out decimal count) =>
+        TryParseDisplayedCount(
+            text,
             formatProvider,
-            IsStandardNumericFormat(numericFormat) && numericFormat[0] is 'P' or 'p',
-            out count);
+            IsStandardNumericFormat(format) && format[0] is 'P' or 'p',
+            out count) &&
+        (count != 0 || !HasNonzeroDigit(text));
+
+    // Tells a number that decimal rounds to zero, such as 1.0E-30, from a displayed zero.
+    static bool HasNonzeroDigit(string text)
+    {
+        foreach (var character in text)
+        {
+            if (character is 'E' or 'e')
+            {
+                return false;
+            }
+
+            if (character is >= '1' and <= '9')
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     static bool TryParseDisplayedCount(
@@ -925,56 +948,59 @@ public struct ByteSize(double byteSize) :
 
         var result = new StringBuilder(format.Length);
         var quote = '\0';
+        var skipped = false;
         for (var index = 0; index < format.Length; index++)
         {
             var character = format[index];
-            if (quote != '\0')
+            if (quote == '\0')
             {
-                if (character == '\\')
+                if (character is '\'' or '"')
                 {
-                    index++;
+                    quote = character;
+                    skipped = true;
                     continue;
                 }
 
-                if (character == quote)
+                if (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';' ||
+                    (character is 'E' or 'e' &&
+                     index + 1 < format.Length &&
+                     format[index + 1] is '+' or '-' or '0'))
                 {
-                    quote = '\0';
+                    // An empty literal stands for removed text, so that "E0 00" doesn't turn into the standard format "E000".
+                    if (skipped)
+                    {
+                        result.Append("''");
+                        skipped = false;
+                    }
+
+                    result.Append(character);
+                    if (character is 'E' or 'e' && format[index + 1] is '+' or '-')
+                    {
+                        result.Append(format[++index]);
+                    }
+
+                    continue;
                 }
 
-                continue;
-            }
-
-            if (character is '\'' or '"')
-            {
-                quote = character;
-                continue;
-            }
-
-            if (character == '\\')
-            {
-                index++;
-                continue;
-            }
-
-            if (character is '0' or '#' or '.' or ',' or '%' or '‰' or ';')
-            {
-                result.Append(character);
-                continue;
-            }
-
-            if (character is 'E' or 'e' &&
-                index + 1 < format.Length &&
-                format[index + 1] is '+' or '-' or '0')
-            {
-                result.Append(character);
-                if (format[index + 1] is '+' or '-')
+                if (character == '\\')
                 {
-                    result.Append(format[++index]);
+                    index++;
                 }
             }
+            else if (character == quote)
+            {
+                quote = '\0';
+            }
+
+            skipped = true;
         }
 
-        return result.Length == 0 ? "0.##" : result.ToString();
+        if (result.Length == 0)
+        {
+            return "0.##";
+        }
+
+        return skipped ? result.Append("''").ToString() : result.ToString();
     }
 
     static bool IsStandardNumericFormat(string format)
@@ -1088,12 +1114,6 @@ public struct ByteSize(double byteSize) :
             if (quote != '\0')
             {
                 result[index] = '\0';
-                if (character == '\\' && ++index < result.Length)
-                {
-                    result[index] = '\0';
-                    continue;
-                }
-
                 if (character == quote)
                 {
                     quote = '\0';
@@ -1322,6 +1342,16 @@ public struct ByteSize(double byteSize) :
 
     public static bool TryParse(CharSpan s, IFormatProvider? formatProvider, out ByteSize result)
     {
+        formatProvider ??= CultureInfo.CurrentCulture;
+
+        // ToString can write another negative sign or group separator than the culture itself has.
+        return TryParseLegacy(s, formatProvider, out result) ||
+            (formatProvider is CultureInfo culture &&
+             TryParseLegacy(s, LocaleNumberFormattingOverrides.GetFormattingNumberFormat(culture), out result));
+    }
+
+    static bool TryParseLegacy(CharSpan s, IFormatProvider formatProvider, out ByteSize result)
+    {
         // Arg checking
         s = s.TrimStart(); // Protect against leading spaces
         if (s.IsEmpty)
@@ -1348,6 +1378,7 @@ public struct ByteSize(double byteSize) :
                     .Concat(nfi.NumberGroupSeparator)
                     .Concat(nfi.PositiveSign)
                     .Concat(nfi.NegativeSign)
+                    .Append('-')
             )
         );
 
@@ -1423,12 +1454,22 @@ public struct ByteSize(double byteSize) :
                 }
                 else
                 {
+                    if (!IsSupportedUnitValue(number, 1))
+                    {
+                        return false;
+                    }
+
                     result = FromBytes(number);
                 }
 
                 break;
 
             case KilobyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInKilobyte))
+                {
+                    return false;
+                }
+
                 result = FromKilobytes(number);
                 break;
 
@@ -1442,6 +1483,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case MegabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInMegabyte))
+                {
+                    return false;
+                }
+
                 result = FromMegabytes(number);
                 break;
 
@@ -1455,6 +1501,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case GigabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInGigabyte))
+                {
+                    return false;
+                }
+
                 result = FromGigabytes(number);
                 break;
 
@@ -1468,6 +1519,11 @@ public struct ByteSize(double byteSize) :
                 break;
 
             case TerabyteSymbol:
+                if (!IsSupportedUnitValue(number, BytesInTerabyte))
+                {
+                    return false;
+                }
+
                 result = FromTerabytes(number);
                 break;
 
@@ -1696,7 +1752,8 @@ public struct ByteSize(double byteSize) :
 
         if (unitPart.SequenceEqual(BitSymbol))
         {
-            if (!decimal.TryParse(
+            if (!double.IsFinite(number) ||
+                !BigInteger.TryParse(
 #if NET
                 numberPart,
 #else
@@ -1705,7 +1762,6 @@ public struct ByteSize(double byteSize) :
                 numberStyles,
                 formatProvider,
                 out var bitCount) ||
-                bitCount != decimal.Truncate(bitCount) ||
                 bitCount < long.MinValue ||
                 bitCount > long.MaxValue)
             {
@@ -1759,7 +1815,10 @@ public struct ByteSize(double byteSize) :
         var current = 1;
         if (!TryConsumeNumberFormatToken(value, ref current, numberFormat.PositiveSign))
         {
-            TryConsumeNumberFormatToken(value, ref current, numberFormat.NegativeSign);
+            if (!TryConsumeNumberFormatToken(value, ref current, numberFormat.NegativeSign))
+            {
+                TryConsumeNumberFormatToken(value, ref current, "-");
+            }
         }
 
         var digitStart = current;
@@ -1794,7 +1853,8 @@ public struct ByteSize(double byteSize) :
         numberFormat.NumberDecimalSeparator.Contains(value) ||
         numberFormat.NumberGroupSeparator.Contains(value) ||
         numberFormat.PositiveSign.Contains(value) ||
-        numberFormat.NegativeSign.Contains(value);
+        numberFormat.NegativeSign.Contains(value) ||
+        value == '-';
 
     static void ValidateUnitSystem(ByteSizeUnitSystem unitSystem)
     {

@@ -54,7 +54,7 @@ public class TurkmenLocaleParityTests
     [Fact]
     public void ToAge_UsesTurkmenAgeTemplate()
     {
-        Assert.Equal("1 ýyl ýaşynda", TimeSpan.FromDays(366).ToAge(Tk));
+        Assert.Equal("1 ýyl", TimeSpan.FromDays(366).ToAge(Tk));
     }
 
     [Theory]

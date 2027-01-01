@@ -202,11 +202,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} dnia'
+                    default: '{count} dni'
                     singular: '{count} dnia'
                     dual: '{count} dnia'
-                    paucal: '{count} dnia'
-                    plural: '{count} dnia'
+                    paucal: '{count} dni'
+                    plural: '{count} dni'
               provenance:
                 - 'cldr48'
             week:
@@ -747,11 +747,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} dniu'
+                    default: '{count} dni'
                     singular: '{count} dniu'
                     dual: '{count} dniu'
-                    paucal: '{count} dniu'
-                    plural: '{count} dniu'
+                    paucal: '{count} dni'
+                    plural: '{count} dni'
               provenance:
                 - 'cldr48'
             week:
@@ -789,11 +789,11 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} roku'
+                    default: '{count} lat'
                     singular: '{count} roku'
                     dual: '{count} roku'
-                    paucal: '{count} roku'
-                    plural: '{count} roku'
+                    paucal: '{count} lata'
+                    plural: '{count} lat'
               provenance:
                 - 'cldr48'
         provenance:
@@ -813,6 +813,16 @@ surfaces:
       singular: '_Singular'
       paucal: '_Paucal'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    dataUnitNonIntegralForm: 'many'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'masculine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:
@@ -949,7 +959,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'jedna milisekunda'
         multiple:
           forms:
             default: 'milisekund'
@@ -960,7 +970,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'jedna sekunda'
         multiple:
           forms:
             default: 'sekund'
@@ -971,7 +981,7 @@ surfaces:
       minute:
         single:
           numeric: '1 minuta'
-          words: 'one minuta'
+          words: 'jedna minuta'
         multiple:
           forms:
             default: 'minut'
@@ -982,7 +992,7 @@ surfaces:
       hour:
         single:
           numeric: '1 godzina'
-          words: 'one godzina'
+          words: 'jedna godzina'
         multiple:
           forms:
             default: 'godzin'
@@ -993,14 +1003,14 @@ surfaces:
       day:
         single:
           numeric: '1 dzień'
-          words: 'one dzień'
+          words: 'jeden dzień'
         multiple:
           forms:
             default: 'dni'
       week:
         single:
           numeric: '1 tydzień'
-          words: 'one tydzień'
+          words: 'jeden tydzień'
         multiple:
           forms:
             default: 'tygodni'
@@ -1011,7 +1021,7 @@ surfaces:
       month:
         single:
           numeric: '1 miesiąc'
-          words: 'one miesiąc'
+          words: 'jeden miesiąc'
         multiple:
           forms:
             default: 'miesięcy'
@@ -1022,7 +1032,7 @@ surfaces:
       year:
         single:
           numeric: '1 rok'
-          words: 'one rok'
+          words: 'jeden rok'
         multiple:
           forms:
             default: 'lat'
@@ -1034,102 +1044,121 @@ surfaces:
       bit:
         forms:
           default: 'bitów'
+          singular: 'bit'
+          paucal: 'bity'
+          many: 'bita'
         symbol: 'b'
       byte:
         forms:
           default: 'bajtów'
           singular: 'bajt'
           paucal: 'bajty'
+          many: 'bajta'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobajtów'
           singular: 'kilobajt'
           paucal: 'kilobajty'
+          many: 'kilobajta'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabajtów'
           singular: 'megabajt'
           paucal: 'megabajty'
+          many: 'megabajta'
         symbol: 'MB'
       gigabyte:
         forms:
           default: 'gigabajtów'
           singular: 'gigabajt'
           paucal: 'gigabajty'
+          many: 'gigabajta'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabajtów'
           singular: 'terabajt'
           paucal: 'terabajty'
+          many: 'terabajta'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobajtów'
           singular: 'kilobajt'
           paucal: 'kilobajty'
+          many: 'kilobajta'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabajtów'
           singular: 'megabajt'
           paucal: 'megabajty'
+          many: 'megabajta'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabajtów'
           singular: 'gigabajt'
           paucal: 'gigabajty'
+          many: 'gigabajta'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabajtów'
           singular: 'terabajt'
           paucal: 'terabajty'
+          many: 'terabajta'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabajtów'
           singular: 'petabajt'
           paucal: 'petabajty'
+          many: 'petabajta'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'eksabajtów'
           singular: 'eksabajt'
           paucal: 'eksabajty'
+          many: 'eksabajta'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibajtów'
           singular: 'kibibajt'
           paucal: 'kibibajty'
+          many: 'kibibajta'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibajtów'
           singular: 'mebibajt'
           paucal: 'mebibajty'
+          many: 'mebibajta'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibajtów'
           singular: 'gibibajt'
           paucal: 'gibibajty'
+          many: 'gibibajta'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibajtów'
           singular: 'tebibajt'
           paucal: 'tebibajty'
+          many: 'tebibajta'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibajtów'
           singular: 'pebibajt'
           paucal: 'pebibajty'
+          many: 'pebibajta'
         symbol: 'PiB'
     timeUnits:
       millisecond:
@@ -1209,36 +1238,42 @@ surfaces:
           singular: 'trylion'
           paucal: 'tryliony'
           plural: 'trylionów'
+          other: 'tryliona'
         -
           value: 1000000000000000
           countGender: 'masculine'
           singular: 'biliard'
           paucal: 'biliardy'
           plural: 'biliardów'
+          other: 'biliarda'
         -
           value: 1000000000000
           countGender: 'masculine'
           singular: 'bilion'
           paucal: 'biliony'
           plural: 'bilionów'
+          other: 'biliona'
         -
           value: 1000000000
           countGender: 'masculine'
           singular: 'miliard'
           paucal: 'miliardy'
           plural: 'miliardów'
+          other: 'miliarda'
         -
           value: 1000000
           countGender: 'masculine'
           singular: 'milion'
           paucal: 'miliony'
           plural: 'milionów'
+          other: 'miliona'
         -
           value: 1000
           countGender: 'masculine'
           singular: 'tysiąc'
           paucal: 'tysiące'
           plural: 'tysięcy'
+          other: 'tysiąca'
 
     parse:
       decimalMarker: 'przecinek'
@@ -1324,6 +1359,18 @@ surfaces:
         miliardy: 1000000000
         'miliardów': 1000000000
         miliardow: 1000000000
+        bilion: 1000000000000
+        biliony: 1000000000000
+        'bilionów': 1000000000000
+        bilionow: 1000000000000
+        biliard: 1000000000000000
+        biliardy: 1000000000000000
+        'biliardów': 1000000000000000
+        biliardow: 1000000000000000
+        trylion: 1000000000000000000
+        tryliony: 1000000000000000000
+        'trylionów': 1000000000000000000
+        trylionow: 1000000000000000000
       negativePrefixes:
         - 'minus '
 

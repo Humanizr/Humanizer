@@ -89,6 +89,12 @@ public class KannadaNumberToWordsTests
         Assert.Equal(expected, words.ToNumber(Kn));
     }
 
+    [Theory]
+    [InlineData("ಎರಡು ನೂರ ಒಂದು", 201)]
+    [InlineData("ಒಂದು ನೂರ ಎರಡು", 102)]
+    public void WordsToNumber_MultipliesTheCountBeforeASeparateHundred(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(Kn));
+
     [Fact]
     public void WordsToNumber_RoundTripsKannadaLongMinValue()
     {

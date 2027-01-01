@@ -35,9 +35,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} мілісекунди'
+                    default: '{count} мілісекунд'
                     singular: '{count} мілісекунди'
-                    dual: '{count} мілісекунди'
+                    dual: '{count} мілісекунд'
                     paucal: '{count} мілісекунд'
                     plural: '{count} мілісекунд'
               provenance:
@@ -49,9 +49,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} секунди'
+                    default: '{count} секунд'
                     singular: '{count} секунди'
-                    dual: '{count} секунди'
+                    dual: '{count} секунд'
                     paucal: '{count} секунд'
                     plural: '{count} секунд'
               provenance:
@@ -63,9 +63,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} хвилини'
+                    default: '{count} хвилин'
                     singular: '{count} хвилини'
-                    dual: '{count} хвилини'
+                    dual: '{count} хвилин'
                     paucal: '{count} хвилин'
                     plural: '{count} хвилин'
               provenance:
@@ -77,9 +77,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} години'
+                    default: '{count} годин'
                     singular: '{count} години'
-                    dual: '{count} години'
+                    dual: '{count} годин'
                     paucal: '{count} годин'
                     plural: '{count} годин'
               provenance:
@@ -91,9 +91,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} дня'
+                    default: '{count} днів'
                     singular: '{count} дня'
-                    dual: '{count} дня'
+                    dual: '{count} днів'
                     paucal: '{count} днів'
                     plural: '{count} днів'
               provenance:
@@ -105,9 +105,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} тижня'
+                    default: '{count} тижнів'
                     singular: '{count} тижня'
-                    dual: '{count} тижня'
+                    dual: '{count} тижнів'
                     paucal: '{count} тижнів'
                     plural: '{count} тижнів'
               provenance:
@@ -119,9 +119,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} місяця'
+                    default: '{count} місяців'
                     singular: '{count} місяця'
-                    dual: '{count} місяця'
+                    dual: '{count} місяців'
                     paucal: '{count} місяців'
                     plural: '{count} місяців'
               provenance:
@@ -133,9 +133,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} року'
+                    default: '{count} років'
                     singular: '{count} року'
-                    dual: '{count} року'
+                    dual: '{count} років'
                     paucal: '{count} років'
                     plural: '{count} років'
               provenance:
@@ -152,9 +152,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} мілісекунди'
+                    default: '{count} мілісекундам'
                     singular: '{count} мілісекунді'
-                    dual: '{count} мілісекунди'
+                    dual: '{count} мілісекундам'
                     paucal: '{count} мілісекундам'
                     plural: '{count} мілісекундам'
               provenance:
@@ -166,9 +166,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} секунди'
+                    default: '{count} секундам'
                     singular: '{count} секунді'
-                    dual: '{count} секунди'
+                    dual: '{count} секундам'
                     paucal: '{count} секундам'
                     plural: '{count} секундам'
               provenance:
@@ -180,9 +180,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} хвилини'
+                    default: '{count} хвилинам'
                     singular: '{count} хвилині'
-                    dual: '{count} хвилини'
+                    dual: '{count} хвилинам'
                     paucal: '{count} хвилинам'
                     plural: '{count} хвилинам'
               provenance:
@@ -194,9 +194,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} години'
+                    default: '{count} годинам'
                     singular: '{count} годині'
-                    dual: '{count} години'
+                    dual: '{count} годинам'
                     paucal: '{count} годинам'
                     plural: '{count} годинам'
               provenance:
@@ -208,9 +208,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} дня'
+                    default: '{count} дням'
                     singular: '{count} дню'
-                    dual: '{count} дня'
+                    dual: '{count} дням'
                     paucal: '{count} дням'
                     plural: '{count} дням'
               provenance:
@@ -222,9 +222,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} тижня'
+                    default: '{count} тижням'
                     singular: '{count} тижню'
-                    dual: '{count} тижня'
+                    dual: '{count} тижням'
                     paucal: '{count} тижням'
                     plural: '{count} тижням'
               provenance:
@@ -236,9 +236,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} місяця'
+                    default: '{count} місяцям'
                     singular: '{count} місяцю'
-                    dual: '{count} місяця'
+                    dual: '{count} місяцям'
                     paucal: '{count} місяцям'
                     plural: '{count} місяцям'
               provenance:
@@ -250,9 +250,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} року'
+                    default: '{count} рокам'
                     singular: '{count} року'
-                    dual: '{count} року'
+                    dual: '{count} рокам'
                     paucal: '{count} рокам'
                     plural: '{count} рокам'
               provenance:
@@ -269,7 +269,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} мілісекунди'
+                    default: '{count} мілісекунд'
                     singular: '{count} мілісекунду'
                     dual: '{count} мілісекунди'
                     paucal: '{count} мілісекунди'
@@ -283,7 +283,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} секунди'
+                    default: '{count} секунд'
                     singular: '{count} секунду'
                     dual: '{count} секунди'
                     paucal: '{count} секунди'
@@ -297,7 +297,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} хвилини'
+                    default: '{count} хвилин'
                     singular: '{count} хвилину'
                     dual: '{count} хвилини'
                     paucal: '{count} хвилини'
@@ -311,7 +311,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} години'
+                    default: '{count} годин'
                     singular: '{count} годину'
                     dual: '{count} години'
                     paucal: '{count} години'
@@ -346,9 +346,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} мілісекунди'
+                    default: '{count} мілісекундами'
                     singular: '{count} мілісекундою'
-                    dual: '{count} мілісекунди'
+                    dual: '{count} мілісекундами'
                     paucal: '{count} мілісекундами'
                     plural: '{count} мілісекундами'
               provenance:
@@ -360,9 +360,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} секунди'
+                    default: '{count} секундами'
                     singular: '{count} секундою'
-                    dual: '{count} секунди'
+                    dual: '{count} секундами'
                     paucal: '{count} секундами'
                     plural: '{count} секундами'
               provenance:
@@ -374,9 +374,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} хвилини'
+                    default: '{count} хвилинами'
                     singular: '{count} хвилиною'
-                    dual: '{count} хвилини'
+                    dual: '{count} хвилинами'
                     paucal: '{count} хвилинами'
                     plural: '{count} хвилинами'
               provenance:
@@ -388,9 +388,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} години'
+                    default: '{count} годинами'
                     singular: '{count} годиною'
-                    dual: '{count} години'
+                    dual: '{count} годинами'
                     paucal: '{count} годинами'
                     plural: '{count} годинами'
               provenance:
@@ -402,9 +402,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} дня'
+                    default: '{count} днями'
                     singular: '{count} днем'
-                    dual: '{count} дня'
+                    dual: '{count} днями'
                     paucal: '{count} днями'
                     plural: '{count} днями'
               provenance:
@@ -416,9 +416,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} тижня'
+                    default: '{count} тижнями'
                     singular: '{count} тижнем'
-                    dual: '{count} тижня'
+                    dual: '{count} тижнями'
                     paucal: '{count} тижнями'
                     plural: '{count} тижнями'
               provenance:
@@ -430,9 +430,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} місяця'
+                    default: '{count} місяцями'
                     singular: '{count} місяцем'
-                    dual: '{count} місяця'
+                    dual: '{count} місяцями'
                     paucal: '{count} місяцями'
                     plural: '{count} місяцями'
               provenance:
@@ -444,9 +444,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} року'
+                    default: '{count} роками'
                     singular: '{count} роком'
-                    dual: '{count} року'
+                    dual: '{count} роками'
                     paucal: '{count} роками'
                     plural: '{count} роками'
               provenance:
@@ -463,9 +463,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} мілісекунди'
+                    default: '{count} мілісекундах'
                     singular: '{count} мілісекунді'
-                    dual: '{count} мілісекунди'
+                    dual: '{count} мілісекундах'
                     paucal: '{count} мілісекундах'
                     plural: '{count} мілісекундах'
               provenance:
@@ -477,9 +477,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} секунди'
+                    default: '{count} секундах'
                     singular: '{count} секунді'
-                    dual: '{count} секунди'
+                    dual: '{count} секундах'
                     paucal: '{count} секундах'
                     plural: '{count} секундах'
               provenance:
@@ -491,9 +491,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} хвилини'
+                    default: '{count} хвилинах'
                     singular: '{count} хвилині'
-                    dual: '{count} хвилини'
+                    dual: '{count} хвилинах'
                     paucal: '{count} хвилинах'
                     plural: '{count} хвилинах'
               provenance:
@@ -505,9 +505,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} години'
+                    default: '{count} годинах'
                     singular: '{count} годині'
-                    dual: '{count} години'
+                    dual: '{count} годинах'
                     paucal: '{count} годинах'
                     plural: '{count} годинах'
               provenance:
@@ -519,9 +519,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} дня'
+                    default: '{count} днях'
                     singular: '{count} дні'
-                    dual: '{count} дня'
+                    dual: '{count} днях'
                     paucal: '{count} днях'
                     plural: '{count} днях'
               provenance:
@@ -533,9 +533,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} тижня'
+                    default: '{count} тижнях'
                     singular: '{count} тижні'
-                    dual: '{count} тижня'
+                    dual: '{count} тижнях'
                     paucal: '{count} тижнях'
                     plural: '{count} тижнях'
               provenance:
@@ -547,9 +547,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} місяця'
+                    default: '{count} місяцях'
                     singular: '{count} місяці'
-                    dual: '{count} місяця'
+                    dual: '{count} місяцях'
                     paucal: '{count} місяцях'
                     plural: '{count} місяцях'
               provenance:
@@ -561,9 +561,9 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} року'
+                    default: '{count} роках'
                     singular: '{count} році'
-                    dual: '{count} року'
+                    dual: '{count} роках'
                     paucal: '{count} роках'
                     plural: '{count} роках'
               provenance:
@@ -585,7 +585,7 @@ surfaces:
     dataUnitSuffixes:
       paucal: '_Paucal'
       plural: '_Plural'
-    dataUnitNonIntegralForm: 'plural'
+    dataUnitNonIntegralForm: 'many'
     timeUnitGenders:
       millisecond: 'feminine'
       second: 'feminine'
@@ -827,39 +827,51 @@ surfaces:
     dataUnits:
       bit:
         forms:
-          default: 'біт'
+          default: 'бітів'
+          singular: 'біт'
           paucal: 'біти'
           plural: 'бітів'
+          many: 'біта'
         symbol: 'b'
       byte:
         forms:
-          default: 'байт'
+          default: 'байтів'
+          singular: 'байт'
           paucal: 'байти'
           plural: 'байтів'
+          many: 'байта'
         symbol: 'B'
       kilobyte:
         forms:
-          default: 'кілобайт'
+          default: 'кілобайтів'
+          singular: 'кілобайт'
           paucal: 'кілобайти'
           plural: 'кілобайтів'
+          many: 'кілобайта'
         symbol: 'KB'
       megabyte:
         forms:
-          default: 'мегабайт'
+          default: 'мегабайтів'
+          singular: 'мегабайт'
           paucal: 'мегабайти'
           plural: 'мегабайтів'
+          many: 'мегабайта'
         symbol: 'MB'
       gigabyte:
         forms:
-          default: 'гігабайт'
+          default: 'гігабайтів'
+          singular: 'гігабайт'
           paucal: 'гігабайти'
           plural: 'гігабайтів'
+          many: 'гігабайта'
         symbol: 'GB'
       terabyte:
         forms:
-          default: 'терабайт'
+          default: 'терабайтів'
+          singular: 'терабайт'
           paucal: 'терабайти'
           plural: 'терабайтів'
+          many: 'терабайта'
         symbol: 'TB'
       decimalKilobyte:
         forms:
@@ -867,6 +879,7 @@ surfaces:
           singular: 'кілобайт'
           paucal: 'кілобайти'
           plural: 'кілобайтів'
+          many: 'кілобайта'
         symbol: 'kB'
       decimalMegabyte:
         forms:
@@ -874,6 +887,7 @@ surfaces:
           singular: 'мегабайт'
           paucal: 'мегабайти'
           plural: 'мегабайтів'
+          many: 'мегабайта'
         symbol: 'MB'
       decimalGigabyte:
         forms:
@@ -881,6 +895,7 @@ surfaces:
           singular: 'гігабайт'
           paucal: 'гігабайти'
           plural: 'гігабайтів'
+          many: 'гігабайта'
         symbol: 'GB'
       decimalTerabyte:
         forms:
@@ -888,6 +903,7 @@ surfaces:
           singular: 'терабайт'
           paucal: 'терабайти'
           plural: 'терабайтів'
+          many: 'терабайта'
         symbol: 'TB'
       decimalPetabyte:
         forms:
@@ -895,6 +911,7 @@ surfaces:
           singular: 'петабайт'
           paucal: 'петабайти'
           plural: 'петабайтів'
+          many: 'петабайта'
         symbol: 'PB'
       decimalExabyte:
         forms:
@@ -902,6 +919,7 @@ surfaces:
           singular: 'ексабайт'
           paucal: 'ексабайти'
           plural: 'ексабайтів'
+          many: 'ексабайта'
         symbol: 'EB'
       binaryKibibyte:
         forms:
@@ -909,6 +927,7 @@ surfaces:
           singular: 'кібібайт'
           paucal: 'кібібайти'
           plural: 'кібібайтів'
+          many: 'кібібайта'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
@@ -916,6 +935,7 @@ surfaces:
           singular: 'мебібайт'
           paucal: 'мебібайти'
           plural: 'мебібайтів'
+          many: 'мебібайта'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
@@ -923,6 +943,7 @@ surfaces:
           singular: 'гібібайт'
           paucal: 'гібібайти'
           plural: 'гібібайтів'
+          many: 'гібібайта'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
@@ -930,6 +951,7 @@ surfaces:
           singular: 'тебібайт'
           paucal: 'тебібайти'
           plural: 'тебібайтів'
+          many: 'тебібайта'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
@@ -937,6 +959,7 @@ surfaces:
           singular: 'пебібайт'
           paucal: 'пебібайти'
           plural: 'пебібайтів'
+          many: 'пебібайта'
         symbol: 'PiB'
     timeUnits:
       millisecond:
@@ -1074,33 +1097,38 @@ surfaces:
           value: 1000000000000000000
           gender: 'masculine'
           singular: 'квінтильйон'
-          paucal: 'квінтильйона'
+          paucal: 'квінтильйони'
           plural: 'квінтильйонів'
+          other: 'квінтильйона'
         -
           value: 1000000000000000
           gender: 'masculine'
           singular: 'квадрильйон'
-          paucal: 'квадрильйона'
+          paucal: 'квадрильйони'
           plural: 'квадрильйонів'
+          other: 'квадрильйона'
         -
           value: 1000000000000
           gender: 'masculine'
           singular: 'трильйон'
-          paucal: 'трильйона'
+          paucal: 'трильйони'
           plural: 'трильйонів'
+          other: 'трильйона'
         -
           value: 1000000000
           gender: 'masculine'
           singular: 'мільярд'
-          paucal: 'мільярда'
+          paucal: 'мільярди'
           plural: 'мільярдів'
+          other: 'мільярда'
           ordinalStem: 'мільярдн'
         -
           value: 1000000
           gender: 'masculine'
           singular: 'мільйон'
-          paucal: 'мільйона'
+          paucal: 'мільйони'
           plural: 'мільйонів'
+          other: 'мільйона'
           ordinalStem: 'мільйонн'
         -
           value: 1000
@@ -1108,6 +1136,7 @@ surfaces:
           singular: 'тисяча'
           paucal: 'тисячі'
           plural: 'тисяч'
+          other: 'тисячі'
           ordinalStem: 'тисячн'
       endings:
         masculine:
@@ -1189,18 +1218,23 @@ surfaces:
         'тисяч': 1000
         'мільйон': 1000000
         'мільйона': 1000000
+        'мільйони': 1000000
         'мільйонів': 1000000
         'мільярд': 1000000000
         'мільярда': 1000000000
+        'мільярди': 1000000000
         'мільярдів': 1000000000
         'трильйон': 1000000000000
         'трильйона': 1000000000000
+        'трильйони': 1000000000000
         'трильйонів': 1000000000000
         'квадрильйон': 1000000000000000
         'квадрильйона': 1000000000000000
+        'квадрильйони': 1000000000000000
         'квадрильйонів': 1000000000000000
         'квінтильйон': 1000000000000000000
         'квінтильйона': 1000000000000000000
+        'квінтильйони': 1000000000000000000
         'квінтильйонів': 1000000000000000000
       ordinalNumberToWordsKind: 'self'
       ordinalGenderVariant: 'all'
@@ -2037,10 +2071,14 @@ surfaces:
         defaultSuffix: '-й'
       feminine:
         defaultSuffix: '-а'
+        lastTwoDigitSuffixes:
+          13: '-а'
         lastDigitSuffixes:
           3: '-я'
       neuter:
         defaultSuffix: '-е'
+        lastTwoDigitSuffixes:
+          13: '-е'
         lastDigitSuffixes:
           3: '-є'
 

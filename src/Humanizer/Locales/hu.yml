@@ -734,7 +734,7 @@ surfaces:
       millisecond:
         symbol: 'ms'
       second:
-        symbol: 'm'
+        symbol: 'mp'
       minute:
         symbol: 'p'
       hour:

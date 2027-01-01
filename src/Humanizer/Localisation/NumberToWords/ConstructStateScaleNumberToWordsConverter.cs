@@ -106,7 +106,8 @@ class ConstructStateScaleNumberToWordsConverter(ConstructStateScaleNumberToWords
             return profile.UnitsFeminine[(int)thousands] + profile.ThousandsPluralSuffix;
         }
 
-        return ConvertPositive(thousands, profile.DefaultGender) + profile.ThousandsSingularSuffix;
+        // The count agrees with the masculine thousand word, not with the counted noun.
+        return ConvertPositive(thousands, GrammaticalGender.Masculine) + profile.ThousandsSingularSuffix;
     }
 
     string BuildHundredsPart(int hundreds) =>

@@ -361,6 +361,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    pluralRule: 'singular-ending-in-one'
     dataUnitFallbackTransform: 'trim-trailing-s'
     timeUnitGenders:
       millisecond: 'feminine'
@@ -382,6 +383,7 @@ surfaces:
           multiple:
             forms:
               default: 'millisekúndum'
+              singular: 'millisekúndu'
             beforeCount: 'fyrir'
         second:
           single: 'fyrir einni sekúndu'
@@ -419,6 +421,7 @@ surfaces:
           multiple:
             forms:
               default: 'vikum'
+              singular: 'viku'
             beforeCount: 'fyrir'
         month:
           single: 'fyrir einum mánuði'
@@ -440,6 +443,7 @@ surfaces:
           multiple:
             forms:
               default: 'millisekúndur'
+              singular: 'millisekúndu'
             beforeCount: 'eftir'
         second:
           single: 'eftir eina sekúndu'
@@ -477,6 +481,7 @@ surfaces:
           multiple:
             forms:
               default: 'vikur'
+              singular: 'viku'
             beforeCount: 'eftir'
         month:
           single: 'eftir einn mánuð'
@@ -815,6 +820,12 @@ surfaces:
         'milljónir': 1000000
         'milljarður': 1000000000
         'milljarðar': 1000000000
+        'billjón': 1000000000000
+        'billjónir': 1000000000000
+        'billjarður': 1000000000000000
+        'billjarðar': 1000000000000000
+        'trilljón': 1000000000000000000
+        'trilljónir': 1000000000000000000
       tens:
         - 'tuttugu'
         - 'þrjátíu'
@@ -825,6 +836,12 @@ surfaces:
         - 'áttatíu'
         - 'níutíu'
       largeScales:
+        - 'trilljónir'
+        - 'trilljón'
+        - 'billjarðar'
+        - 'billjarður'
+        - 'billjónir'
+        - 'billjón'
         - 'milljarðar'
         - 'milljarður'
         - 'milljónir'

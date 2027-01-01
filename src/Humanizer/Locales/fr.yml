@@ -35,6 +35,15 @@ surfaces:
       -
         number: 0
         form: 'singular'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:
@@ -420,6 +429,9 @@ surfaces:
         quarante: 40
         cinquante: 50
         soixante: 60
+        septante: 70
+        octante: 80
+        nonante: 90
         cent: 100
         cents: 100
         mille: 1000

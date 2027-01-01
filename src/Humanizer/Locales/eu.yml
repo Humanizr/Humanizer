@@ -1329,6 +1329,9 @@ surfaces:
       defaultOrdinalSuffix: 'garren'
       matchingOrdinalSuffix: null
       ordinalSuffixMatchCharacters: null
+      ordinalTerminalReplacements:
+        bost: 'bosgarren'
+        hamabost: 'hamabosgarren'
       unitsMap: []
       tensMap: []
       hundredsMap:
@@ -1490,7 +1493,7 @@ surfaces:
         12: 'hamabigarren'
         13: 'hamahirugarren'
         14: 'hamalaugarren'
-        15: 'hamabostgarren'
+        15: 'hamabosgarren'
         16: 'hamaseigarren'
         17: 'hamazazpigarren'
         18: 'hemezortzigarren'
@@ -1500,7 +1503,7 @@ surfaces:
         22: 'hogeita bigarren'
         23: 'hogeita hirugarren'
         24: 'hogeita laugarren'
-        25: 'hogeita bostgarren'
+        25: 'hogeita bosgarren'
         26: 'hogeita seigarren'
         27: 'hogeita zazpigarren'
         28: 'hogeita zortzigarren'
@@ -1510,7 +1513,7 @@ surfaces:
         32: 'hogeita hamabigarren'
         33: 'hogeita hamahirugarren'
         34: 'hogeita hamalaugarren'
-        35: 'hogeita hamabostgarren'
+        35: 'hogeita hamabosgarren'
         36: 'hogeita hamaseigarren'
         37: 'hogeita hamazazpigarren'
         38: 'hogeita hemezortzigarren'
@@ -1520,7 +1523,7 @@ surfaces:
         42: 'berrogeita bigarren'
         43: 'berrogeita hirugarren'
         44: 'berrogeita laugarren'
-        45: 'berrogeita bostgarren'
+        45: 'berrogeita bosgarren'
         46: 'berrogeita seigarren'
         47: 'berrogeita zazpigarren'
         48: 'berrogeita zortzigarren'
@@ -1530,7 +1533,7 @@ surfaces:
         52: 'berrogeita hamabigarren'
         53: 'berrogeita hamahirugarren'
         54: 'berrogeita hamalaugarren'
-        55: 'berrogeita hamabostgarren'
+        55: 'berrogeita hamabosgarren'
         56: 'berrogeita hamaseigarren'
         57: 'berrogeita hamazazpigarren'
         58: 'berrogeita hemezortzigarren'
@@ -1540,7 +1543,7 @@ surfaces:
         62: 'hirurogeita bigarren'
         63: 'hirurogeita hirugarren'
         64: 'hirurogeita laugarren'
-        65: 'hirurogeita bostgarren'
+        65: 'hirurogeita bosgarren'
         66: 'hirurogeita seigarren'
         67: 'hirurogeita zazpigarren'
         68: 'hirurogeita zortzigarren'
@@ -1550,7 +1553,7 @@ surfaces:
         72: 'hirurogeita hamabigarren'
         73: 'hirurogeita hamahirugarren'
         74: 'hirurogeita hamalaugarren'
-        75: 'hirurogeita hamabostgarren'
+        75: 'hirurogeita hamabosgarren'
         76: 'hirurogeita hamaseigarren'
         77: 'hirurogeita hamazazpigarren'
         78: 'hirurogeita hemezortzigarren'
@@ -1560,7 +1563,7 @@ surfaces:
         82: 'laurogeita bigarren'
         83: 'laurogeita hirugarren'
         84: 'laurogeita laugarren'
-        85: 'laurogeita bostgarren'
+        85: 'laurogeita bosgarren'
         86: 'laurogeita seigarren'
         87: 'laurogeita zazpigarren'
         88: 'laurogeita zortzigarren'
@@ -1570,7 +1573,7 @@ surfaces:
         92: 'laurogeita hamabigarren'
         93: 'laurogeita hamahirugarren'
         94: 'laurogeita hamalaugarren'
-        95: 'laurogeita hamabostgarren'
+        95: 'laurogeita hamabosgarren'
         96: 'laurogeita hamaseigarren'
         97: 'laurogeita hamazazpigarren'
         98: 'laurogeita hemezortzigarren'
@@ -1749,6 +1752,7 @@ surfaces:
         hamabigarren: 12
         hamahirugarren: 13
         hamalaugarren: 14
+        hamabosgarren: 15
         hamabostgarren: 15
         hamaseigarren: 16
         hamazazpigarren: 17
@@ -1759,6 +1763,7 @@ surfaces:
         hogeita bigarren: 22
         hogeita hirugarren: 23
         hogeita laugarren: 24
+        hogeita bosgarren: 25
         hogeita bostgarren: 25
         hogeita seigarren: 26
         hogeita zazpigarren: 27
@@ -1769,6 +1774,7 @@ surfaces:
         hogeita hamabigarren: 32
         hogeita hamahirugarren: 33
         hogeita hamalaugarren: 34
+        hogeita hamabosgarren: 35
         hogeita hamabostgarren: 35
         hogeita hamaseigarren: 36
         hogeita hamazazpigarren: 37
@@ -1779,6 +1785,7 @@ surfaces:
         berrogeita bigarren: 42
         berrogeita hirugarren: 43
         berrogeita laugarren: 44
+        berrogeita bosgarren: 45
         berrogeita bostgarren: 45
         berrogeita seigarren: 46
         berrogeita zazpigarren: 47
@@ -1789,6 +1796,7 @@ surfaces:
         berrogeita hamabigarren: 52
         berrogeita hamahirugarren: 53
         berrogeita hamalaugarren: 54
+        berrogeita hamabosgarren: 55
         berrogeita hamabostgarren: 55
         berrogeita hamaseigarren: 56
         berrogeita hamazazpigarren: 57
@@ -1799,6 +1807,7 @@ surfaces:
         hirurogeita bigarren: 62
         hirurogeita hirugarren: 63
         hirurogeita laugarren: 64
+        hirurogeita bosgarren: 65
         hirurogeita bostgarren: 65
         hirurogeita seigarren: 66
         hirurogeita zazpigarren: 67
@@ -1809,6 +1818,7 @@ surfaces:
         hirurogeita hamabigarren: 72
         hirurogeita hamahirugarren: 73
         hirurogeita hamalaugarren: 74
+        hirurogeita hamabosgarren: 75
         hirurogeita hamabostgarren: 75
         hirurogeita hamaseigarren: 76
         hirurogeita hamazazpigarren: 77
@@ -1819,6 +1829,7 @@ surfaces:
         laurogeita bigarren: 82
         laurogeita hirugarren: 83
         laurogeita laugarren: 84
+        laurogeita bosgarren: 85
         laurogeita bostgarren: 85
         laurogeita seigarren: 86
         laurogeita zazpigarren: 87
@@ -1829,6 +1840,7 @@ surfaces:
         laurogeita hamabigarren: 92
         laurogeita hamahirugarren: 93
         laurogeita hamalaugarren: 94
+        laurogeita hamabosgarren: 95
         laurogeita hamabostgarren: 95
         laurogeita hamaseigarren: 96
         laurogeita hamazazpigarren: 97

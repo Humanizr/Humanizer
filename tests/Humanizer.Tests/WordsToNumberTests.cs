@@ -5,6 +5,25 @@ namespace Humanizer.Tests;
 [UseCulture("en-US")]
 public class WordsToNumberTests_US
 {
+    [Theory]
+    [InlineData("en", "")]
+    [InlineData("en", " ")]
+    [InlineData("de", "\t")]
+    [InlineData("fr", "  ")]
+    [InlineData("ja", "\u3000")]
+    [InlineData("cy", " ")]
+    public void TryToNumberReturnsFalseForBlankInput(string cultureName, string words)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.False(words.TryToNumber(out var number, culture));
+        Assert.Equal(0, number);
+        Assert.False(words.TryToNumber(out number, culture, out var unrecognizedWord));
+        Assert.Equal(0, number);
+        Assert.Equal(words, unrecognizedWord);
+        Assert.Throws<ArgumentException>(() => words.ToNumber(culture));
+    }
+
     [Fact]
     public void SupportsLongRangeValues_US()
     {
@@ -1941,7 +1960,7 @@ public class WordsToNumberTests_Tamil
 {
     [Theory]
     [InlineData("நூறு கோடியே பத்து இலட்சத்து ஒன்று", 1001000001L, null)]
-    [InlineData("ஒரு கோடியே ஏழாயிரத்து பதினெட்டு", 4325010007018L, null)]
+    [InlineData("ஒரு கோடியே ஏழாயிரத்து பதினெட்டு", 10007018L, null)]
     public void TryToNumber_ValidInput_Tamil(string words, long expectedNumber, string? expectedUnrecognizedWord)
     {
         Assert.True(words.TryToNumber(out var parsedNumber, CultureInfo.CurrentCulture, out var unrecognizedWord));
@@ -2010,5 +2029,140 @@ public class WordsToNumberTests_UzbekCyrillic
         Assert.False(words.TryToNumber(out var parsedNumber, CultureInfo.CurrentCulture, out var unrecognizedWord));
         Assert.Equal(expectedUnrecognizedWord, unrecognizedWord);
         Assert.Equal(expectedNumber, parsedNumber);
+    }
+}
+
+public class WordsToNumberTests_CatalanOrdinals
+{
+    static readonly CultureInfo Catalan = new("ca");
+
+    [Theory]
+    [InlineData(16)]
+    [InlineData(17)]
+    [InlineData(18)]
+    [InlineData(19)]
+    [InlineData(40)]
+    [InlineData(50)]
+    [InlineData(116)]
+    [InlineData(119)]
+    [InlineData(140)]
+    [InlineData(150)]
+    [InlineData(1002)]
+    [InlineData(1015)]
+    [InlineData(1018)]
+    [InlineData(2117)]
+    [InlineData(200)]
+    [InlineData(900)]
+    [InlineData(1100)]
+    [InlineData(2000)]
+    [InlineData(3500)]
+    [InlineData(1000040)]
+    [InlineData(2000000)]
+    [InlineData(1000000000)]
+    [InlineData(1002000000)]
+    public void OrdinalWordsRoundTrip(int number)
+    {
+        Assert.Equal(number, number.ToOrdinalWords(GrammaticalGender.Masculine, Catalan).ToNumber(Catalan));
+        Assert.Equal(number, number.ToOrdinalWords(GrammaticalGender.Feminine, Catalan).ToNumber(Catalan));
+    }
+
+    [Theory]
+    [InlineData("quarantaè", 40)]
+    [InlineData("cinquantaena", 50)]
+    public void EarlierSpellingsAreStillRead(string words, int expectedNumber) =>
+        Assert.Equal(expectedNumber, words.ToNumber(Catalan));
+}
+
+public class WordsToNumberTests_MinusSign
+{
+    [Theory]
+    [InlineData("en", "-5th", -5)]
+    [InlineData("en-US", " -22nd ", -22)]
+    [InlineData("ga", "-1ú", -1)]
+    [InlineData("gl", "-1.º", -1)]
+    [InlineData("pt", "-1º", -1)]
+    [InlineData("pt-BR", "-1º", -1)]
+    [InlineData("da", "-1000", -1000)]
+    [InlineData("da", "-3.", -3)]
+    [InlineData("de", "-1000", -1000)]
+    [InlineData("de", "-1.000", -1000)]
+    [InlineData("de", "-3.", -3)]
+    [InlineData("de-CH", "-1000", -1000)]
+    [InlineData("de-LI", "-1000", -1000)]
+    [InlineData("hu", "-1000", -1000)]
+    [InlineData("hu", "-3.", -3)]
+    public void MinusSignBeforeDigitsIsKept(string cultureName, string words, long expected)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.Equal(expected, words.ToNumber(culture));
+        Assert.True(words.TryToNumber(out var parsedNumber, culture));
+        Assert.Equal(expected, parsedNumber);
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("ga")]
+    [InlineData("gl")]
+    [InlineData("pt")]
+    [InlineData("da")]
+    [InlineData("de")]
+    [InlineData("hu")]
+    public void NegativeOrdinalsRoundTrip(string cultureName)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        foreach (var number in new[] { -1, -2, -3, -11, -21, -100, -1000, 1, 21 })
+        {
+            Assert.Equal(number, number.Ordinalize(culture).ToNumber(culture));
+        }
+    }
+}
+
+public class WordsToNumberTests_BareAffixes
+{
+    [Theory]
+    [InlineData("zh-Hans", "负", "负")]
+    [InlineData("zh-Hans", "第", "第")]
+    [InlineData("zh-Hans", "负第", "负第")]
+    [InlineData("zh-Hans", " 负 第 ", "负 第")]
+    [InlineData("zh-Hant", "负", "负")]
+    [InlineData("zh-Hant", "負", "負")]
+    [InlineData("zh-Hant", "第", "第")]
+    [InlineData("ja", "マイナス", "マイナス")]
+    [InlineData("ko", "마이너스", "마이너스")]
+    [InlineData("th", "ลบ", "ลบ")]
+    [InlineData("sr", "-", "-")]
+    [InlineData("sr-Latn", "-", "-")]
+    [InlineData("am", "-", "-")]
+    [InlineData("am", "አሉታዊ", "አሉታዊ")]
+    [InlineData("gu", "નકારાત્મક", "નકારાત્મક")]
+    [InlineData("hi", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("km", "-", "-")]
+    [InlineData("km", "ទី", "ទី")]
+    [InlineData("kok", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("lo", "-", "-")]
+    [InlineData("lo", "ທີ", "ທີ")]
+    [InlineData("lo", "ລົບ", "ລົບ")]
+    [InlineData("mn", "-", "-")]
+    [InlineData("mr", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("my", "-", "-")]
+    [InlineData("ne", "ऋणात्मक", "ऋणात्मक")]
+    [InlineData("or", "ଋଣାତ୍ମକ", "ଋଣାତ୍ମକ")]
+    [InlineData("pa", "ਨਕਾਰਾਤਮਕ", "ਨਕਾਰਾਤਮਕ")]
+    [InlineData("pa-Arab", "منفی", "منفی")]
+    [InlineData("ps", "منفي", "منفي")]
+    [InlineData("ur", "منفی", "منفی")]
+    public void BareNegativeOrOrdinalPrefixReturnsFalseAndThrowsArgumentException(
+        string cultureName,
+        string words,
+        string expectedUnrecognizedWord)
+    {
+        var culture = new CultureInfo(cultureName);
+
+        Assert.False(words.TryToNumber(out var parsedNumber, culture, out var unrecognizedWord));
+        Assert.Equal(0L, parsedNumber);
+        Assert.Equal(expectedUnrecognizedWord, unrecognizedWord);
+        Assert.Throws<ArgumentException>(() => words.ToNumber(culture));
     }
 }

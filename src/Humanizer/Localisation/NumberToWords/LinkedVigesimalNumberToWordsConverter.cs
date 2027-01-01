@@ -9,7 +9,18 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
     readonly LinkedVigesimalNumberToWordsProfile profile = profile;
 
     /// <inheritdoc />
-    public override string Convert(long number)
+    public override string Convert(long number) =>
+        ConvertCore(number, false);
+
+    /// <inheritdoc/>
+    public override string Convert(long number, GrammaticalGender gender, bool addAnd = true) =>
+        ConvertCore(number, gender == GrammaticalGender.Feminine);
+
+    /// <inheritdoc/>
+    public override string Convert(long number, WordForm wordForm, GrammaticalGender gender, bool addAnd = true) =>
+        Convert(number, gender, addAnd);
+
+    string ConvertCore(long number, bool feminine)
     {
         if (number == 0)
         {
@@ -21,10 +32,10 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
             var magnitude = number == long.MinValue
                 ? (ulong)long.MaxValue + 1UL
                 : (ulong)-number;
-            return profile.NegativeWord + profile.NegativeJoiner + ConvertPositive(magnitude);
+            return profile.NegativeWord + profile.NegativeJoiner + ConvertPositive(magnitude, feminine);
         }
 
-        return ConvertPositive((ulong)number);
+        return ConvertPositive((ulong)number, feminine);
     }
 
     /// <inheritdoc />
@@ -51,11 +62,13 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
         return ConvertPositive(number) + profile.OrdinalSuffix;
     }
 
-    string ConvertPositive(ulong number)
+    string ConvertPositive(ulong number, bool feminine = false)
     {
         if (number < (ulong)profile.Words.Length)
         {
-            return profile.Words[(int)number];
+            return feminine && profile.FeminineWords.TryGetValue((int)number, out var word)
+                ? word
+                : profile.Words[(int)number];
         }
 
         var parts = new List<string>();
@@ -80,7 +93,7 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
 
         if (remainder > 0)
         {
-            var renderedRemainder = ConvertPositive(remainder);
+            var renderedRemainder = ConvertPositive(remainder, feminine);
             if (remainder < (ulong)profile.TerminalRemainderThreshold)
             {
                 parts.Add(profile.GetTerminalRemainderJoiner(renderedRemainder));
@@ -113,8 +126,32 @@ class LinkedVigesimalNumberToWordsConverter(LinkedVigesimalNumberToWordsProfile 
             }
         }
 
+        if (scale.CountFirst)
+        {
+            return FormatCountFirst(count, scale, hasRemainder);
+        }
+
         var name = hasRemainder && scale.NameWithRemainder.Length > 0 ? scale.NameWithRemainder : scale.Name;
         return name + scale.CountJoiner + ConvertPositive(count);
+    }
+
+    // Only the lowest part of the count agrees with the scale noun, so it reuses the count overrides.
+    string FormatCountFirst(ulong count, LinkedVigesimalScale scale, bool hasRemainder)
+    {
+        var last = count % (ulong)profile.Words.Length;
+        if (last == 0 || last == count)
+        {
+            return ConvertPositive(count) + scale.CountJoiner + scale.Name;
+        }
+
+        var renderedLast = last == 1
+            ? ConvertPositive(last) + scale.CountJoiner + scale.Name
+            : FormatScale(last, scale, hasRemainder);
+        return string.Join(
+            profile.PartJoiner,
+            ConvertPositive(count - last),
+            profile.GetTerminalRemainderJoiner(renderedLast),
+            renderedLast);
     }
 }
 
@@ -131,6 +168,7 @@ sealed class LinkedVigesimalNumberToWordsProfile(
     string ordinalSuffix,
     string[] words,
     LinkedVigesimalScale[] scales,
+    FrozenDictionary<int, string>? feminineWords = null,
     FrozenDictionary<int, string>? ordinalExceptions = null,
     string terminalRemainderAlternateJoiner = "",
     string terminalRemainderAlternateJoinerInitials = "")
@@ -157,6 +195,8 @@ sealed class LinkedVigesimalNumberToWordsProfile(
     public string[] Words { get; } = ValidateWords(words);
     /// <summary>Gets descending scale rows.</summary>
     public LinkedVigesimalScale[] Scales { get; } = ValidateScales(scales);
+    /// <summary>Gets the feminine words that replace <see cref="Words"/> in the last part of a number.</summary>
+    public FrozenDictionary<int, string> FeminineWords { get; } = feminineWords ?? FrozenDictionary<int, string>.Empty;
     /// <summary>Gets exact ordinal words keyed by numeric value.</summary>
     public FrozenDictionary<int, string> OrdinalExceptions { get; } = ordinalExceptions ?? FrozenDictionary<int, string>.Empty;
 
@@ -213,6 +253,7 @@ sealed class LinkedVigesimalNumberToWordsProfile(
 /// <param name="CountJoiner">The joiner between scale noun and generated count.</param>
 /// <param name="CountOverrides">Exact scale-count phrases keyed by count.</param>
 /// <param name="CountOverridesWithRemainder">Exact scale-count phrases keyed by count when followed by a lower-order remainder.</param>
+/// <param name="CountFirst">Whether generated counts come before the scale noun instead of after it.</param>
 readonly record struct LinkedVigesimalScale(
     long Value,
     string One,
@@ -221,4 +262,5 @@ readonly record struct LinkedVigesimalScale(
     string NameWithRemainder,
     string CountJoiner,
     FrozenDictionary<int, string> CountOverrides,
-    FrozenDictionary<int, string> CountOverridesWithRemainder);
+    FrozenDictionary<int, string> CountOverridesWithRemainder,
+    bool CountFirst = false);

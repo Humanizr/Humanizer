@@ -163,11 +163,13 @@ public class GeneratedFormatterPhraseTableTests
 
         Assert.Equal("pred", pastDay.Multiple?.BeforeCountText);
         Assert.Equal("dnevi", pastDay.Multiple?.Forms.Default);
-        Assert.Equal("dnevoma", pastDay.Multiple?.Forms.Singular);
+        Assert.Equal("dnevom", pastDay.Multiple?.Forms.Singular);
+        Assert.Equal("dnevoma", pastDay.Multiple?.Forms.Dual);
         Assert.Null(pastDay.Multiple?.Forms.Paucal);
 
         Assert.Equal("dni", timeSpanDay.Multiple?.Forms.Default);
-        Assert.Equal("dneva", timeSpanDay.Multiple?.Forms.Singular);
+        Assert.Equal("dan", timeSpanDay.Multiple?.Forms.Singular);
+        Assert.Equal("dneva", timeSpanDay.Multiple?.Forms.Dual);
         Assert.Null(timeSpanDay.Multiple?.Forms.Paucal);
 
         Assert.Equal("bajt", dataUnitByte.Forms?.Singular);

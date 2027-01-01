@@ -139,57 +139,65 @@ surfaces:
           numeric: '1 milisegundo'
           words: 'isang milisegundo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'milisegundo'
+            default: '{count}{prep} milisegundo'
       second:
         single:
           numeric: '1 segundo'
           words: 'isang segundo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'segundo'
+            default: '{count}{prep} segundo'
       minute:
         single:
           numeric: '1 minuto'
           words: 'isang minuto'
         multiple:
+          countPlacement: none
           forms:
-            default: 'minuto'
+            default: '{count}{prep} minuto'
       hour:
         single:
           numeric: '1 oras'
           words: 'isang oras'
         multiple:
+          countPlacement: none
           forms:
-            default: 'oras'
+            default: '{count}{prep} oras'
       day:
         single:
           numeric: '1 araw'
           words: 'isang araw'
         multiple:
+          countPlacement: none
           forms:
-            default: 'araw'
+            default: '{count}{prep} araw'
       week:
         single:
           numeric: '1 linggo'
           words: 'isang linggo'
         multiple:
+          countPlacement: none
           forms:
-            default: 'linggo'
+            default: '{count}{prep} linggo'
       month:
         single:
           numeric: '1 buwan'
           words: 'isang buwan'
         multiple:
+          countPlacement: none
           forms:
-            default: 'buwan'
+            default: '{count}{prep} buwan'
       year:
         single:
           numeric: '1 taon'
           words: 'isang taon'
         multiple:
+          countPlacement: none
           forms:
-            default: 'taon'
+            default: '{count}{prep} taon'
     dataUnits:
       bit:
         forms:
@@ -345,32 +353,32 @@ surfaces:
           name: 'libo'
       scaleLinkRules:
         -
-          suffix: ' isa'
-          replacement: ' isang'
+          suffix: 'isa'
+          replacement: 'isang'
         -
-          suffix: ' dalawa'
-          replacement: ' dalawang'
+          suffix: 'dalawa'
+          replacement: 'dalawang'
         -
-          suffix: ' tatlo'
-          replacement: ' tatlong'
+          suffix: 'tatlo'
+          replacement: 'tatlong'
         -
-          suffix: ' apat'
-          replacement: ' apat na'
+          suffix: 'apat'
+          replacement: 'apat na'
         -
-          suffix: ' lima'
-          replacement: ' limang'
+          suffix: 'lima'
+          replacement: 'limang'
         -
-          suffix: ' anim'
-          replacement: ' anim na'
+          suffix: 'anim'
+          replacement: 'anim na'
         -
-          suffix: ' pito'
-          replacement: ' pitong'
+          suffix: 'pito'
+          replacement: 'pitong'
         -
-          suffix: ' walo'
-          replacement: ' walong'
+          suffix: 'walo'
+          replacement: 'walong'
         -
-          suffix: ' siyam'
-          replacement: ' siyam na'
+          suffix: 'siyam'
+          replacement: 'siyam na'
 
     parse:
       decimalMarker: 'tuldok'
@@ -410,6 +418,7 @@ surfaces:
         - 't'
       ignoredTokens:
         - 'at'
+        - 'na'
       negativePrefixes:
         - 'minus '
 
@@ -451,6 +460,8 @@ surfaces:
 
   formatter:
     engine: 'profiled'
+    # A number in words takes a linker before the noun: dalawang minuto, apat na minuto.
+    secondaryPlaceholderMode: 'filipino-linker'
 
   ordinal:
     numeric:
@@ -543,8 +554,10 @@ surfaces:
       - 'singkuwenta-siyete'
       - 'singkuwenta-otso'
       - 'singkuwenta-nuwebe'
-    min0: 'ala {hour} ng {dayPeriod}'
-    defaultTemplate: 'ala {hour} {minutes} ng {dayPeriod}'
+    singularArticle: 'ala'
+    pluralArticle: 'alas'
+    min0: '{article} {hour} ng {dayPeriod}'
+    defaultTemplate: '{article} {hour} {minutes} ng {dayPeriod}'
     earlyMorning: 'umaga'
     morning: 'umaga'
     afternoon: 'hapon'

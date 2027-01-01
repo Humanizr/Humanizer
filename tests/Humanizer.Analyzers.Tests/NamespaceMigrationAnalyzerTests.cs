@@ -39,6 +39,14 @@ class TestClass { }
                 .WithArguments("Humanizer.Bytes"));
     }
 
+    [Theory]
+    [InlineData("using Size = Humanizer.ByteSize;")]
+    [InlineData("using static Humanizer.Configurator;")]
+    [InlineData("using Size = Humanizer.BytesExtra.ByteSize;")]
+    [InlineData("using Humanizer.Bytes.Custom;")]
+    public async Task UsingOutsideTheOldNamespaces_NoDiagnostic(string directive) =>
+        await VerifyCS.VerifyAnalyzerAsync(directive);
+
     [Fact]
     public async Task UsingHumanizerLocalisation_Diagnostic()
     {

@@ -18,7 +18,7 @@ surfaces:
 
   list:
     engine: 'conjunction'
-    value: 'û'
+    value: 'و'
 
   phrases:
     relativeDate:
@@ -193,26 +193,32 @@ surfaces:
         forms:
           default: 'بیت'
         symbol: 'b'
+        template: '{unit}'
       byte:
         forms:
           default: 'بایت'
         symbol: 'B'
+        template: '{unit}'
       kilobyte:
         forms:
           default: 'کیلۆبایت'
         symbol: 'KB'
+        template: '{unit}'
       megabyte:
         forms:
           default: 'مێگابایت'
         symbol: 'MB'
+        template: '{unit}'
       gigabyte:
         forms:
           default: 'گیگابایت'
         symbol: 'GB'
+        template: '{unit}'
       terabyte:
         forms:
           default: 'تێرابایت'
         symbol: 'TB'
+        template: '{unit}'
       decimalKilobyte:
         forms:
           default: 'کیلۆبایت'
@@ -391,6 +397,13 @@ surfaces:
         'دە': 10
         'یازدە': 11
         'دوازدە': 12
+        'سێزدە': 13
+        'چواردە': 14
+        'پازدە': 15
+        'شازدە': 16
+        'حەڤدە': 17
+        'هەژدە': 18
+        'نۆزدە': 19
         'بیست': 20
         'سی': 30
         'چل': 40

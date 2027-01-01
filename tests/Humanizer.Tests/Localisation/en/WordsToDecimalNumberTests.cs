@@ -278,4 +278,18 @@ public class WordsToDecimalNumberTests
         Assert.Equal(0L, parsed);
         Assert.Equal("point", unrecognizedWord);
     }
+
+    [Fact]
+    public void RepeatedNegativePrefixInEastAsianLocaleReturnsFalseWithoutThrowing()
+    {
+        var culture = new CultureInfo("zh-Hans");
+
+        Assert.False("负负点五".TryToDecimalNumber(
+            out var parsed,
+            culture,
+            out var unrecognizedWord));
+        Assert.Equal(0m, parsed);
+        Assert.Equal("负", unrecognizedWord);
+        Assert.Throws<FormatException>(() => "负负点五".ToDecimalNumber(culture));
+    }
 }

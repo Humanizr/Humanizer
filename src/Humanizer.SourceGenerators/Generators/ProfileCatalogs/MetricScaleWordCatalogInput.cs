@@ -81,7 +81,7 @@ public sealed partial class HumanizerSourceGenerator
                         builder.Append("if (category != CardinalPluralCategory.One) break; value = ");
                         builder.Append(QuoteLiteral(scaleWord.Singular));
                     }
-                    else if (scaleWord.Two is not null || scaleWord.Few is not null)
+                    else if (scaleWord.Two is not null || scaleWord.Few is not null || scaleWord.Many is not null || scaleWord.Other is not null)
                     {
                         builder.Append("value = ");
                         builder.Append("MetricScaleWordForms.Select(category, ");
@@ -92,6 +92,18 @@ public sealed partial class HumanizerSourceGenerator
                         builder.Append(scaleWord.Two is null ? "null" : QuoteLiteral(scaleWord.Two));
                         builder.Append(", ");
                         builder.Append(scaleWord.Few is null ? "null" : QuoteLiteral(scaleWord.Few));
+                        if (scaleWord.Many is not null)
+                        {
+                            builder.Append(", many: ");
+                            builder.Append(QuoteLiteral(scaleWord.Many));
+                        }
+
+                        if (scaleWord.Other is not null)
+                        {
+                            builder.Append(", other: ");
+                            builder.Append(QuoteLiteral(scaleWord.Other));
+                        }
+
                         builder.Append(')');
                     }
                     else if (scaleWord.Singular == scaleWord.Plural)

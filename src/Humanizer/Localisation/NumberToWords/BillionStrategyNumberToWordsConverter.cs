@@ -84,7 +84,7 @@ class BillionStrategyNumberToWordsConverter(BillionStrategyNumberToWordsProfile 
         {
             parts.Add(number / 1000 == 1
                 ? profile.Cardinal.ThousandWord
-                : $"{ConvertPositive(number / 1000, GrammaticalGender.Masculine)} {profile.Cardinal.ThousandWord}");
+                : $"{ConvertPositive(number / 1000, gender)} {profile.Cardinal.ThousandWord}");
             number %= 1000;
         }
 

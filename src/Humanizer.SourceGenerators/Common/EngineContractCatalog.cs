@@ -40,7 +40,8 @@ public sealed partial class HumanizerSourceGenerator
             string? paucalProperty = null,
             string? inverseSingularProperty = null,
             string? dualProperty = null,
-            string? trialQuadralProperty = null) =>
+            string? trialQuadralProperty = null,
+            string? pluralSuffixProperty = null) =>
             new(
                 "builder",
                 sourcePath,
@@ -59,7 +60,8 @@ public sealed partial class HumanizerSourceGenerator
                     paucalProperty: paucalProperty,
                     inverseSingularProperty: inverseSingularProperty,
                     dualProperty: dualProperty,
-                    trialQuadralProperty: trialQuadralProperty),
+                    trialQuadralProperty: trialQuadralProperty,
+                    pluralSuffixProperty: pluralSuffixProperty),
                 ImmutableArray<EngineContractMember>.Empty);
 
         static EngineContractMember FixedScaleMember(
@@ -439,6 +441,8 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "zeroWord", null, null, null, null, null, null),
                             Member("string", "negativeWord", null, null, null, null, null, null),
                             Member("string", "ordinalSuffix", null, null, null, null, null, null),
+                            Member("string", "elidedOrdinalEndings", null, null, null, null, null, null),
+                            Member("string", "elidedOrdinalSuffix", null, null, null, null, null, null),
                             Member("string", "quintillionWord", null, null, null, null, null, null),
                             Member("string", "quadrillionWord", null, null, null, null, null, null),
                             Member("string", "lakhWord", null, null, null, null, null, null),
@@ -580,7 +584,8 @@ public sealed partial class HumanizerSourceGenerator
                             ),
                             Member("nullable-int64", "compoundOrdinalRemainder", null, null, null, null, null, null),
                             Member("nullable-string", "compoundOrdinalWord", null, null, null, null, null, null),
-                            Member("nullable-int-set", "compoundOrdinalExcludedValues", null, null, null, null, null, null)
+                            Member("nullable-int-set", "compoundOrdinalExcludedValues", null, null, null, null, null, null),
+                            Member("nullable-string-string-dictionary", "ordinalTerminalReplacements", null, null, null, null, null, "empty")
                         )
             ),
                 ["linking-scale"] = Schema("linking-scale", null,
@@ -751,7 +756,7 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string-array", "unitsMap", null, null, null, null, null, null),
                             Member("string-array", "tensMap", null, null, null, null, null, null),
                             Member("string-array", "hundredUnitMap", null, null, null, null, null, null),
-                            ScaleMember("scales", "scandinavian-scale-array", "value", "name", "plural"),
+                            ScaleMember("scales", "scandinavian-scale-array", "value", "name", "plural", pluralSuffixProperty: "pluralSuffix"),
                             Member("nullable-int-string-dictionary", "ordinalExceptions", null, null, null, null, null, "empty")
                         )
             ),
@@ -764,9 +769,11 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "exactOneHundredWord", null, null, null, null, null, null),
                             Member("string-array", "unitsDefault", null, null, null, null, null, null),
                             Member("string-array", "unitsPluralized", null, null, null, null, null, null),
+                            Member("string-array", "unitsMasculine", null, null, null, null, null, null),
                             Member("string-array", "tensMap", null, null, null, null, null, null),
                             Member("string-array", "hundredsDefault", null, null, null, null, null, null),
                             Member("string-array", "hundredsPluralized", null, null, null, null, null, null),
+                            Member("string-array", "hundredsMasculine", null, null, null, null, null, null),
                             ScaleMember(
                                 "scales",
                                 "segmented-scale-array",
@@ -792,6 +799,7 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string", "ordinalSuffix", null, null, null, "", null, null),
                             Member("string-array", "words", null, null, null, null, null, null),
                             ScaleMember("scales", "linked-vigesimal-scale-array", "value", "name"),
+                            Member("nullable-int-string-dictionary", "feminineWords", null, null, null, null, null, "empty"),
                             Member("nullable-int-string-dictionary", "ordinalExceptions", null, null, null, null, null, "empty"),
                             Member("string", "terminalRemainderAlternateJoiner", null, null, null, "", null, null),
                             Member("string", "terminalRemainderAlternateJoinerInitials", null, null, null, "", null, null)
@@ -831,6 +839,8 @@ public sealed partial class HumanizerSourceGenerator
                             Member("string-array", "hundredsMap", null, null, null, null, null, null),
                             Member("string", "feminineOne", null, null, null, null, null, null),
                             Member("string", "feminineTwo", null, null, null, null, null, null),
+                            Member("nullable-string", "neuterOne", null, null, null, null, null, null),
+                            Member("nullable-string", "neuterTwo", null, null, null, null, null, null),
                             Member("string", "ordinalSuffix", null, null, null, "", null, null),
                             Member("string", "ordinalCompoundJoiner", null, null, null, " ", null, null),
                             Member("string-array", "ordinalUnitsMap", null, null, null, null, null, null),
@@ -1010,7 +1020,10 @@ public sealed partial class HumanizerSourceGenerator
                             Member("optional-string-array", "minuteWordsMap", null, null, null, null, null, null),
                             Member("bool", "compactMinuteWords", null, null, null, "false", null, null),
                             Member("bool", "paucalLowOnly", null, null, null, "false", null, null),
-                            Member("string", "compactConjunction", null, null, null, "", null, null)
+                            Member("string", "compactConjunction", null, null, null, "", null, null),
+                            Member("string", "hourOneMin0", null, null, null, "", null, null),
+                            Member("string", "hourOneDefaultTemplate", null, null, null, "", null, null),
+                            Member("bool", "paucalThroughNine", null, null, null, "false", null, null)
                         )
             ),
             }.ToImmutableDictionary(StringComparer.Ordinal);
