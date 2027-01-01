@@ -483,7 +483,7 @@ public static class LocaleNumberMagnitudeTheoryData
         { "ms", 1001000001L, "satu bilion satu juta satu" },
         { "ms", 4325010007018L, "empat trilion tiga ratus dua puluh lima bilion sepuluh juta tujuh ribu lapan belas" },
         { "mt", 1001000001L, "biljun u miljun u wieħed" },
-        { "mt", 4325010007018L, "erbgħa triljuni u tlett mija u ħamsa u għoxrin biljun u għaxar miljuni u sebat elef u tmintax" },
+        { "mt", 4325010007018L, "erba' triljuni u tliet mija u ħamsa u għoxrin biljun u għaxar miljuni u sebat elef u tmintax" },
         { "nb", 1001000001L, "en milliard en million og en" },
         { "nb", 4325010007018L, "fire billioner trehundreogtjuefem milliarder ti millioner sjutusenogatten" },
         { "nl", 1001000001L, "een miljard een miljoen een" },
