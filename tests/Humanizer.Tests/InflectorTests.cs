@@ -275,6 +275,7 @@ public class InflectorTests
     [InlineData("bodice", "bodices")]
     [InlineData("jaundice", "jaundices")]
     [InlineData("appendix", "appendices")]
+    [InlineData("TreeRadix", "TreeRadices")]
     [InlineData("crevasse", "crevasses")]
     [InlineData("finesse", "finesses")]
     [InlineData("impasse", "impasses")]
@@ -292,6 +293,8 @@ public class InflectorTests
     [InlineData("halo", "haloes")]
     [InlineData("stuffiness", "stuffinesses")]
     [InlineData("miniseries", "miniseries")]
+    [InlineData("semiseries", "semiseries")]
+    [InlineData("TsunamiSeries", "TsunamiSeries")]
     [InlineData("ramen", "ramen")]
     [InlineData("foramen", "foramens")]
     public void SingularizeTakesOffOnlyThePluralEnding(string singular, string plural)
