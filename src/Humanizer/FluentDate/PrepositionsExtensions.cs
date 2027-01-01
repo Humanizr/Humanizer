@@ -10,7 +10,7 @@ public static class PrepositionsExtensions
     /// provided minutes, seconds, and milliseconds.
     /// </summary>
     public static DateTime At(this DateTime date, int hour, int min = 0, int second = 0, int millisecond = 0) =>
-        new(date.Year, date.Month, date.Day, hour, min, second, millisecond);
+        new(date.Year, date.Month, date.Day, hour, min, second, millisecond, date.Kind);
 
     /// <summary>
     /// Returns a new instance of DateTime based on the provided date where the time is set to midnight
@@ -28,5 +28,5 @@ public static class PrepositionsExtensions
     /// Returns a new instance of DateTime based on the provided date where the year is set to the provided year
     /// </summary>
     public static DateTime In(this DateTime date, int year) =>
-        new(year, date.Month, date.Day, date.Hour, date.Minute, date.Second, date.Millisecond);
+        new DateTime(year, date.Month, date.Day, 0, 0, 0, date.Kind).Add(date.TimeOfDay);
 }

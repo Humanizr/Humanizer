@@ -136,13 +136,14 @@ public class ByteSizeUnitSystemLocaleTests
 
         foreach (var (count, format, expected) in new[]
                  {
-                     ("0", "0", $"0 de {unitWord}"),
+                     ("0", "0", $"0 {unitWord}"),
                      ("19", "0", $"19 {unitWord}"),
                      ("20", "0", $"20 de {unitWord}"),
                      ("21", "0", $"21 de {unitWord}"),
                      ("101", "0", $"101 {unitWord}"),
                      ("120", "0", $"120 de {unitWord}"),
-                     ("20.5", "0.0", $"20,5 de {unitWord}")
+                     ("0.5", "0.0", $"0,5 {unitWord}"),
+                     ("20.5", "0.0", $"20,5 {unitWord}")
                  })
         {
             var size = ByteSize.ParseWithUnitSystem($"{count} {symbol}", unitSystem, CultureInfo.InvariantCulture);
@@ -160,7 +161,7 @@ public class ByteSizeUnitSystemLocaleTests
     {
         var culture = CultureInfo.GetCultureInfo("ro");
         Assert.Equal(
-            "0 de bit",
+            "0 biți",
             ByteSize.FromBits(0).HumanizeCompositeWithUnitSystem(
                 unitSystem,
                 precision: 1,
@@ -169,7 +170,7 @@ public class ByteSizeUnitSystemLocaleTests
 
         foreach (var (count, usesDe) in new[]
                  {
-                     (0, true),
+                     (0, false),
                      (19, false),
                      (20, true),
                      (21, true),
@@ -177,8 +178,8 @@ public class ByteSizeUnitSystemLocaleTests
                      (120, true)
                  })
         {
-            verify(ByteSize.FromBits(count), "b", "bit", count, usesDe);
-            verify(ByteSize.FromBytes(count), "B", count == 1 ? "byte" : "bytes", count, usesDe);
+            verify(ByteSize.FromBits(count), "b", "biți", count, usesDe);
+            verify(ByteSize.FromBytes(count), "B", "byți", count, usesDe);
         }
 
         void verify(ByteSize size, string symbol, string unitWord, int count, bool usesDe)
@@ -235,7 +236,7 @@ public class ByteSizeUnitSystemLocaleTests
                  })
         {
             var multipart = ByteSize.FromBytes(20 * bytesPerUnit + byteCount);
-            var bytePhrase = usesDe ? $"{byteCount} de bytes" : $"{byteCount} bytes";
+            var bytePhrase = usesDe ? $"{byteCount} de byți" : $"{byteCount} byți";
             var expected = $"20 de {unitWord} {bytePhrase}";
 
             Assert.Equal(

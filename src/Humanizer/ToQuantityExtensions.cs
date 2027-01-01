@@ -127,14 +127,17 @@ public static class ToQuantityExtensions
     /// </example>
     public static string ToQuantity(this string input, double quantity, string? format = null, IFormatProvider? formatProvider = null)
     {
-        var isFinite = !(double.IsNaN(quantity) || double.IsInfinity(quantity));
-        var isSingular = isFinite && quantity == Math.Truncate(quantity) && Math.Abs(quantity) == 1d;
+        var quantityStr = quantity.ToString(format, formatProvider);
+        var isSingular = Math.Abs(quantity) == 1d ||
+            (format is not null &&
+             Math.Abs(quantity) < 2d &&
+             quantityStr == (quantity < 0 ? -1d : 1d).ToString(format, formatProvider) &&
+             quantityStr != (quantity < 0 ? -0d : 0d).ToString(format, formatProvider));
 
         var transformedInput = isSingular
             ? input.Singularize(inputIsKnownToBePlural: false)
             : input.Pluralize(inputIsKnownToBeSingular: false);
 
-        var quantityStr = quantity.ToString(format, formatProvider);
         return formatProvider != null
             ? string.Format(formatProvider, "{0} {1}", quantityStr, transformedInput)
             : ConcatWithSpace(quantityStr, transformedInput);

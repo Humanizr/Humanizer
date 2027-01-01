@@ -185,7 +185,7 @@ surfaces:
                 multiple:
                   countPlacement: none
                   forms:
-                    default: '{count} sata'
+                    default: '{count} sati'
                     singular: '{count} sata'
                     dual: '{count} sata'
                     paucal: '{count} sata'
@@ -460,6 +460,15 @@ surfaces:
       singular: '_Singular'
       paucal: '_Paucal'
     dataUnitFallbackTransform: 'trim-trailing-s'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'masculine'
+      hour: 'masculine'
+      day: 'masculine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'feminine'
 
   phrases:
     relativeDate:
@@ -471,6 +480,8 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekunde'
+              paucal: 'milisekunde'
             beforeCount: 'pre'
         second:
           single: 'pre sekund'
@@ -512,6 +523,8 @@ surfaces:
           multiple:
             forms:
               default: 'nedelja'
+              singular: 'nedelje'
+              paucal: 'nedelje'
             beforeCount: 'pre'
         month:
           single: 'pre mesec dana'
@@ -539,13 +552,15 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundi'
+              singular: 'milisekundu'
+              paucal: 'milisekunde'
             beforeCount: 'za'
         second:
           single: 'za sekund'
           multiple:
             forms:
               default: 'sekundi'
-              singular: 'sekunde'
+              singular: 'sekundu'
               dual: 'sekunde'
               paucal: 'sekunde'
               plural: 'sekunde'
@@ -555,13 +570,15 @@ surfaces:
           multiple:
             forms:
               default: 'minuta'
+              singular: 'minut'
+              paucal: 'minuta'
             beforeCount: 'za'
         hour:
           single: 'za sat vremena'
           multiple:
             forms:
               default: 'sati'
-              singular: 'sata'
+              singular: 'sat'
               dual: 'sata'
               paucal: 'sata'
               plural: 'sata'
@@ -571,6 +588,8 @@ surfaces:
           multiple:
             forms:
               default: 'dana'
+              singular: 'dan'
+              paucal: 'dana'
             beforeCount: 'za'
           template:
             name: 'two'
@@ -580,13 +599,15 @@ surfaces:
           multiple:
             forms:
               default: 'nedelja'
+              singular: 'nedelju'
+              paucal: 'nedelje'
             beforeCount: 'za'
         month:
           single: 'za mesec dana'
           multiple:
             forms:
               default: 'meseci'
-              singular: 'meseca'
+              singular: 'mesec'
               dual: 'meseca'
               paucal: 'meseca'
               plural: 'meseca'
@@ -596,7 +617,7 @@ surfaces:
           multiple:
             forms:
               default: 'godina'
-              singular: 'godine'
+              singular: 'godinu'
               dual: 'godine'
               paucal: 'godine'
               plural: 'godine'
@@ -608,80 +629,84 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunda'
-          words: 'one milisekunda'
+          words: 'jedna milisekunda'
         multiple:
           forms:
             default: 'milisekundi'
-            singular: 'milisekunde'
+            singular: 'milisekunda'
             dual: 'milisekunde'
             paucal: 'milisekunde'
             plural: 'milisekunde'
       second:
         single:
           numeric: '1 sekunda'
-          words: 'one sekunda'
+          words: 'jedna sekunda'
         multiple:
           forms:
             default: 'sekundi'
-            singular: 'sekunde'
+            singular: 'sekunda'
             dual: 'sekunde'
             paucal: 'sekunde'
             plural: 'sekunde'
       minute:
         single:
           numeric: '1 minut'
-          words: 'one minut'
+          words: 'jedan minut'
         multiple:
           forms:
             default: 'minuta'
+            singular: 'minut'
+            paucal: 'minuta'
       hour:
         single:
           numeric: '1 sat'
-          words: 'one sat'
+          words: 'jedan sat'
         multiple:
           forms:
             default: 'sati'
-            singular: 'sata'
+            singular: 'sat'
             dual: 'sata'
             paucal: 'sata'
             plural: 'sata'
       day:
         single:
           numeric: '1 dan'
-          words: 'one dan'
+          words: 'jedan dan'
         multiple:
           forms:
             default: 'dana'
+            singular: 'dan'
+            paucal: 'dana'
       week:
         single:
           numeric: '1 nedelja'
-          words: 'one nedelja'
+          words: 'jedna nedelja'
         multiple:
           forms:
             default: 'nedelja'
-            singular: 'nedelje'
+            singular: 'nedelja'
             dual: 'nedelje'
             paucal: 'nedelje'
             plural: 'nedelje'
       month:
         single:
           numeric: '1 mesec'
-          words: 'one mesec'
+          words: 'jedan mesec'
         multiple:
           forms:
             default: 'meseci'
-            singular: 'meseca'
+            singular: 'mesec'
             dual: 'meseca'
             paucal: 'meseca'
             plural: 'meseca'
       year:
         single:
           numeric: '1 godina'
-          words: 'one godina'
+          words: 'jedna godina'
         multiple:
           forms:
             default: 'godina'
-            singular: 'godine'
+            singular: 'godina'
             dual: 'godine'
             paucal: 'godine'
             plural: 'godine'
@@ -840,11 +865,11 @@ surfaces:
         - 'dvadeset'
         - 'trideset'
         - 'četrdeset'
-        - 'petdeset'
-        - 'šestdeset'
+        - 'pedeset'
+        - 'šezdeset'
         - 'sedamdeset'
         - 'osamdeset'
-        - 'devetdeset'
+        - 'devedeset'
       hundredsMap:
         - 'nula'
         - 'sto'
@@ -858,6 +883,7 @@ surfaces:
         - 'devetsto'
       feminineOne: 'jedna'
       feminineTwo: 'dve'
+      neuterOne: 'jedno'
       ordinalUnitsMap:
         - 'nulti|nulta|nulto'
         - 'prvi|prva|prvo'
@@ -991,11 +1017,15 @@ surfaces:
         'četrdeset': 40
         cetrdeset: 40
         pedeset: 50
+        petdeset: 50
+        'šezdeset': 60
+        sezdeset: 60
         'šestdeset': 60
         sestdeset: 60
         sedamdeset: 70
         osamdeset: 80
         devedeset: 90
+        devetdeset: 90
         sto: 100
         dvesto: 200
         tristo: 300
@@ -1009,10 +1039,12 @@ surfaces:
         devetsto: 900
         hiljadu: 1000
         hiljada: 1000
+        hiljade: 1000
         milion: 1000000
         miliona: 1000000
         milijarda: 1000000000
         milijarde: 1000000000
+        milijardi: 1000000000
         bilion: 1000000000000
         biliona: 1000000000000
         bilijarda: 1000000000000000
@@ -1022,6 +1054,7 @@ surfaces:
         triliona: 1000000000000000000
       negativePrefixes:
         - 'minus '
+        - '- '
 
   ordinal:
     numeric:

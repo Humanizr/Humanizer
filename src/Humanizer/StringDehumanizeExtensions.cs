@@ -39,9 +39,13 @@ public static class StringDehumanizeExtensions
 
         if (words.Length == 1)
         {
-            return words[0].Humanize().Pascalize();
+            return PascalizeWord(words[0]);
         }
 
-        return string.Concat(words.Select(word => word.Humanize().Pascalize()));
+        return string.Concat(words.Select(PascalizeWord));
     }
+
+    // The result is an identifier, so its casing must not depend on the current culture.
+    static string PascalizeWord(string word) =>
+        StringHumanizeExtensions.Humanize(word, CultureInfo.InvariantCulture.TextInfo).Pascalize();
 }

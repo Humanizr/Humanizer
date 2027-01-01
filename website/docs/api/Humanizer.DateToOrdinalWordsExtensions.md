@@ -74,24 +74,15 @@ The date to be converted to ordinal words\.
 
 `grammaticalCase` [GrammaticalCase](Humanizer.GrammaticalCase.md 'Humanizer\.GrammaticalCase')
 
-The grammatical case to use for the output words \(e\.g\., Nominative, Genitive, etc\.\)\.
-This is particularly important for languages with case systems like Russian, Polish, etc\.
+The grammatical case that is passed to the configured converter\.
 
 ##### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
-A string containing the date expressed in ordinal words format in the specified grammatical case\.
-
-##### Example
-
-```csharp
-// In Russian culture:
-date.ToOrdinalWords(GrammaticalCase.Nominative) => different form than
-date.ToOrdinalWords(GrammaticalCase.Genitive)
-```
+A string containing the date expressed in ordinal words format, culture\-specific\.
 
 ##### Remarks
-The grammatical case parameter is primarily used by languages that have case systems\.
-For languages without grammatical cases \(like English\), this parameter has no effect\.
+The built\-in converters return the same text for every grammatical case\.
+A custom converter registered for the culture can use the value\.
 This method is available only on \.NET 6\.0 and later\.
 
 <a name='Humanizer.DateToOrdinalWordsExtensions.ToOrdinalWords(thisSystem.DateTime)'></a>
@@ -148,21 +139,12 @@ The date to be converted to ordinal words\.
 
 `grammaticalCase` [GrammaticalCase](Humanizer.GrammaticalCase.md 'Humanizer\.GrammaticalCase')
 
-The grammatical case to use for the output words \(e\.g\., Nominative, Genitive, etc\.\)\.
-This is particularly important for languages with case systems like Russian, Polish, etc\.
+The grammatical case that is passed to the configured converter\.
 
 ##### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
-A string containing the date expressed in ordinal words format in the specified grammatical case\.
-
-##### Example
-
-```csharp
-// In Russian culture:
-date.ToOrdinalWords(GrammaticalCase.Nominative) => different form than
-date.ToOrdinalWords(GrammaticalCase.Genitive)
-```
+A string containing the date expressed in ordinal words format, culture\-specific\.
 
 ##### Remarks
-The grammatical case parameter is primarily used by languages that have case systems\.
-For languages without grammatical cases \(like English\), this parameter has no effect\.
+The built\-in converters return the same text for every grammatical case\.
+A custom converter registered for the culture can use the value\.

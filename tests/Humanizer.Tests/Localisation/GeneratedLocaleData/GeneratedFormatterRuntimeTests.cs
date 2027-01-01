@@ -55,7 +55,7 @@ public class GeneratedFormatterRuntimeTests
 
         Assert.Equal("இப்போது", formatter.DateHumanize_Now());
         Assert.Equal("ஒருபோதும் இல்லை", formatter.DateHumanize_Never());
-        Assert.Equal("2 நாட்கள் முன்", formatter.DateHumanize(TimeUnit.Day, Tense.Past, 2));
+        Assert.Equal("2 நாட்களுக்கு முன்", formatter.DateHumanize(TimeUnit.Day, Tense.Past, 2));
         Assert.Equal("2 நாட்களில்", formatter.DateHumanize(TimeUnit.Day, Tense.Future, 2));
         Assert.Equal("2 நாட்கள்", formatter.TimeSpanHumanize(TimeUnit.Day, 2));
         Assert.Equal("ஒரு நாள்", formatter.TimeSpanHumanize(TimeUnit.Day, 1, toWords: true));
@@ -183,7 +183,7 @@ public class GeneratedFormatterRuntimeTests
         Assert.Equal("acum 59 de secunde", formatter.DateHumanize(TimeUnit.Second, Tense.Past, 59));
         Assert.Equal("peste 21 de ore", formatter.DateHumanize(TimeUnit.Hour, Tense.Future, 21));
         Assert.Equal("21 de secunde", formatter.TimeSpanHumanize(TimeUnit.Second, 21));
-        Assert.Equal("0 de milisecunde", TimeSpan.Zero.Humanize(culture: new CultureInfo("ro-RO")));
+        Assert.Equal("0 milisecunde", TimeSpan.Zero.Humanize(culture: new CultureInfo("ro-RO")));
         Assert.Equal("0 secunde", TimeSpan.Zero.Humanize(toWords: true, culture: new CultureInfo("ro-RO")));
     }
 

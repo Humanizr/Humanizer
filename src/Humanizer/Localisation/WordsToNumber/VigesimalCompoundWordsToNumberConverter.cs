@@ -46,7 +46,7 @@ internal class VigesimalCompoundWordsToNumberConverter(VigesimalCompoundWordsToN
         }
 
         if (profile.OrdinalMap.TryGetValue(normalized, out var value) ||
-            TryParseCardinal(normalized, out value, out unrecognizedWord))
+            TryParseCardinalWithinRange(normalized, negative, out value, out unrecognizedWord))
         {
             parsedValue = value;
             if (negative)
@@ -62,14 +62,29 @@ internal class VigesimalCompoundWordsToNumberConverter(VigesimalCompoundWordsToN
         return false;
     }
 
+    bool TryParseCardinalWithinRange(string words, bool negative, out long value, out string? unrecognizedWord)
+    {
+        try
+        {
+            return TryParseCardinal(words, negative, out value, out unrecognizedWord);
+        }
+        catch (OverflowException)
+        {
+            value = default;
+            unrecognizedWord = words;
+            return false;
+        }
+    }
+
     /// <summary>
     /// Parses a normalized cardinal phrase that may contain vigesimal and teen compounds.
     /// </summary>
     /// <param name="words">A normalized phrase ready for tokenization.</param>
+    /// <param name="negative">Whether the phrase had a negative prefix.</param>
     /// <param name="value">When this method returns, the parsed numeric value.</param>
     /// <param name="unrecognizedWord">When parsing fails, the token that was not recognized.</param>
     /// <returns><c>true</c> if the phrase was parsed successfully; otherwise, <c>false</c>.</returns>
-    bool TryParseCardinal(string words, out long value, out string? unrecognizedWord)
+    bool TryParseCardinal(string words, bool negative, out long value, out string? unrecognizedWord)
     {
         long total = 0;
         long current = 0;
@@ -135,7 +150,10 @@ internal class VigesimalCompoundWordsToNumberConverter(VigesimalCompoundWordsToN
             }
         }
 
-        value = checked(total + current);
+        // The magnitude of long.MinValue wraps to long.MinValue, which negation leaves unchanged.
+        value = negative && unchecked(total + current) == long.MinValue
+            ? long.MinValue
+            : checked(total + current);
         return true;
     }
 

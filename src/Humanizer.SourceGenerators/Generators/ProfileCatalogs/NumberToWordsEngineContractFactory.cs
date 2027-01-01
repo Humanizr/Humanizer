@@ -142,6 +142,11 @@ public sealed partial class HumanizerSourceGenerator
             var plural = contract.PluralProperty is null
                 ? singular
                 : GetOptionalString(row, contract.PluralProperty)?.Trim() ?? singular;
+            if (contract.PluralSuffixProperty is not null)
+            {
+                plural += GetOptionalString(row, contract.PluralSuffixProperty);
+            }
+
             if ((contract.Transform & MetricScaleWordTransform.StripPluralFormatPlaceholder) != 0)
             {
                 plural = plural.Replace("{0}", string.Empty).Trim();
@@ -179,7 +184,9 @@ public sealed partial class HumanizerSourceGenerator
                 singular,
                 plural,
                 dual,
-                trialQuadral ?? paucal);
+                trialQuadral ?? paucal,
+                GetOptionalString(row, "many")?.Trim(),
+                GetOptionalString(row, "other")?.Trim());
 
             if (contract.InverseSingularProperty is not null &&
                 TryGetInverseMetricSymbol(value, out var inverseSymbol) &&
@@ -210,11 +217,13 @@ public sealed partial class HumanizerSourceGenerator
                             continue;
                         }
 
-                        AddMetricScaleWord(
+                        // The plural follows only the few category (3 to 10); every other number takes the singular.
+                        words[groupSymbols[index - 1]] = new(
                             groupSymbols[index - 1],
-                            singular,
-                            plural,
-                            words);
+                            singular.Trim(),
+                            singular.Trim(),
+                            singular.Trim(),
+                            plural.Trim());
                     }
 
                     break;

@@ -647,31 +647,26 @@ public class TimeSpanHumanizeTests
     }
 
     [Theory]
-    [InlineData("az", "one gün", "bir gün")]
-    [InlineData("cs", "one den", "jeden den")]
-    [InlineData("el", "one μέρα", "μία μέρα")]
-    [InlineData("hr", "one dan", "jedan dan")]
-    [InlineData("lv", "one diena", "viena diena")]
-    [InlineData("pl", "one dzień", "jeden dzień")]
-    [InlineData("sk", "one deň", "jeden deň")]
-    [InlineData("sl", "one dan", "en dan")]
-    [InlineData("sr-Latn", "one dan", "jedan dan")]
-    [InlineData("sr", "one дан", "један дан")]
-    [InlineData("sv", "one dag", "en dag")]
-    [InlineData("uz-Cyrl-UZ", "one кун", "бир кун")]
-    [InlineData("uz-Latn-UZ", "one kun", "bir kun")]
-    public void CaseAwareCitationDoesNotChangeLegacyToWords(
-        string cultureName,
-        string legacy,
-        string caseAware)
+    [InlineData("az", "bir gün")]
+    [InlineData("cs", "jeden den")]
+    [InlineData("el", "μία μέρα")]
+    [InlineData("hr", "jedan dan")]
+    [InlineData("lv", "viena diena")]
+    [InlineData("pl", "jeden dzień")]
+    [InlineData("sk", "jeden deň")]
+    [InlineData("sl", "en dan")]
+    [InlineData("sr-Latn", "jedan dan")]
+    [InlineData("sr", "један дан")]
+    [InlineData("sv", "en dag")]
+    [InlineData("uz-Cyrl-UZ", "бир кун")]
+    [InlineData("uz-Latn-UZ", "bir kun")]
+    public void LegacyToWordsMatchesNominativeCitation(string cultureName, string expected)
     {
         var culture = new CultureInfo(cultureName);
         var duration = TimeSpan.FromDays(1);
 
-        Assert.Equal(legacy, duration.Humanize(toWords: true, culture: culture));
-        Assert.Equal(
-            caseAware,
-            duration.HumanizeWithCase(GrammaticalCase.Nominative, culture: culture));
+        Assert.Equal(expected, duration.Humanize(toWords: true, culture: culture));
+        Assert.Equal(expected, duration.HumanizeWithCase(GrammaticalCase.Nominative, culture: culture));
     }
 
     [Fact]

@@ -108,15 +108,31 @@ public static class Vocabularies
         "zirconium",
     ];
 
-    static Vocabulary BuildDefault()
+    const string NounsTakingEs =
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|caucus|census|chorus|circus|citrus|colossus|consensus|crocus|discus|exodus|fetus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|isthmus|lotus|mantis|metropolis|minibus|nautilus|nexus|nimbus|octopus|omnibus|pancreas|pelvis|platypus|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Opus|Plus)))(?:opus|plus)|" +
+        "prospectus|rhinoceros|ruckus|sinus|status|stylus|surplus|terminus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+
+    // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
+    const string LatinNounsEndingInIum =
+        "aquari|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Atri|Cili|Osti)))(?:atri|cili|osti)|auditori|bacteri|collegi|colloqui|compendi|condomini|consorti|crani|crematori|deliri|effluvi|empori|" +
+        "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
+        "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
+
+    // Used for both directions, so that a plural in -zes always goes back to the same noun.
+    const string NounsEndingInZ =
+        "(?<!me)zz|[clst]z|(?<!a)dz|[ae]nz|(?<!w)inz|warz|" +
+        "topaz|kameez|khoz|showbiz|soyuz|cruz|iaz|ruiz|(?<![a-z])(?:ort|l)iz|[nñ]oz|(?<!trap|fri|e)ez";
+
+    internal static Vocabulary BuildDefault()
     {
-        var _default = new Vocabulary();
+        var _default = new Vocabulary(buildingDefault: true);
 
         _default.AddPlural("$", "s");
         _default.AddPlural("s$", "s");
-        _default.AddPlural("(ax|test)is$", "$1es");
+        _default.AddPlural("((?<!(?<![a-z])[mt]|(?-i:(?<=[a-z])[MT]))ax|(?-i:Ax)|test)is$", "$1es");
         _default.AddPlural("(vir|alumn|fung|cact|foc|radi|stimul|syllab|nucle)us$", "$1i");
-        _default.AddPlural("(alias|bias|iris|status|campus|apparatus|virus|walrus|trellis|octopus|hippopotamus)$", "$1es");
+        _default.AddPlural($"({NounsTakingEs})$", "$1es");
         _default.AddPlural("(buffal|tomat|volcan|ech|embarg|her|mosquit|potat|torped|vet)o$", "$1oes");
         _default.AddPlural("([dti])um$", "$1a");
         _default.AddPlural("sis$", "ses");
@@ -125,17 +141,20 @@ public static class Vocabularies
         _default.AddPlural("(hive)$", "$1s");
         _default.AddPlural("([^aeiouy]|qu)y$", "$1ies");
         _default.AddPlural("(x|ch|ss|sh)$", "$1es");
+        _default.AddPlural("(czech|epoch|eunuch|(?<![a-z])loch|(hier|matri|mon|olig|patri|tetr)arch|stomach|tech)$", "$1s");
         _default.AddPlural("(matr|vert|ind|d)(ix|ex)$", "$1ices");
         _default.AddPlural("(^[m|l])ouse$", "$1ice");
         _default.AddPlural("^(ox)$", "$1en");
-        _default.AddPlural("(quiz)$", "$1zes");
-        _default.AddPlural("(buz|blit|walt)z$", "$1zes");
+        _default.AddPlural($@"({NounsEndingInZ})(?<=\p{{L}}{{2}}z)$", "$1es");
+        _default.AddPlural("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)$", "$1zes");
+        _default.AddPlural("(hertz)$", "$1");
         _default.AddPlural("(alumn|alg|larv|vertebr)a$", "$1ae");
         _default.AddPlural("(criteri|phenomen)on$", "$1a");
 
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
-        _default.AddSingular("([dti])a$", "$1um");
+        _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
+        _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
         _default.AddSingular("(him|her|it|my|one)selves$", "$1self");
@@ -153,26 +172,33 @@ public static class Vocabularies
         _default.AddSingular("((?<![a-z])ax|(?-i:(?<=[A-Za-z])Ax)|cris|test)es$", "$1is");
         _default.AddSingular("(octop|vir|alumn|fung|cact|foc|hippopotam|radi|stimul|syllab|nucle)i$", "$1us");
         _default.AddSingular("(octop)odes$", "$1us");
-        _default.AddSingular("(alias|bias|iris|status|campus|apparatus|virus|walrus|trellis|octopus|hippopotamus)es$", "$1");
+        _default.AddSingular("(alumn|cact|foc|fung|nucle|radi|stimul|syllab)uses$", "$1us");
+        _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
-        _default.AddSingular("(matr|d)ices$", "$1ix");
-        _default.AddSingular("(spand)ices$", "$1ex");
+        _default.AddSingular("(hel|matr|d)ices$", "$1ix");
+        _default.AddSingular("(ap|cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
-        _default.AddSingular("(quiz)zes$", "$1");
-        _default.AddSingular("(buz|blit|walt)zes$", "$1z");
+        _default.AddSingular($"({NounsEndingInZ})es$", "$1");
+        _default.AddSingular("(quiz|whiz|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Fez)))fez)zes$", "$1");
         _default.AddSingular("(alumn|alg|larv|vertebr)ae$", "$1a");
         _default.AddSingular("(criteri|phenomen)a$", "$1on");
-        _default.AddSingular("([b|r|c]ook|room|smooth)ies$", "$1ie");
+        _default.AddSingular("([b|r|c]ook|room|smooth|brown|calor|coter|hood|junk|magp|menager|neckt|newb|pix|prair|rever|self|sort|talk|vegg)ies$", "$1ie");
+        _default.AddSingular("(?<![a-z])(aunt|bean|bird|bowt|budg|coll|cut|d|food|freeb|gen|goal|group|hipp|l|p|sweet|tech|v)ies$", "$1ie");
+        _default.AddSingular("(?<![a-z])(ache|canoe|oboe)s$", "$1");
+        _default.AddSingular("((back|belly|ear|head|heart|stomach|tooth)ache|avalanche|cliche|cr[eè]che|moustache|mustache|niche|psyche|quiche|tiptoe)s$", "$1");
 
         _default.AddIrregular("person", "people");
         _default.AddIrregular("man", "men");
         _default.AddSingular("(abdomen|acumen|agnomen|albumen|bitumen|catechumen|cerumen|cognomen|cyclamen|dolmen|duramen|energumen|examen|flamen|flehmen|foramen|germen|gravamen|hegumen|hymen|limen|lumen|nomen|numen|pacmen|praenomen|prenomen|putamen|ramen|regimen|rumen|specimen|stamen|tegmen|tegumen|velamen|yamen|^amen|^omen)$", "$1");
+        _default.AddPlural("(?<![a-z])(brahman|caiman|cayman|german|norman|ottoman|roman|shaman|talisman)$", "$1s");
         _default.AddIrregular("human", "humans");
         _default.AddIrregular("child", "children");
         _default.AddIrregular("sex", "sexes");
         _default.AddIrregular("glove", "gloves");
         _default.AddIrregular("move", "moves");
         _default.AddIrregular("goose", "geese");
+        _default.AddIrregular("mongoose", "mongooses");
+        _default.AddIrregular("dormouse", "dormice");
         _default.AddIrregular("wave", "waves");
         _default.AddIrregular("foot", "feet");
         _default.AddIrregular("tooth", "teeth");
@@ -188,6 +214,8 @@ public static class Vocabularies
         _default.AddIrregular("criterium", "criteriums"); // Note: not the same as criterion
         _default.AddIrregular("spandex", "spandexes");
         _default.AddPlural("(octopi|hippopotami|premia|stadia|podia|ultimata|condominia|euphonia|harmonia)$", "$1");
+        _default.AddIrregular("corpus", "corpora");
+        _default.AddIrregular("genus", "genera");
         _default.AddIrregular("database", "databases");
         _default.AddIrregular("zombie", "zombies");
         _default.AddIrregular("personnel", "personnel");
@@ -209,6 +237,7 @@ public static class Vocabularies
         _default.AddUncountable("staff");
         _default.AddUncountable("training");
         _default.AddUncountable("software");
+        _default.AddUncountable("hardware");
         _default.AddUncountable("equipment");
         _default.AddUncountable("information");
         _default.AddUncountable("corn");
@@ -221,6 +250,7 @@ public static class Vocabularies
         _default.AddUncountable("sheep");
         _default.AddUncountable("deer");
         _default.AddUncountable("aircraft");
+        _default.AddUncountable("spacecraft");
         _default.AddUncountable("oz");
         _default.AddUncountable("tsp");
         _default.AddUncountable("tbsp");
@@ -250,6 +280,8 @@ public static class Vocabularies
         _default.AddUncountable("trout");
         _default.AddUncountable("tuna");
         _default.AddUncountable("corps");
+        _default.AddUncountable("headquarters");
+        _default.AddUncountable("police");
         _default.AddUncountable("scissors");
         _default.AddUncountable("means");
         _default.AddUncountable("mail");
@@ -259,6 +291,10 @@ public static class Vocabularies
         _default.AddUncountable("apparatus");
         _default.AddUncountable("chassis");
         _default.AddUncountable("debris");
+        _default.AddUncountable("chaos");
+        _default.AddUncountable("cosmos");
+        _default.AddUncountable("rendezvous");
+        _default.AddUncountable("tennis");
 
         //Fix 1132
         _default.AddUncountable("metadata");

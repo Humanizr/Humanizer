@@ -27,10 +27,10 @@ scoping both ambient cultures for the date API:
 ### Date ordinal words
 
 `DateTime.ToOrdinalWords()` and `DateOnly.ToOrdinalWords()` order the day,
-month, and year for `CurrentCulture`. A `GrammaticalCase` overload is available
-for locales whose date converter supports case-sensitive wording; because date
-words have no culture argument, scope `CurrentCulture` and `CurrentUICulture`
-together at the boundary.
+month, and year for `CurrentCulture`. The `GrammaticalCase` overload passes the
+case to the date converter; the built-in converters return the same text for
+every case. Because date words have no culture argument, scope `CurrentCulture`
+and `CurrentUICulture` together at the boundary.
 
 ### Clock notation
 

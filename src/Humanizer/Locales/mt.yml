@@ -22,28 +22,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
-    exactDateForms:
-      -
-        number: 2
-        form: 'dual'
-        units:
-          - 'day'
-          - 'hour'
-          - 'month'
-          - 'year'
-        tenses:
-          - 'past'
-          - 'future'
-    exactTimeSpanForms:
-      -
-        number: 2
-        form: 'dual'
-        units:
-          - 'day'
-          - 'hour'
-          - 'week'
-          - 'month'
-          - 'year'
+    pluralRule: 'maltese'
 
   phrases:
     relativeDate:
@@ -53,126 +32,166 @@ surfaces:
         millisecond:
           single: 'millisekonda ilu'
           multiple:
+            countPlacement: none
             forms:
-              default: 'millisekondi'
-            afterCount: 'ilu'
+              default: '{count} millisekonda ilu'
+              dual: '{count} millisekondi ilu'
+              plural: '{count} millisekondi ilu'
+              many: '{count}-il millisekonda ilu'
         second:
           single: 'sekonda ilu'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} sekondi ilu'
+              default: '{count} sekonda ilu'
               singular: 'sekonda ilu'
+              dual: '{count} sekondi ilu'
+              plural: '{count} sekondi ilu'
+              many: '{count}-il sekonda ilu'
         minute:
           single: 'minuta ilu'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} minuti ilu'
+              default: '{count} minuta ilu'
               singular: 'minuta ilu'
+              dual: '{count} minuti ilu'
+              plural: '{count} minuti ilu'
+              many: '{count}-il minuta ilu'
         hour:
           single: 'siegħa ilu'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} siegħat ilu'
+              default: '{count} siegħa ilu'
               singular: 'siegħa ilu'
               dual: 'sagħtejn ilu'
+              plural: '{count} sigħat ilu'
+              many: '{count}-il siegħa ilu'
         day:
           single: 'il-bieraħ'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} jiem ilu'
+              default: '{count} ġurnata ilu'
               singular: 'il-bieraħ'
               dual: 'jumejn ilu'
+              plural: '{count} jiem ilu'
+              many: '{count}-il ġurnata ilu'
           template:
             name: 'two'
             value: 'jumejn ilu'
         week:
           single: 'ġimgħa ilu'
           multiple:
+            countPlacement: none
             forms:
-              default: 'ġimgħat'
-            afterCount: 'ilu'
+              default: '{count} ġimgħa ilu'
+              dual: 'ġimgħatejn ilu'
+              plural: '{count} ġimgħat ilu'
+              many: '{count}-il ġimgħa ilu'
         month:
           single: 'xahar ilu'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} xhur ilu'
+              default: '{count} xahar ilu'
               singular: 'xahar ilu'
               dual: 'xahrejn ilu'
+              plural: '{count} xhur ilu'
+              many: '{count}-il xahar ilu'
         year:
           single: 'sena ilu'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} snin ilu'
+              default: '{count} sena ilu'
               singular: 'sena ilu'
               dual: 'sentejn ilu'
+              plural: '{count} snin ilu'
+              many: '{count}-il sena ilu'
       future:
         millisecond:
           single: 'millisekonda oħra'
           multiple:
+            countPlacement: none
             forms:
-              default: 'millisekondi'
-            afterCount: 'oħra'
+              default: '{count} millisekonda oħra'
+              dual: '{count} millisekondi oħra'
+              plural: '{count} millisekondi oħra'
+              many: '{count}-il millisekonda oħra'
         second:
           single: 'sekonda oħra'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} sekondi oħra'
+              default: '{count} sekonda oħra'
               singular: 'sekonda oħra'
+              dual: '{count} sekondi oħra'
+              plural: '{count} sekondi oħra'
+              many: '{count}-il sekonda oħra'
         minute:
           single: 'minuta oħra'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} minuti oħra'
+              default: '{count} minuta oħra'
               singular: 'minuta oħra'
+              dual: '{count} minuti oħra'
+              plural: '{count} minuti oħra'
+              many: '{count}-il minuta oħra'
         hour:
           single: 'siegħa oħra'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} siegħat oħra'
+              default: '{count} siegħa oħra'
               singular: 'siegħa oħra'
               dual: 'sagħtejn oħra'
+              plural: '{count} sigħat oħra'
+              many: '{count}-il siegħa oħra'
         day:
           single: 'għada'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} jiem oħra'
+              default: '{count} ġurnata oħra'
               singular: 'għada'
               dual: 'pitgħada'
+              plural: '{count} jiem oħra'
+              many: '{count}-il ġurnata oħra'
           template:
             name: 'two'
             value: 'pitgħada'
         week:
           single: 'ġimgħa oħra'
           multiple:
+            countPlacement: none
             forms:
-              default: 'ġimgħat'
-            afterCount: 'oħra'
+              default: '{count} ġimgħa oħra'
+              dual: 'ġimgħatejn oħra'
+              plural: '{count} ġimgħat oħra'
+              many: '{count}-il ġimgħa oħra'
         month:
           single: 'xahar ieħor'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} xhur oħra'
+              default: '{count} xahar oħra'
               singular: 'xahar ieħor'
               dual: 'xahrejn oħra'
+              plural: '{count} xhur oħra'
+              many: '{count}-il xahar oħra'
         year:
           single: 'sena oħra'
           multiple:
             countPlacement: none
             forms:
-              default: '{count} snin oħra'
+              default: '{count} sena oħra'
               singular: 'sena oħra'
               dual: 'sentejn oħra'
+              plural: '{count} snin oħra'
+              many: '{count}-il sena oħra'
     duration:
       zero: 'xejn'
       age:
@@ -184,8 +203,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} millisekondi'
+            default: '{count} millisekonda'
             singular: 'millisekonda'
+            dual: '{count} millisekondi'
+            plural: '{count} millisekondi'
+            many: '{count}-il millisekonda'
       second:
         single:
           numeric: 'sekonda'
@@ -193,16 +215,23 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} sekondi'
+            default: '{count} sekonda'
             singular: 'sekonda'
+            dual: '{count} sekondi'
+            plural: '{count} sekondi'
+            many: '{count}-il sekonda'
       minute:
         single:
           numeric: 'minuta'
           words: 'minuta'
         multiple:
+          countPlacement: none
           forms:
-            default: 'minuti'
+            default: '{count} minuta'
             singular: 'minuta'
+            dual: '{count} minuti'
+            plural: '{count} minuti'
+            many: '{count}-il minuta'
       hour:
         single:
           numeric: 'siegħa'
@@ -210,9 +239,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} siegħat'
+            default: '{count} siegħa'
             singular: 'siegħa'
             dual: 'sagħtejn'
+            plural: '{count} sigħat'
+            many: '{count}-il siegħa'
       day:
         single:
           numeric: 'ġurnata'
@@ -220,9 +251,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} jiem'
+            default: '{count} ġurnata'
             singular: 'jum'
             dual: 'jumejn'
+            plural: '{count} jiem'
+            many: '{count}-il ġurnata'
       week:
         single:
           numeric: 'ġimgħa'
@@ -230,9 +263,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} ġimgħat'
+            default: '{count} ġimgħa'
             singular: 'ġimgħa'
             dual: 'ġimgħatejn'
+            plural: '{count} ġimgħat'
+            many: '{count}-il ġimgħa'
       month:
         single:
           numeric: 'xahar'
@@ -240,9 +275,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} xhur'
+            default: '{count} xahar'
             singular: 'xahar'
             dual: 'xahrejn'
+            plural: '{count} xhur'
+            many: '{count}-il xahar'
       year:
         single:
           numeric: 'sena'
@@ -250,9 +287,11 @@ surfaces:
         multiple:
           countPlacement: none
           forms:
-            default: '{count} snin'
+            default: '{count} sena'
             singular: '{count} sena'
             dual: 'sentejn'
+            plural: '{count} snin'
+            many: '{count}-il sena'
     dataUnits:
       bit:
         forms:
@@ -404,13 +443,13 @@ surfaces:
         - 'tmenin'
         - 'disgħin'
       hundredsMap:
-        3: 'tlett'
-        4: 'erbgħa'
+        3: 'tliet'
+        4: 'erba'''
         5: 'ħames'
         6: 'sitt'
-        7: 'sebgħa'
+        7: 'seba'''
         8: 'tminn'
-        9: 'disgħa'
+        9: 'disa'''
         10: 'għaxar'
       prefixMap:
         3: 'tlett'
@@ -473,27 +512,45 @@ surfaces:
         'waħda': 1
         wahda: 1
         tnejn: 2
+        'żewġ': 2
+        zewg: 2
         tlieta: 3
         tlett: 3
+        tliet: 3
         'erbgħa': 4
         erbgha: 4
+        erbat: 4
+        'erba''': 4
         'ħames': 5
         hames: 5
         'ħamsa': 5
         hamsa: 5
+        'ħamest': 5
+        hamest: 5
         sitt: 6
+        sitta: 6
         'sebgħa': 7
         sebgha: 7
+        sebat: 7
+        'seba''': 7
         tmienja: 8
         tminn: 8
+        tmint: 8
         'disgħa': 9
         disgha: 9
+        disat: 9
+        'disa''': 9
         'għaxra': 10
         ghaxra: 10
+        'għaxar': 10
+        'għaxart': 10
+        ghaxar: 10
+        ghaxart: 10
         'ħdax': 11
         hdax: 11
         tnax: 12
         tlettax: 13
+        tletax: 13
         erbatax: 14
         'ħmistax': 15
         hmistax: 15
@@ -501,6 +558,18 @@ surfaces:
         sbatax: 17
         tmintax: 18
         dsatax: 19
+        'ħdax il': 11
+        'hdax il': 11
+        'tnax il': 12
+        'tlettax il': 13
+        'tletax il': 13
+        'erbatax il': 14
+        'ħmistax il': 15
+        'hmistax il': 15
+        'sittax il': 16
+        'sbatax il': 17
+        'tmintax il': 18
+        'dsatax il': 19
         'għoxrin': 20
         ghoxrin: 20
         tletin: 30
@@ -511,9 +580,11 @@ surfaces:
         sittin: 60
         'sebgħin': 70
         sebghin: 70
+        tmenin: 80
         'disgħin': 90
         disghin: 90
         mija: 100
+        mitt: 100
         mitejn: 200
         elf: 1000
         elfejn: 2000
@@ -533,6 +604,14 @@ surfaces:
         - ' inqas minn zero'
       ignoredTokens:
         - 'u'
+      compositeScaleMap:
+        'u elf': 1000
+        'u elfejn': 2000
+        'u miljun': 1000000
+        'u biljun': 1000000000
+        'u triljun': 1000000000000
+        'u kwadriljun': 1000000000000000
+        'u kwintiljun': 1000000000000000000
       useHundredMultiplier: true
 
   ordinal:

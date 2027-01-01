@@ -97,6 +97,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'mēneši'
+                    singular: 'mēnesis'
               provenance:
                 - 'cldr48'
             year:
@@ -107,6 +108,7 @@ surfaces:
                 multiple:
                   forms:
                     default: 'gadi'
+                    singular: 'gads'
 
               provenance:
                 - 'cldr48'
@@ -587,7 +589,17 @@ surfaces:
 
   formatter:
     engine: 'profiled'
-    dataUnitFallbackTransform: 'latvian'
+    pluralRule: 'singular-ending-in-one'
+    dataUnitDetector: 'singular-ending-in-one'
+    timeUnitGenders:
+      millisecond: 'feminine'
+      second: 'feminine'
+      minute: 'feminine'
+      hour: 'feminine'
+      day: 'feminine'
+      week: 'feminine'
+      month: 'masculine'
+      year: 'masculine'
 
   phrases:
     relativeDate:
@@ -599,6 +611,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundēm'
+              singular: 'milisekundes'
             beforeCount: 'pirms'
         second:
           single: 'pirms sekundes'
@@ -636,6 +649,7 @@ surfaces:
           multiple:
             forms:
               default: 'nedēļām'
+              singular: 'nedēļas'
             beforeCount: 'pirms'
         month:
           single: 'pirms mēneša'
@@ -657,6 +671,7 @@ surfaces:
           multiple:
             forms:
               default: 'milisekundēm'
+              singular: 'milisekundes'
             beforeCount: 'pēc'
         second:
           single: 'pēc sekundes'
@@ -694,6 +709,7 @@ surfaces:
           multiple:
             forms:
               default: 'nedēļām'
+              singular: 'nedēļas'
             beforeCount: 'pēc'
         month:
           single: 'pēc mēneša'
@@ -716,7 +732,7 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milisekunde'
-          words: 'one milisekunde'
+          words: 'viena milisekunde'
         multiple:
           forms:
             default: 'milisekundes'
@@ -724,7 +740,7 @@ surfaces:
       second:
         single:
           numeric: '1 sekunde'
-          words: 'one sekunde'
+          words: 'viena sekunde'
         multiple:
           forms:
             default: 'sekundes'
@@ -732,7 +748,7 @@ surfaces:
       minute:
         single:
           numeric: '1 minūte'
-          words: 'one minūte'
+          words: 'viena minūte'
         multiple:
           forms:
             default: 'minūtes'
@@ -740,7 +756,7 @@ surfaces:
       hour:
         single:
           numeric: '1 stunda'
-          words: 'one stunda'
+          words: 'viena stunda'
         multiple:
           forms:
             default: 'stundas'
@@ -748,7 +764,7 @@ surfaces:
       day:
         single:
           numeric: '1 diena'
-          words: 'one diena'
+          words: 'viena diena'
         multiple:
           forms:
             default: 'dienas'
@@ -756,7 +772,7 @@ surfaces:
       week:
         single:
           numeric: '1 nedēļa'
-          words: 'one nedēļa'
+          words: 'viena nedēļa'
         multiple:
           forms:
             default: 'nedēļas'
@@ -764,85 +780,104 @@ surfaces:
       month:
         single:
           numeric: '1 mēnesis'
-          words: 'one mēnesis'
+          words: 'viens mēnesis'
         multiple:
           forms:
             default: 'mēneši'
+            singular: 'mēnesis'
       year:
         single:
           numeric: '1 gads'
-          words: 'one gads'
+          words: 'viens gads'
         multiple:
           forms:
             default: 'gadi'
+            singular: 'gads'
     dataUnits:
       bit:
         forms:
           default: 'biti'
+          singular: 'bits'
         symbol: 'b'
       byte:
         forms:
           default: 'baiti'
+          singular: 'baits'
         symbol: 'B'
       kilobyte:
         forms:
           default: 'kilobaiti'
+          singular: 'kilobaits'
         symbol: 'KB'
       megabyte:
         forms:
           default: 'megabaiti'
+          singular: 'megabaits'
         symbol: 'MB'
       gigabyte:
         forms:
           default: 'gigabaiti'
+          singular: 'gigabaits'
         symbol: 'GB'
       terabyte:
         forms:
           default: 'terabaiti'
+          singular: 'terabaits'
         symbol: 'TB'
       decimalKilobyte:
         forms:
           default: 'kilobaiti'
+          singular: 'kilobaits'
         symbol: 'kB'
       decimalMegabyte:
         forms:
           default: 'megabaiti'
+          singular: 'megabaits'
         symbol: 'MB'
       decimalGigabyte:
         forms:
           default: 'gigabaiti'
+          singular: 'gigabaits'
         symbol: 'GB'
       decimalTerabyte:
         forms:
           default: 'terabaiti'
+          singular: 'terabaits'
         symbol: 'TB'
       decimalPetabyte:
         forms:
           default: 'petabaiti'
+          singular: 'petabaits'
         symbol: 'PB'
       decimalExabyte:
         forms:
           default: 'eksabaiti'
+          singular: 'eksabaits'
         symbol: 'EB'
       binaryKibibyte:
         forms:
           default: 'kibibaiti'
+          singular: 'kibibaits'
         symbol: 'KiB'
       binaryMebibyte:
         forms:
           default: 'mebibaiti'
+          singular: 'mebibaits'
         symbol: 'MiB'
       binaryGibibyte:
         forms:
           default: 'gibibaiti'
+          singular: 'gibibaits'
         symbol: 'GiB'
       binaryTebibyte:
         forms:
           default: 'tebibaiti'
+          singular: 'tebibaits'
         symbol: 'TiB'
       binaryPebibyte:
         forms:
           default: 'pebibaiti'
+          singular: 'pebibaits'
         symbol: 'PiB'
     timeUnits:
       millisecond:
@@ -977,21 +1012,35 @@ surfaces:
       engine: 'token-map'
       normalizationProfile: 'LowercaseRemovePeriods'
       cardinalMap:
+        nulle: 0
         viens: 1
+        viena: 1
         divi: 2
+        divas: 2
         'trīs': 3
         tris: 3
         'četri': 4
         cetri: 4
+        'četras': 4
+        cetras: 4
         pieci: 5
+        piecas: 5
         'seši': 6
         sesi: 6
+        'sešas': 6
+        sesas: 6
         'septiņi': 7
         septini: 7
+        'septiņas': 7
+        septinas: 7
         'astoņi': 8
         astoni: 8
+        'astoņas': 8
+        astonas: 8
         'deviņi': 9
         devini: 9
+        'deviņas': 9
+        devinas: 9
         desmit: 10
         vienpadsmit: 11
         divpadsmit: 12
@@ -1033,12 +1082,17 @@ surfaces:
         tukstosi: 1000
         miljons: 1000000
         miljoni: 1000000
+        miljards: 1000000000
+        miljardi: 1000000000
         triljons: 1000000000000
         triljoni: 1000000000000
         kvadriljons: 1000000000000000
         kvadriljoni: 1000000000000000
         kvintiljons: 1000000000000000000
         kvintiljoni: 1000000000000000000
+      negativePrefixes:
+        - 'minus '
+        - 'mīnus '
       useHundredMultiplier: true
 
   ordinal:

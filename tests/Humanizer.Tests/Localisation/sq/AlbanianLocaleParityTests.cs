@@ -115,6 +115,7 @@ public class AlbanianLocaleParityTests
     [Theory]
     [InlineData(1, 0, "ora një herët në mëngjes")]
     [InlineData(13, 23, "ora një e njëzet e tre pasdite")]
+    [InlineData(15, 0, "ora tre pasdite")]
     [InlineData(20, 0, "ora tetë në mbrëmje")]
     public void ToClockNotation_ProducesAlbanianClockPhrases(int hour, int minute, string expected)
     {

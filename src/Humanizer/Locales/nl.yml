@@ -135,56 +135,56 @@ surfaces:
       millisecond:
         single:
           numeric: '1 milliseconde'
-          words: 'one milliseconde'
+          words: 'een milliseconde'
         multiple:
           forms:
             default: 'milliseconden'
       second:
         single:
           numeric: '1 seconde'
-          words: 'one seconde'
+          words: 'een seconde'
         multiple:
           forms:
             default: 'seconden'
       minute:
         single:
           numeric: '1 minuut'
-          words: 'one minuut'
+          words: 'een minuut'
         multiple:
           forms:
             default: 'minuten'
       hour:
         single:
           numeric: '1 uur'
-          words: 'one uur'
+          words: 'een uur'
         multiple:
           forms:
             default: 'uur'
       day:
         single:
           numeric: '1 dag'
-          words: 'one dag'
+          words: 'een dag'
         multiple:
           forms:
             default: 'dagen'
       week:
         single:
           numeric: '1 week'
-          words: 'one week'
+          words: 'een week'
         multiple:
           forms:
             default: 'weken'
       month:
         single:
           numeric: '1 maand'
-          words: 'one maand'
+          words: 'een maand'
         multiple:
           forms:
             default: 'maanden'
       year:
         single:
           numeric: '1 jaar'
-          words: 'one jaar'
+          words: 'een jaar'
         multiple:
           forms:
             default: 'jaar'

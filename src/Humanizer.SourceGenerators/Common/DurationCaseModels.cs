@@ -780,7 +780,7 @@ public sealed partial class HumanizerSourceGenerator
                 var phrase = LocalePhraseNormalization.ParseTimeSpanPhrase(
                     phraseValue,
                     $"{path}.phrase",
-                    preserveDuplicateForms: !requiredMultipleForms.IsEmpty);
+                    preserveDuplicateForms: true);
                 if (phrase.Single is null || phrase.Multiple?.Forms is null)
                 {
                     throw new InvalidOperationException(
@@ -832,8 +832,10 @@ public sealed partial class HumanizerSourceGenerator
             {
                 null or "none" => [],
                 "singular-plural" => ["default", "plural"],
+                "singular-ending-in-one" => ["default", "singular"],
                 "arabic-like" => ["default", "dual", "plural"],
                 "arabic-cardinal" => ["default", "zero", "dual", "plural", "many"],
+                "maltese" => ["default", "dual", "plural", "many"],
                 "between2-and4-paucal" or "polish" => ["default", "paucal"],
                 "south-slavic" or "russian" =>
                     ["default", "singular", "paucal"],

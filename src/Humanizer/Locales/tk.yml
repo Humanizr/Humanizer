@@ -524,7 +524,7 @@ surfaces:
     duration:
       zero: 'wagt ýok'
       age:
-        template: '{value} ýaşynda'
+        template: '{value}'
       millisecond:
         single:
           numeric: '1 millisekunt'

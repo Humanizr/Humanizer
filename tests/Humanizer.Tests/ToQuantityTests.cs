@@ -2,6 +2,17 @@
 public class ToQuantityTests
 {
     [Theory]
+    [InlineData("bonus", 1, "1 bonus")]
+    [InlineData("bonus", 2, "2 bonuses")]
+    [InlineData("gases", 1, "1 gas")]
+    [InlineData("taxis", 1, "1 taxi")]
+    [InlineData("taxis", 2, "2 taxis")]
+    [InlineData("phobias", 1, "1 phobia")]
+    [InlineData("phobias", 2, "2 phobias")]
+    public void ToQuantityKeepsTheFinalSOfSingularNouns(string word, int quantity, string expected) =>
+        Assert.Equal(expected, word.ToQuantity(quantity));
+
+    [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
     [InlineData("case", -1, "-1 case")]
@@ -128,9 +139,29 @@ public class ToQuantityTests
     [InlineData("hour", 0.5, "0.5 hours")]
     [InlineData("hour", 22.4, "22.4 hours")]
     [InlineData("meter per second", 2.5, "2.5 meters per second")]
+    [InlineData("hour", double.NaN, "NaN hours")]
     public void ToDoubleQuantityNumeric(string word, double quantity, string expected) =>
         // ReSharper disable once RedundantArgumentDefaultValue
         Assert.Equal(expected, word.ToQuantity(quantity));
+
+    [Theory]
+    [InlineData(1.2, "0", "1 case")]
+    [InlineData(0.96, "F0", "1 case")]
+    [InlineData(-1.2, "0", "-1 case")]
+    [InlineData(1.004, "0.00", "1.00 case")]
+    [InlineData(1.0, "0.00", "1.00 case")]
+    [InlineData(1.2, "0.0", "1.2 cases")]
+    [InlineData(0.4, "0", "0 cases")]
+    [InlineData(1.6, "0", "2 cases")]
+    [InlineData(0.01, "P0", "1 % cases")]
+    [InlineData(0.0, "0,", "0 cases")]
+    [InlineData(1.2, "0,", "0 cases")]
+    public void ToDoubleQuantityAgreesWithTheDisplayedNumber(double quantity, string format, string expected) =>
+        Assert.Equal(expected, "case".ToQuantity(quantity, format, CultureInfo.InvariantCulture));
+
+    [Fact]
+    public void ToDoubleQuantityKeepsADisplayedNegativeZeroPlural() =>
+        Assert.EndsWith("0 cases", "case".ToQuantity(-1.2, "0,", CultureInfo.InvariantCulture));
 
     [Theory]
     [InlineData("case", 0, "zero cases")]
@@ -205,4 +236,11 @@ public class ToQuantityTests
 
     internal static StringComparer GetStringComparer(CultureInfo culture) =>
         StringComparer.Create(culture, false);
+
+    [Theory]
+    [InlineData("quota", 1, "1 quota")]
+    [InlineData("quota", 2, "2 quotas")]
+    [InlineData("quotas", 1, "1 quota")]
+    public void ToQuantityKeepsSingularNounsEndingInA(string word, int quantity, string expected) =>
+        Assert.Equal(expected, word.ToQuantity(quantity));
 }
