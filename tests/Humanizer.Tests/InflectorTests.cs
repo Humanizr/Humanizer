@@ -247,6 +247,35 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("Previous")]
+    [InlineData("Miscellaneous")]
+    [InlineData("anonymous")]
+    [InlineData("continuous")]
+    [InlineData("famous")]
+    [InlineData("nervous")]
+    [InlineData("mucous")]
+    [InlineData("arthritis")]
+    [InlineData("hepatitis")]
+    [InlineData("Meningitis")]
+    public void SingularizeKeepsTheSOfWordsEndingInOusAndItis(string word)
+    {
+        Assert.Equal(word, word.Singularize());
+        Assert.Equal(word, word.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
+    [InlineData("bayou", "bayous")]
+    [InlineData("caribou", "caribous")]
+    [InlineData("IOU", "IOUs")]
+    [InlineData("marabou", "marabous")]
+    [InlineData("wapiti", "wapitis")]
+    public void SingularizeTakesOffTheSOfPluralsEndingInOusAndItis(string singular, string plural)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("cactuses", "cactus")]
     [InlineData("focuses", "focus")]
     [InlineData("stimuluses", "stimulus")]
