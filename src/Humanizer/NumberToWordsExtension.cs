@@ -134,8 +134,6 @@ public static class NumberToWordsExtension
         {
             "da" => "første",
             "fil" => "una",
-            "id" => "pertama",
-            "ms" => "pertama",
             "sk" => gender switch
             {
                 GrammaticalGender.Masculine => "prvý",
