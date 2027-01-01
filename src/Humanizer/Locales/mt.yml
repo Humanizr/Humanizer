@@ -443,13 +443,13 @@ surfaces:
         - 'tmenin'
         - 'disgħin'
       hundredsMap:
-        3: 'tlett'
-        4: 'erbgħa'
+        3: 'tliet'
+        4: 'erba'''
         5: 'ħames'
         6: 'sitt'
-        7: 'sebgħa'
+        7: 'seba'''
         8: 'tminn'
-        9: 'disgħa'
+        9: 'disa'''
         10: 'għaxar'
       prefixMap:
         3: 'tlett'
@@ -516,9 +516,11 @@ surfaces:
         zewg: 2
         tlieta: 3
         tlett: 3
+        tliet: 3
         'erbgħa': 4
         erbgha: 4
         erbat: 4
+        'erba''': 4
         'ħames': 5
         hames: 5
         'ħamsa': 5
@@ -530,12 +532,14 @@ surfaces:
         'sebgħa': 7
         sebgha: 7
         sebat: 7
+        'seba''': 7
         tmienja: 8
         tminn: 8
         tmint: 8
         'disgħa': 9
         disgha: 9
         disat: 9
+        'disa''': 9
         'għaxra': 10
         ghaxra: 10
         'għaxar': 10
