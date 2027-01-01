@@ -420,12 +420,17 @@ surfaces:
         -
           value: 100
           name: 'ร้อย'
+      ordinal:
+        masculine:
+          defaultPrefix: 'ที่'
+          defaultSuffix: ''
 
     parse:
       decimalMarker: 'จุด'
       engine: 'east-asian-positional'
       negativePrefixes:
         - 'ลบ'
+      ordinalPrefix: 'ที่'
       digits:
         'ศูนย์': 0
         'หนึ่ง': 1

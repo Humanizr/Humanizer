@@ -1485,7 +1485,7 @@ static class LocaleCoverageData
             { "sr-Latn", 1, "prva" },
             { "sv", 1, "första" },
             { "ta", 1, "முதலாவது" },
-            { "th", 1, "หนึ่ง" },
+            { "th", 1, "ที่หนึ่ง" },
             { "tr", 1, "birinci" },
             { "tk", 1, "birinji" },
             { "uk", 1, "перша" },

@@ -17,12 +17,31 @@ public class ThaiNumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    [Theory]
+    [InlineData(0, "ที่ศูนย์")]
+    [InlineData(1, "ที่หนึ่ง")]
+    [InlineData(2, "ที่สอง")]
+    [InlineData(21, "ที่ยี่สิบเอ็ด")]
+    [InlineData(100, "ที่หนึ่งร้อย")]
+    [InlineData(-2, "ลบที่สอง")]
+    public void ToOrdinalWords(int number, string expected) =>
+        Assert.Equal(expected, number.ToOrdinalWords());
+
     [Fact]
     public void ToNumberReadsWhatToWordsWrites()
     {
         for (var number = 0; number < 1_000; number++)
         {
             Assert.Equal(number, number.ToWords().ToNumber(CultureInfo.CurrentCulture));
+        }
+    }
+
+    [Fact]
+    public void ToNumberReadsWhatToOrdinalWordsWrites()
+    {
+        for (var number = -1_000; number < 1_000; number++)
+        {
+            Assert.Equal(number, number.ToOrdinalWords().ToNumber(CultureInfo.CurrentCulture));
         }
     }
 
