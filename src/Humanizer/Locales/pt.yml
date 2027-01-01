@@ -349,7 +349,7 @@ surfaces:
           - 'onze'
           - 'doze'
           - 'treze'
-          - 'quatorze'
+          - 'catorze'
           - 'quinze'
           - 'dezasseis'
           - 'dezassete'
@@ -437,6 +437,7 @@ surfaces:
         onze: 11
         doze: 12
         treze: 13
+        catorze: 14
         quatorze: 14
         quinze: 15
         dezasseis: 16
