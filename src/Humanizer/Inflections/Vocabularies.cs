@@ -109,9 +109,9 @@ public static class Vocabularies
     ];
 
     const string NounsTakingEs =
-        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|campus|canvas|caucus|census|chorus|circus|citrus|colossus|consensus|crocus|discus|exodus|fetus|(?<![a-z])gas|" +
-        "genius|hiatus|hibiscus|hippopotamus|(?:(?<!qu)|(?-i:(?=Iris)))iris|isthmus|lotus|mantis|metropolis|minibus|nautilus|nexus|nimbus|octopus|omnibus|pancreas|pelvis|platypus|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Opus|Plus)))(?:opus|plus)|" +
-        "prospectus|rhinoceros|ruckus|sinus|status|stylus|surplus|terminus|thesaurus|trellis|trolleybus|uterus|virus|walrus";
+        "abacus|airbus|alias|apparatus|atlas|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Bias)))bias|bonus|calculus|callus|campus|canvas|caucus|census|chorus|chrysalis|circus|citrus|clitoris|colossus|consensus|crocus|(?<![a-z])dais|dermis|discus|esophagus|eucalyptus|exodus|fo?etus|(?<![a-z])gas|" +
+        "genius|hiatus|hibiscus|hippopotamus|(?<![a-z])ibis|ignoramus|impetus|(?:(?<!qu)|(?-i:(?=Iris)))iris|isthmus|lotus|mantis|marquis|minibus|minus|narcissus|nautilus|nexus|nimbus|octopus|omnibus|(?<![a-z])onus|pancreas|papyrus|pelvis|penis|platypus|plexus|polis|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Opus|Plus)))(?:opus|plus)|" +
+        "portcullis|proboscis|prospectus|rhinoceros|rhombus|ruckus|sarcophagus|saurus|sinus|status|stylus|surplus|terminus|thalamus|thermos|trellis|trolleybus|uterus|virus|walrus";
 
     // Stems of the -ium nouns whose -ia plural is used in English. Most other nouns ending in -ia are singular.
     const string LatinNounsEndingInIum =
@@ -300,6 +300,18 @@ public static class Vocabularies
         _default.AddUncountable("cosmos");
         _default.AddUncountable("rendezvous");
         _default.AddUncountable("tennis");
+        _default.AddUncountable("asbestos");
+        _default.AddUncountable("asparagus");
+        _default.AddUncountable("cannabis");
+        _default.AddUncountable("diabetes");
+        _default.AddUncountable("economics");
+        _default.AddUncountable("herpes");
+        _default.AddUncountable("mathematics");
+        _default.AddUncountable("measles");
+        _default.AddUncountable("molasses");
+        _default.AddUncountable("physics");
+        _default.AddUncountable("politics");
+        _default.AddUncountable("rabies");
 
         //Fix 1132
         _default.AddUncountable("metadata");
