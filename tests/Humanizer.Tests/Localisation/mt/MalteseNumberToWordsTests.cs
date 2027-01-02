@@ -15,7 +15,7 @@ public class MalteseNumberToWordsTests
     [InlineData(4_000_000, "erba' miljuni")]
     [InlineData(102_000, "mija u elfejn")]
     [InlineData(103_000, "mija u tlett elef")]
-    [InlineData(200_000, "mitejn elef")]
+    [InlineData(200_000, "mitejn elf")]
     [InlineData(201_000, "mitejn u elf")]
     [InlineData(202_000, "mitejn u elfejn")]
     [InlineData(202_005, "mitejn u elfejn u ħamsa")]
@@ -25,6 +25,24 @@ public class MalteseNumberToWordsTests
     [InlineData(102_000_000, "mija u żewġ miljuni")]
     [InlineData(301_000_000, "tliet mija u miljun")]
     public void ToWordsKeepsATrailingOneOrTwoBeforeAScale(long number, string expected) =>
+        Assert.Equal(expected, number.ToWords());
+
+    [Theory]
+    [InlineData(300_000, "tliet mitt elf")]
+    [InlineData(400_000, "erba' mitt elf")]
+    [InlineData(500_000, "ħames mitt elf")]
+    [InlineData(600_000, "sitt mitt elf")]
+    [InlineData(700_000, "seba' mitt elf")]
+    [InlineData(800_000, "tminn mitt elf")]
+    [InlineData(900_000, "disa' mitt elf")]
+    [InlineData(300_500, "tliet mitt elf u ħames mija")]
+    [InlineData(-200_000, "mitejn elf inqas minn żero")]
+    [InlineData(1_300_000, "miljun u tliet mitt elf")]
+    [InlineData(200_000_000, "mitejn miljun")]
+    [InlineData(300_000_000, "tliet mitt miljun")]
+    [InlineData(310_000, "tliet mija u għaxart elef")]
+    [InlineData(311_000, "tliet mija u ħdax-il elf")]
+    public void ToWordsUsesTheSingularScaleAfterExactHundreds(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
     [Fact]
