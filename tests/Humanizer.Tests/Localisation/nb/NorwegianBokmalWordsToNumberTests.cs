@@ -30,6 +30,36 @@ public class NorwegianBokmalWordsToNumberTests
         Assert.Equal(-number, (-number).ToWords().ToNumber(CultureInfo.CurrentCulture));
     }
 
+    [Theory]
+    [InlineData("ett", 1)]
+    [InlineData("minus ett", -1)]
+    [InlineData("tjueett", 21)]
+    [InlineData("etthundre", 100)]
+    [InlineData("ett hundre", 100)]
+    [InlineData("hundreogett", 101)]
+    [InlineData("hundre og ett", 101)]
+    [InlineData("ettusen", 1_000)]
+    [InlineData("ett tusen", 1_000)]
+    [InlineData("ettusenetthundre", 1_100)]
+    [InlineData("ett tusen ett hundre og ett", 1_101)]
+    [InlineData("et", 1)]
+    [InlineData("ettusenethundre", 1_100)]
+    public void ToNumberReadsTheNeuterOne(string words, long expected) =>
+        Assert.Equal(expected, words.ToNumber(CultureInfo.CurrentCulture));
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(1_100)]
+    [InlineData(1_101)]
+    [InlineData(21_100)]
+    [InlineData(1_000_110)]
+    [InlineData(1_101_100)]
+    public void ToNumberReadsTheNeuterWordsOfToWords(long number)
+    {
+        Assert.Equal(number, number.ToWords(GrammaticalGender.Neuter).ToNumber(CultureInfo.CurrentCulture));
+        Assert.Equal(-number, (-number).ToWords(GrammaticalGender.Neuter).ToNumber(CultureInfo.CurrentCulture));
+    }
+
     [Fact]
     public void ToNumberReadsLongMinValue() =>
         Assert.Equal(long.MinValue, long.MinValue.ToWords().ToNumber(CultureInfo.CurrentCulture));
