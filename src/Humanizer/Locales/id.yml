@@ -17,7 +17,7 @@ surfaces:
       - 'cldr48'
 
   list:
-    engine: 'conjunction'
+    engine: 'oxford'
     value: 'dan'
 
   formatter:

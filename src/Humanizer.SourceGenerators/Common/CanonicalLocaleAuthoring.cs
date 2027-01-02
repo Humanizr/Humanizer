@@ -607,10 +607,9 @@ public sealed partial class HumanizerSourceGenerator
                             : "conjunction",
                 isQuoted: true);
 
-            if (((SimpleYamlScalar)values["engine"]).Value != "oxford")
-            {
-                values["value"] = new SimpleYamlScalar(ExtractTemplateSeparator(finalTemplate), isQuoted: true);
-            }
+            // The final template of an Oxford list holds the comma too, which the formatter writes itself.
+            var isOxford = ((SimpleYamlScalar)values["engine"]).Value == "oxford";
+            values["value"] = new SimpleYamlScalar(ExtractTemplateSeparator(isOxford ? pairTemplate : finalTemplate), isQuoted: true);
 
             return new SimpleYamlMapping(values.ToImmutable());
         }

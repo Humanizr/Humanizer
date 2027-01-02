@@ -36,7 +36,8 @@ public sealed partial class HumanizerSourceGenerator
         static string? CreateCollectionFormatter(string profile, string? argument) =>
             profile switch
             {
-                "oxford" => Parameterless("OxfordStyleCollectionFormatter"),
+                "oxford" => StringConstructor("OxfordStyleCollectionFormatter", argument) ??
+                    Parameterless("OxfordStyleCollectionFormatter"),
                 "conjunction" => StringConstructor("DefaultCollectionFormatter", argument),
                 "clitic" => StringConstructor("CliticCollectionFormatter", argument),
                 "delimited" => StringConstructor("DelimitedCollectionFormatter", argument),

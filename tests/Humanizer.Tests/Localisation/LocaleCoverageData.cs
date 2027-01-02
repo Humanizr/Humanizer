@@ -1348,7 +1348,7 @@ static class LocaleCoverageData
             { "bs", "1 i 2", "1, 2 i 3" },
             { "hu", "1 és 2", "1, 2 és 3" },
             { "hy", "1 և 2", "1, 2 և 3" },
-            { "id", "1 dan 2", "1, 2 dan 3" },
+            { "id", "1 dan 2", "1, 2, dan 3" },
             { "ig", "1 na 2", "1, 2 na 3" },
             { "is", "1 og 2", "1, 2 og 3" },
             { "it", "1 e 2", "1, 2 e 3" },

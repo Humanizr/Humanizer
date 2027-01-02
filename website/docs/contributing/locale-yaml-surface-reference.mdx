@@ -67,7 +67,8 @@ Supported mapping engines:
 
 Fields:
 
-- `engine: 'oxford'`: uses the built-in Oxford-comma formatter and requires no `value`.
+- `engine: 'oxford'`: writes a comma before the conjunction in lists of three or more items.
+  `value` is optional and defaults to `and`.
 - `value`: the locale-owned conjunction or delimiter token consumed by the selected engine.
 
 The `list` surface is always a mapping. Scalar shorthand is not accepted.
