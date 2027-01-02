@@ -32,4 +32,26 @@ public class SlovenianDurationCaseTests
     [InlineData(GrammaticalCase.Accusative, 101, "101 dan")]
     public void DaysAboveOneHundredUseTheLastTwoDigits(GrammaticalCase grammaticalCase, int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).HumanizeWithCase(grammaticalCase, maxUnit: TimeUnit.Day));
+
+    [Theory]
+    [InlineData(GrammaticalCase.Nominative, 14, "2 tedna")]
+    [InlineData(GrammaticalCase.Nominative, 21, "3 tedni")]
+    [InlineData(GrammaticalCase.Nominative, -21, "3 tedni")]
+    [InlineData(GrammaticalCase.Nominative, 28, "4 tedni")]
+    [InlineData(GrammaticalCase.Nominative, 35, "5 tednov")]
+    [InlineData(GrammaticalCase.Nominative, 721, "103 tedni")]
+    [InlineData(GrammaticalCase.Accusative, 21, "3 tedne")]
+    [InlineData(GrammaticalCase.Accusative, 28, "4 tedne")]
+    public void WeeksDistinguishTheNominativeFromTheAccusative(GrammaticalCase grammaticalCase, int days, string expected) =>
+        Assert.Equal(expected, TimeSpan.FromDays(days).HumanizeWithCase(grammaticalCase));
+
+    [Theory]
+    [InlineData(GrammaticalCase.Nominative, 61, "2 meseca")]
+    [InlineData(GrammaticalCase.Nominative, 92, "3 meseci")]
+    [InlineData(GrammaticalCase.Nominative, 122, "4 meseci")]
+    [InlineData(GrammaticalCase.Nominative, 153, "5 mesecev")]
+    [InlineData(GrammaticalCase.Accusative, 92, "3 mesece")]
+    [InlineData(GrammaticalCase.Accusative, 122, "4 mesece")]
+    public void MonthsDistinguishTheNominativeFromTheAccusative(GrammaticalCase grammaticalCase, int days, string expected) =>
+        Assert.Equal(expected, TimeSpan.FromDays(days).HumanizeWithCase(grammaticalCase, maxUnit: TimeUnit.Month));
 }

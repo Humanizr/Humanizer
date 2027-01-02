@@ -103,7 +103,7 @@ surfaces:
                     default: 'tednov'
                     singular: 'teden'
                     dual: 'tedna'
-                    paucal: 'tedne'
+                    paucal: 'tedni'
                     plural: 'tedna'
               provenance:
                 - 'cldr48'
@@ -117,7 +117,7 @@ surfaces:
                     default: 'mesecev'
                     singular: 'mesec'
                     dual: 'meseca'
-                    paucal: 'mesece'
+                    paucal: 'meseci'
                     plural: 'meseca'
               provenance:
                 - 'cldr48'
