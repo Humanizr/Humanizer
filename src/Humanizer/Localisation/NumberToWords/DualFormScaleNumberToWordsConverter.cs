@@ -185,10 +185,10 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
             return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, GrammaticalGender.Masculine)} {scale.Singular}";
         }
 
-        if (count == 100)
+        if (lastTwoDigits == 0)
         {
-            // Exact one hundred uses a dedicated prefix form in some locales.
-            return $"{profile.HundredPrefixWord} {scale.Singular}";
+            // Exact hundreds keep the singular scale noun and use the prefix form of hundred.
+            return $"{GetExactHundredsPrefix(count / 100)} {scale.Singular}";
         }
 
         if (lastTwoDigits is 1 or 2)
@@ -200,6 +200,14 @@ class DualFormScaleNumberToWordsConverter(DualFormScaleNumberToWordsProfile prof
         // Everything else falls back to the plural scale noun after the rendered count.
         return $"{GetHundreds(count, true, scale.UsePrefixMapForLowerDigits, GrammaticalGender.Masculine)} {scale.Plural}";
     }
+
+    string GetExactHundredsPrefix(ulong numberOfHundreds) =>
+        numberOfHundreds switch
+        {
+            1 => profile.HundredPrefixWord,
+            2 => profile.DualHundredsWord,
+            _ => $"{profile.HundredsMap[(int)numberOfHundreds]} {profile.HundredPrefixWord}"
+        };
 
     static ulong GetMagnitude(long number) =>
         number >= 0 ? (ulong)number : unchecked((ulong)(-(number + 1)) + 1);
@@ -248,7 +256,7 @@ sealed class DualFormScaleNumberToWordsProfile(
     /// </summary>
     public string DualHundredsWord { get; } = dualHundredsWord;
     /// <summary>
-    /// Gets the prefix used when exactly one hundred precedes a scale.
+    /// Gets the form of hundred used when an exact hundred other than two hundred precedes a scale.
     /// </summary>
     public string HundredPrefixWord { get; } = hundredPrefixWord;
     /// <summary>
