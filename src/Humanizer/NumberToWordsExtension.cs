@@ -132,7 +132,6 @@ public static class NumberToWordsExtension
 
         return culture.TwoLetterISOLanguageName switch
         {
-            "da" => "første",
             "fil" => "una",
             "sk" => gender switch
             {
