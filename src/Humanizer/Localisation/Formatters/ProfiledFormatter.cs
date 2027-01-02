@@ -33,6 +33,11 @@ enum FormatterNumberDetectorKind
     Maltese,
 
     /// <summary>
+    /// Use the Irish categories, with separate noun forms after three through six and after seven through ten.
+    /// </summary>
+    Irish,
+
+    /// <summary>
     /// Use singular for values ending in one, except eleven, and the default form for every other value.
     /// </summary>
     SingularEndingInOne,
@@ -250,7 +255,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 CardinalPluralCategory.Many => FormatterNumberForm.Many,
                 _ => FormatterNumberForm.Default
             },
-            FormatterNumberDetectorKind.Maltese => category switch
+            FormatterNumberDetectorKind.Maltese or FormatterNumberDetectorKind.Irish => category switch
             {
                 CardinalPluralCategory.One => FormatterNumberForm.Singular,
                 CardinalPluralCategory.Two => FormatterNumberForm.Dual,
@@ -338,7 +343,7 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                     CardinalPluralCategory.Many when count is >= 3 and <= 10 => FormatterNumberForm.Plural,
                     _ => FormatterNumberForm.Default
                 },
-                FormatterNumberDetectorKind.Maltese => category switch
+                FormatterNumberDetectorKind.Maltese or FormatterNumberDetectorKind.Irish => category switch
                 {
                     CardinalPluralCategory.One => FormatterNumberForm.Singular,
                     CardinalPluralCategory.Two => FormatterNumberForm.Dual,
@@ -510,6 +515,14 @@ sealed class ProfiledFormatter(CultureInfo culture, FormatterProfile profile) : 
                 2 => FormatterNumberForm.Dual,
                 _ when absoluteNumber % 100 is >= 3 and <= 10 => FormatterNumberForm.Plural,
                 _ when absoluteNumber % 100 is >= 11 and <= 19 => FormatterNumberForm.Many,
+                _ => FormatterNumberForm.Default
+            },
+            FormatterNumberDetectorKind.Irish => absoluteNumber switch
+            {
+                1 => FormatterNumberForm.Singular,
+                2 => FormatterNumberForm.Dual,
+                >= 3 and <= 6 => FormatterNumberForm.Plural,
+                >= 7 and <= 10 => FormatterNumberForm.Many,
                 _ => FormatterNumberForm.Default
             },
             FormatterNumberDetectorKind.Between2And4Paucal => absoluteNumber switch

@@ -395,7 +395,7 @@ public static class LocaleFormatterExactTheoryData
         { "ky", new("2 апта, 1 күн жана 1 саат", "1 күн, 3 мүнөт жана 4 секунд", "1 күн жана 3 мүнөт") },
         { "eu", new("2 aste, 1 egun eta 1 ordu", "1 egun, 3 minutu eta 4 segundo", "1 egun eta 3 minutu") },
         { "gl", new("2 semanas, 1 día e 1 hora", "1 día, 3 minutos e 4 segundos", "1 día e 3 minutos") },
-        { "ga", new("2 sheachtain, 1 lá agus 1 uair an chloig", "1 lá, 3 nóiméad agus 4 soicind", "1 lá agus 3 nóiméad") },
+        { "ga", new("2 sheachtain, 1 lá agus 1 uair an chloig", "1 lá, 3 nóiméad agus 4 shoicind", "1 lá agus 3 nóiméad") },
 };
 
     public static TheoryData<string, TimeUnitSymbolExpectationRow> TimeUnitSymbolCases => new()
