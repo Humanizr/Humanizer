@@ -225,6 +225,24 @@ surfaces:
         Assert.Contains("[\"twenty\"] = 20", wordsToNumberSource, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("engine: 'oxford'", "new OxfordStyleCollectionFormatter()")]
+    [InlineData("engine: 'oxford'\n    value: 'dan'", "new OxfordStyleCollectionFormatter(\"dan\")")]
+    [InlineData(
+        "engine: 'conjunction'\n    pairTemplate: '{0} dan {1}'\n    finalTemplate: '{0}, dan {1}'\n    serialTemplate: '{0}, {1}'\n    oxfordComma: true",
+        "new OxfordStyleCollectionFormatter(\"dan\")")]
+    public void OxfordListsUseTheConjunctionOfTheLocale(string list, string expected)
+    {
+        var runResult = RunGenerator(new InMemoryAdditionalText(
+            "src/Humanizer/Locales/zz.yml",
+            $"locale: 'zz'\nsurfaces:\n  durationCases:\n    classification: 'not-applicable'\n  list:\n    {list}\n"));
+
+        Assert.Contains(
+            $"registry.Register(\"zz\", culture => {expected});",
+            GetGeneratedSource(runResult, "CollectionFormatterRegistryRegistrations.g.cs"),
+            StringComparison.Ordinal);
+    }
+
     [Fact]
     public void CanonicalLocaleSchemaRejectsOldTopLevelFeatureBlocks()
     {
