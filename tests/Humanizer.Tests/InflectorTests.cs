@@ -252,6 +252,7 @@ public class InflectorTests
     [InlineData("anonymous")]
     [InlineData("continuous")]
     [InlineData("famous")]
+    [InlineData("FAMOUS")]
     [InlineData("nervous")]
     [InlineData("mucous")]
     [InlineData("arthritis")]
@@ -269,6 +270,7 @@ public class InflectorTests
     [InlineData("IOU", "IOUs")]
     [InlineData("CustomerIOU", "CustomerIOUs")]
     [InlineData("OU", "OUs")]
+    [InlineData("OU", "OUS")]
     [InlineData("marabou", "marabous")]
     [InlineData("wapiti", "wapitis")]
     public void SingularizeTakesOffTheSOfPluralsEndingInOusAndItis(string singular, string plural)

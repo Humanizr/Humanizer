@@ -153,7 +153,7 @@ public static class Vocabularies
 
         _default.AddSingular("s$", "");
         _default.AddSingular("(n)ews$", "$1ews");
-        _default.AddSingular("((?!(?-i:OUs))(?<!bay|bij|carib|froufr|kinkaj|manit|marab|thanky|tinam|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))(?:i|s|th|y))ous|(?<!kuwa|wap|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))[tz])itis)$", "$1");
+        _default.AddSingular("((?!(?-i:OUs|(?<![A-Za-z])OUS))(?<!bay|bij|carib|froufr|kinkaj|manit|marab|thanky|tinam|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))(?:i|s|th|y))ous|(?<!kuwa|wap|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))[tz])itis)$", "$1");
         _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
         _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
         _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
