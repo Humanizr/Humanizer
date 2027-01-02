@@ -328,98 +328,98 @@ surfaces:
           multiple:
             forms:
               default: 'මිලි තත්පර'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         second:
           single: 'එක් තත්පරයකට පෙර'
           multiple:
             forms:
               default: 'තත්පර'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         minute:
           single: 'එක් මිනිත්තුවකට පෙර'
           multiple:
             forms:
               default: 'මිනිත්තු'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         hour:
           single: 'එක් පැයකට පෙර'
           multiple:
             forms:
               default: 'පැය'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         day:
           single: 'ඊයේ'
           multiple:
             forms:
               default: 'දින'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         week:
           single: 'එක් සතියකට පෙර'
           multiple:
             forms:
               default: 'සති'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         month:
           single: 'එක් මාසයකට පෙර'
           multiple:
             forms:
               default: 'මාස'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
         year:
           single: 'එක් අවුරුද්දකට පෙර'
           multiple:
             forms:
               default: 'අවුරුදු'
-            template: '{count} {unit}කට පෙර'
+            template: '{unit} {count}කට පෙර'
       future:
         millisecond:
           single: 'එක් මිලි තත්පරයකින්'
           multiple:
             forms:
               default: 'මිලි තත්පර'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         second:
           single: 'එක් තත්පරයකින්'
           multiple:
             forms:
               default: 'තත්පර'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         minute:
           single: 'එක් මිනිත්තුවකින්'
           multiple:
             forms:
               default: 'මිනිත්තු'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         hour:
           single: 'එක් පැයකින්'
           multiple:
             forms:
               default: 'පැය'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         day:
           single: 'හෙට'
           multiple:
             forms:
               default: 'දින'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         week:
           single: 'එක් සතියකින්'
           multiple:
             forms:
               default: 'සති'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         month:
           single: 'එක් මාසයකින්'
           multiple:
             forms:
               default: 'මාස'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
         year:
           single: 'එක් අවුරුද්දකින්'
           multiple:
             forms:
               default: 'අවුරුදු'
-            template: '{count} {unit}කින්'
+            template: '{unit} {count}කින්'
     duration:
       zero: 'කාලයක් නැත'
       age:

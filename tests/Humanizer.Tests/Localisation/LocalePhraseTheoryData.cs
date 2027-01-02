@@ -48,9 +48,9 @@ static class LocalePhraseTheoryData
         { "ps", 1, TimeUnit.Second, Tense.Past, "یوه ثانیه مخکې" },
         { "ps", 2, TimeUnit.Day, Tense.Future, "په 2 ورځو کې" },
         { "si", 1, TimeUnit.Day, Tense.Past, "ඊයේ" },
-        { "si", 2, TimeUnit.Day, Tense.Past, "2 දිනකට පෙර" },
+        { "si", 2, TimeUnit.Day, Tense.Past, "දින 2කට පෙර" },
         { "si", 1, TimeUnit.Day, Tense.Future, "හෙට" },
-        { "si", 2, TimeUnit.Day, Tense.Future, "2 දිනකින්" },
+        { "si", 2, TimeUnit.Day, Tense.Future, "දින 2කින්" },
 
         { "kn", 1, TimeUnit.Day, Tense.Past, "ನಿನ್ನೆ" },
         { "kn", 2, TimeUnit.Day, Tense.Past, "2 ದಿನಗಳ ಹಿಂದೆ" },

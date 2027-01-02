@@ -16,9 +16,25 @@ public class SinhalaLocaleParityTests
 
     [Theory]
     [InlineData(1, TimeUnit.Day, Tense.Past, "ඊයේ")]
-    [InlineData(2, TimeUnit.Day, Tense.Past, "2 දිනකට පෙර")]
+    [InlineData(2, TimeUnit.Day, Tense.Past, "දින 2කට පෙර")]
     [InlineData(1, TimeUnit.Day, Tense.Future, "හෙට")]
-    [InlineData(2, TimeUnit.Day, Tense.Future, "2 දිනකින්")]
+    [InlineData(2, TimeUnit.Day, Tense.Future, "දින 2කින්")]
+    [InlineData(20, TimeUnit.Millisecond, Tense.Past, "මිලි තත්පර 20කට පෙර")]
+    [InlineData(20, TimeUnit.Millisecond, Tense.Future, "මිලි තත්පර 20කින්")]
+    [InlineData(3, TimeUnit.Second, Tense.Past, "තත්පර 3කට පෙර")]
+    [InlineData(3, TimeUnit.Second, Tense.Future, "තත්පර 3කින්")]
+    [InlineData(5, TimeUnit.Minute, Tense.Past, "මිනිත්තු 5කට පෙර")]
+    [InlineData(5, TimeUnit.Minute, Tense.Future, "මිනිත්තු 5කින්")]
+    [InlineData(3, TimeUnit.Hour, Tense.Past, "පැය 3කට පෙර")]
+    [InlineData(3, TimeUnit.Hour, Tense.Future, "පැය 3කින්")]
+    [InlineData(2, TimeUnit.Week, Tense.Past, "සති 2කට පෙර")]
+    [InlineData(2, TimeUnit.Week, Tense.Future, "සති 2කින්")]
+    [InlineData(11, TimeUnit.Month, Tense.Past, "මාස 11කට පෙර")]
+    [InlineData(11, TimeUnit.Month, Tense.Future, "මාස 11කින්")]
+    [InlineData(10, TimeUnit.Year, Tense.Past, "අවුරුදු 10කට පෙර")]
+    [InlineData(10, TimeUnit.Year, Tense.Future, "අවුරුදු 10කින්")]
+    [InlineData(1, TimeUnit.Hour, Tense.Past, "එක් පැයකට පෙර")]
+    [InlineData(1, TimeUnit.Hour, Tense.Future, "එක් පැයකින්")]
     public void DateHumanize_UsesSinhalaRelativeDatePhrases(int count, TimeUnit unit, Tense tense, string expected)
     {
         var formatter = Configurator.Formatters.ResolveForCulture(Si);
