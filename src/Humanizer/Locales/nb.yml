@@ -414,7 +414,7 @@ surfaces:
       oneDefault: 'en'
       oneMasculine: 'en'
       oneFeminine: 'ei'
-      oneNeuter: 'et'
+      oneNeuter: 'ett'
       tensLinker: 'og'
       largeScaleRemainderJoiner: 'og '
       exactLargeScaleOrdinalSuffix: 'te'
@@ -426,7 +426,7 @@ surfaces:
       shortOrdinalTrimmedSuffix: 'ende'
       shortOrdinalSuffix: 'de'
       hundredWord: 'hundre'
-      hundredCompositeSingularWord: 'ethundre'
+      hundredCompositeSingularWord: 'etthundre'
       thousandWord: 'tusen'
       thousandSingularWord: 'tusen'
       thousandCompositeSingularWord: 'ettusen'
@@ -508,6 +508,7 @@ surfaces:
         en: 1
         ei: 1
         et: 1
+        ett: 1
         to: 2
         tre: 3
         fire: 4
