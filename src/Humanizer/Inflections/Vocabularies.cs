@@ -121,8 +121,8 @@ public static class Vocabularies
 
     // Stems of the nouns whose -ses plural goes back to -sis. Most other nouns ending in -ses have a singular in -se.
     const string NounsEndingInSis =
-        "(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))(?:ana|cata|cost|kata|para)?ba|cathar|diagno|ellip|empha|exege|gene|(?:homeo|meta)sta|(?<![bps])ia|(?<!pe)kine|ly|mime|neme|oa|peristal|phy|progno|sep|synop|the|" +
-        "(?:acid|apothe|brucell|cirrh|cyan|endometri|fibr|halit|hypn|kerat|mei|metamorph|mit|mononucle|necr|nephr|neur|(?<!c)osm|osteopor|psych|scler|scoli|symbi|thromb|tubercul)o";
+        "(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))(?:ana|cata|kata|para)?ba|(?:cost|eigen)ba|amanuen|cathar|cente|diagno|diere|ellip|empha|exege|gene|(?:hemo|homeo|meta)sta|hystere|(?<![bps])ia|(?<!pe)kine|ly|mime|neme|oa|periphra|peristal|phore|phy|poie|progno|sep|synop|the|" +
+        "(?:acid|anastom|apothe|asbest|brucell|cirrh|cyan|cyt|endometri|fibr|halit|hypn|kerat|mei|metamorph|mit|mononucle|myc|narc|necr|nephr|neur|(?<!c)osm|osteopor|psych|(?<!he)pt|scler|scoli|silic|sten|symbi|thromb|tubercul)o";
 
     // Used for both directions, so that a plural in -zes always goes back to the same noun.
     const string NounsEndingInZ =
