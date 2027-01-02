@@ -237,7 +237,10 @@ surfaces:
             "src/Humanizer/Locales/zz.yml",
             $"locale: 'zz'\nsurfaces:\n  durationCases:\n    classification: 'not-applicable'\n  list:\n    {list}\n"));
 
-        Assert.Contains(expected, GetGeneratedSource(runResult, "CollectionFormatterRegistryRegistrations.g.cs"), StringComparison.Ordinal);
+        Assert.Contains(
+            $"registry.Register(\"zz\", culture => {expected});",
+            GetGeneratedSource(runResult, "CollectionFormatterRegistryRegistrations.g.cs"),
+            StringComparison.Ordinal);
     }
 
     [Fact]
