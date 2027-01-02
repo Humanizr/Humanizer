@@ -477,13 +477,45 @@ surfaces:
           manyForm: 'tusind'
           countJoiner: ' '
           remainderSeparator: ' '
-      ordinalMode: 'numeric-string'
+      ordinalMode: 'suffix'
+      ordinalExceptions:
+        nul: 'nulte'
+        ' en': ' første'
+        to: 'anden'
+        tre: 'tredje'
+        fire: 'fjerde'
+        fem: 'femte'
+        seks: 'sjette'
+        syv: 'syvende'
+        otte: 'ottende'
+        ni: 'niende'
+        ti: 'tiende'
+        elleve: 'ellevte'
+        tolv: 'tolvte'
+        tyve: 'tyvende'
+        tredive: 'tredivte'
+        fyrre: 'fyrretyvende'
+        halvtreds: 'halvtredsindstyvende'
+        tres: 'tresindstyvende'
+        halvfjerds: 'halvfjerdsindstyvende'
+        firs: 'firsindstyvende'
+        halvfems: 'halvfemsindstyvende'
+        hundrede: 'hundrede'
+        tusind: 'tusinde'
+        en million: 'millionte'
+        millioner: 'millionte'
+        en milliard: 'milliardte'
+        milliarder: 'milliardte'
+      ordinalDefaultSuffix: 'de'
+      removeLeadingOneInOrdinal: true
+      leadingOneWord: 'et '
 
     parse:
       decimalMarker: 'komma'
       engine: 'inverted-tens'
       cardinalMap:
         nul: 0
+        nulte: 0
         en: 1
         et: 1
         to: 2
@@ -514,9 +546,12 @@ surfaces:
         halvfems: 90
         hundrede: 100
         tusind: 1000
+        tusinde: 1000
         million: 1000000
+        millionte: 1000000
         millioner: 1000000
         milliard: 1000000000
+        milliardte: 1000000000
         milliarder: 1000000000
         billion: 1000000000000
         billioner: 1000000000000
@@ -558,6 +593,7 @@ surfaces:
         - 'trillion'
         - 'tusind'
         - 'hundrede'
+      ordinalNumberToWordsKind: 'self'
       negativePrefixes:
         - 'minus '
       ignoredTokens:
