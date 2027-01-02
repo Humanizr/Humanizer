@@ -34,26 +34,26 @@ surfaces:
           single: '1 imilisekhondi eledlule'
           multiple:
             forms:
-              default: 'imilisekhondi'
-            template: '{count} imilisekhondi ezedlule'
+              default: 'amamilisekhondi'
+            template: '{count} amamilisekhondi edlule'
         second:
           single: '1 isekhondi eledlule'
           multiple:
             forms:
-              default: 'isekhondi'
-            template: '{count} isekhondi ezedlule'
+              default: 'amasekhondi'
+            template: '{count} amasekhondi edlule'
         minute:
           single: '1 iminithi eledlule'
           multiple:
             forms:
-              default: 'iminithi'
-            template: '{count} iminithi ezedlule'
+              default: 'amaminithi'
+            template: '{count} amaminithi edlule'
         hour:
           single: '1 ihora eledlule'
           multiple:
             forms:
-              default: 'ihora'
-            template: '{count} ihora ezedlule'
+              default: 'amahora'
+            template: '{count} amahora edlule'
         day:
           single: 'izolo'
           multiple:
@@ -64,45 +64,45 @@ surfaces:
           single: '1 iviki eledlule'
           multiple:
             forms:
-              default: 'iviki'
-            template: '{count} iviki ezedlule'
+              default: 'amaviki'
+            template: '{count} amaviki edlule'
         month:
-          single: '1 inyanga eledlule'
+          single: '1 inyanga edlule'
           multiple:
             forms:
-              default: 'inyanga'
-            template: '{count} inyanga ezedlule'
+              default: 'izinyanga'
+            template: '{count} izinyanga ezedlule'
         year:
           single: '1 unyaka odlule'
           multiple:
             forms:
               default: 'iminyaka'
-            template: '{count} iminyaka ezedlule'
+            template: '{count} iminyaka edlule'
       future:
         millisecond:
-          single: '1 imilisekhondi ezayo'
+          single: '1 imilisekhondi elizayo'
           multiple:
             forms:
-              default: 'imilisekhondi'
-            template: '{count} imilisekhondi ezizayo'
+              default: 'amamilisekhondi'
+            template: '{count} amamilisekhondi ezayo'
         second:
-          single: '1 isekhondi ezayo'
+          single: '1 isekhondi elizayo'
           multiple:
             forms:
-              default: 'isekhondi'
-            template: '{count} isekhondi ezizayo'
+              default: 'amasekhondi'
+            template: '{count} amasekhondi ezayo'
         minute:
-          single: '1 iminithi ezayo'
+          single: '1 iminithi elizayo'
           multiple:
             forms:
-              default: 'iminithi'
-            template: '{count} iminithi ezizayo'
+              default: 'amaminithi'
+            template: '{count} amaminithi ezayo'
         hour:
-          single: '1 ihora ezayo'
+          single: '1 ihora elizayo'
           multiple:
             forms:
-              default: 'ihora'
-            template: '{count} ihora ezizayo'
+              default: 'amahora'
+            template: '{count} amahora ezayo'
         day:
           single: 'kusasa'
           multiple:
@@ -110,23 +110,23 @@ surfaces:
               default: 'izinsuku'
             template: '{count} izinsuku ezizayo'
         week:
-          single: '1 iviki ezayo'
+          single: '1 iviki elizayo'
           multiple:
             forms:
-              default: 'iviki'
-            template: '{count} iviki ezizayo'
+              default: 'amaviki'
+            template: '{count} amaviki ezayo'
         month:
           single: '1 inyanga ezayo'
           multiple:
             forms:
-              default: 'inyanga'
-            template: '{count} inyanga ezizayo'
+              default: 'izinyanga'
+            template: '{count} izinyanga ezizayo'
         year:
           single: '1 unyaka ozayo'
           multiple:
             forms:
               default: 'iminyaka'
-            template: '{count} iminyaka ezizayo'
+            template: '{count} iminyaka ezayo'
     duration:
       zero: 'asikho isikhathi'
       age:
