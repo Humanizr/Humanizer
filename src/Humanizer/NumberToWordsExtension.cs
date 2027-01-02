@@ -133,8 +133,6 @@ public static class NumberToWordsExtension
         return culture.TwoLetterISOLanguageName switch
         {
             "fil" => "una",
-            "id" => "pertama",
-            "ms" => "pertama",
             "sk" => gender switch
             {
                 GrammaticalGender.Masculine => "prvý",

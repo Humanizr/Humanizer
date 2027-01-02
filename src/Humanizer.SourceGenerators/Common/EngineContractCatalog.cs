@@ -269,6 +269,8 @@ public sealed partial class HumanizerSourceGenerator
                 Member("profile-object", null, null, null, null, null, null, null,
                             Member("string", "zeroWord", null, null, null, null, null, null),
                             Member("string", "minusWord", null, null, null, null, null, null),
+                            Member("string", "ordinalPrefix", null, null, null, null, null, null),
+                            Member("string", "firstOrdinalWord", null, null, null, null, null, null),
                             Member("string", "hundredWord", null, null, null, null, null, null),
                             Member("string", "hundredUnitWord", null, null, null, null, null, null),
                             Member("string-array", "units", null, null, null, null, null, null),

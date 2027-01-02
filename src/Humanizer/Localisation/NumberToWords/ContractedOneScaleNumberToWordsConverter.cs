@@ -144,11 +144,21 @@ class ContractedOneScaleNumberToWordsConverter(ContractedOneScaleNumberToWordsPr
     /// Converts the given value to its locale-specific ordinal form.
     /// </summary>
     /// <remarks>
-    /// This family uses the same rendering for cardinals and ordinals.
+    /// This family builds ordinals by attaching a prefix to the first word of the cardinal, as in
+    /// "dua puluh" and "kedua puluh". Only "first" has a word of its own.
     /// </remarks>
     /// <param name="number">The number to convert.</param>
     /// <returns>The localized ordinal words for <paramref name="number"/>.</returns>
-    public override string ConvertToOrdinal(int number) => Convert(number);
+    public override string ConvertToOrdinal(int number)
+    {
+        if (number == 1)
+        {
+            return profile.FirstOrdinalWord;
+        }
+
+        var words = profile.OrdinalPrefix + Convert(Math.Abs((long)number));
+        return number < 0 ? $"{profile.MinusWord} {words}" : words;
+    }
 
     /// <summary>
     /// One descending scale row for <see cref="ContractedOneScaleNumberToWordsConverter"/>.
@@ -188,6 +198,8 @@ class ContractedOneScaleNumberToWordsConverter(ContractedOneScaleNumberToWordsPr
 /// </summary>
 /// <param name="zeroWord">The cardinal zero word.</param>
 /// <param name="minusWord">The word used to prefix negative values.</param>
+/// <param name="ordinalPrefix">The prefix attached to the first word of an ordinal.</param>
+/// <param name="firstOrdinalWord">The ordinal of one.</param>
 /// <param name="hundredWord">The dedicated one-hundred word.</param>
 /// <param name="hundredUnitWord">The hundred scale word used after non-one counts.</param>
 /// <param name="units">The units and teens lexicon.</param>
@@ -196,6 +208,8 @@ class ContractedOneScaleNumberToWordsConverter(ContractedOneScaleNumberToWordsPr
 sealed class ContractedOneScaleNumberToWordsProfile(
     string zeroWord,
     string minusWord,
+    string ordinalPrefix,
+    string firstOrdinalWord,
     string hundredWord,
     string hundredUnitWord,
     string[] units,
@@ -211,6 +225,16 @@ sealed class ContractedOneScaleNumberToWordsProfile(
     /// Gets the word used to prefix negative values.
     /// </summary>
     public string MinusWord { get; } = minusWord;
+
+    /// <summary>
+    /// Gets the prefix attached to the first word of an ordinal.
+    /// </summary>
+    public string OrdinalPrefix { get; } = ordinalPrefix;
+
+    /// <summary>
+    /// Gets the ordinal of one.
+    /// </summary>
+    public string FirstOrdinalWord { get; } = firstOrdinalWord;
 
     /// <summary>
     /// Gets the dedicated one-hundred word.

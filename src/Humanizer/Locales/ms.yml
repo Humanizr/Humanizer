@@ -285,6 +285,8 @@ surfaces:
       maximumValue: 9223372036854775807
       zeroWord: 'kosong'
       minusWord: 'minus'
+      ordinalPrefix: 'ke'
+      firstOrdinalWord: 'pertama'
       hundredWord: 'seratus'
       hundredUnitWord: 'ratus'
       units:
@@ -366,6 +368,21 @@ surfaces:
         trilion: 1000000000000
         kuadrilion: 1000000000000000
         kuintilion: 1000000000000000000
+        pertama: 1
+        kekosong: 0
+        kesatu: 1
+        kedua: 2
+        ketiga: 3
+        keempat: 4
+        kelima: 5
+        keenam: 6
+        ketujuh: 7
+        kelapan: 8
+        kesembilan: 9
+        kesepuluh: 10
+        kesebelas: 11
+        keseratus: 100
+        keseribu: 1000
 
   compass:
     full:
