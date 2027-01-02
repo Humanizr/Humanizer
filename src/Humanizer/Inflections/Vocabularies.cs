@@ -164,7 +164,7 @@ public static class Vocabularies
         _default.AddSingular("(li|wi|kni)ves$", "$1fe");
         _default.AddSingular("(^zomb)?([^aeiouy]|qu)ies$", "$2y");
         _default.AddSingular("(s)eries$", "$1eries");
-        _default.AddSingular("(lama|(?<!se)mi|nur)(?-i:series|SERIES)$", "$1sery");
+        _default.AddSingular("(lama|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))mi|nur)(?-i:series|SERIES)$", "$1sery");
         _default.AddSingular("((bras|patis|rotis)serie)s$", "$1");
         _default.AddSingular("(m)ovies$", "$1ovie");
         _default.AddSingular("(x|ch|ss|sh)es$", "$1");
@@ -177,7 +177,7 @@ public static class Vocabularies
         _default.AddSingular("(alumn|cact|foc|fung|nucle|radi|stimul|syllab)uses$", "$1us");
         _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
-        _default.AddSingular("(append|(?:(?<![a-z])|(?-i:(?=R)))rad|spad|hel|matr)ices$", "$1ix");
+        _default.AddSingular("(append|rad|spad|hel|matr)ices$", "$1ix");
         _default.AddSingular("(ap|cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
         _default.AddSingular($"({NounsEndingInZ})es$", "$1");
