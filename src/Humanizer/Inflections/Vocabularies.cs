@@ -164,6 +164,8 @@ public static class Vocabularies
         _default.AddSingular("(li|wi|kni)ves$", "$1fe");
         _default.AddSingular("(^zomb)?([^aeiouy]|qu)ies$", "$2y");
         _default.AddSingular("(s)eries$", "$1eries");
+        _default.AddSingular("(lama|(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))mi|nur)(?-i:series|SERIES)$", "$1sery");
+        _default.AddSingular("((bras|patis|rotis)serie)s$", "$1");
         _default.AddSingular("(m)ovies$", "$1ovie");
         _default.AddSingular("(x|ch|ss|sh)es$", "$1");
         _default.AddSingular("(^[m|l])ice$", "$1ouse");
@@ -175,7 +177,7 @@ public static class Vocabularies
         _default.AddSingular("(alumn|cact|foc|fung|nucle|radi|stimul|syllab)uses$", "$1us");
         _default.AddSingular($"({NounsTakingEs})es$", "$1");
         _default.AddSingular("^(ox)en", "$1");
-        _default.AddSingular("(hel|matr|d)ices$", "$1ix");
+        _default.AddSingular("(append|rad|spad|hel|matr)ices$", "$1ix");
         _default.AddSingular("(ap|cod|cort|spand|vort)ices$", "$1ex");
         _default.AddSingular("(vert|ind)ices$", "$1ex");
         _default.AddSingular($"({NounsEndingInZ})es$", "$1");
@@ -184,12 +186,12 @@ public static class Vocabularies
         _default.AddSingular("(criteri|phenomen)a$", "$1on");
         _default.AddSingular("([b|r|c]ook|room|smooth|brown|calor|coter|hood|junk|magp|menager|neckt|newb|pix|prair|rever|self|sort|talk|vegg)ies$", "$1ie");
         _default.AddSingular("(?<![a-z])(aunt|bean|bird|bowt|budg|coll|cut|d|food|freeb|gen|goal|group|hipp|l|p|sweet|tech|v)ies$", "$1ie");
-        _default.AddSingular("(?<![a-z])(ache|canoe|oboe)s$", "$1");
-        _default.AddSingular("((back|belly|ear|head|heart|stomach|tooth)ache|avalanche|cliche|cr[eè]che|moustache|mustache|niche|psyche|quiche|tiptoe)s$", "$1");
+        _default.AddSingular("(?<![a-z])(ache|aloe|canoe|finesse|oboe|posse)s$", "$1");
+        _default.AddSingular("((back|belly|ear|head|heart|stomach|tooth)ache|avalanche|backhoe|bouillabaisse|cliche|cloche|cr[eè]che|crevasse|demitasse|douche|floe|impasse|lacrosse|microfiche|mistletoe|mousse|moustache|mustache|niche|pastiche|psyche|quiche|sloe|tiptoe)s$", "$1");
 
         _default.AddIrregular("person", "people");
         _default.AddIrregular("man", "men");
-        _default.AddSingular("(abdomen|acumen|agnomen|albumen|bitumen|catechumen|cerumen|cognomen|cyclamen|dolmen|duramen|energumen|examen|flamen|flehmen|foramen|germen|gravamen|hegumen|hymen|limen|lumen|nomen|numen|pacmen|praenomen|prenomen|putamen|ramen|regimen|rumen|specimen|stamen|tegmen|tegumen|velamen|yamen|^amen|^omen)$", "$1");
+        _default.AddSingular("(abdomen|acumen|agnomen|albumen|bitumen|catechumen|cerumen|cognomen|cyclamen|dolmen|duramen|energumen|examen|flamen|flehmen|foramen|germen|gravamen|hegumen|hymen|limen|lumen|nomen|numen|pacmen|praenomen|prenomen|putamen|(?<!came)ramen|regimen|rumen|specimen|stamen|tegmen|tegumen|velamen|yamen|^amen|^omen)$", "$1");
         _default.AddPlural("(?<![a-z])(brahman|caiman|cayman|german|norman|ottoman|roman|shaman|talisman)$", "$1s");
         _default.AddIrregular("human", "humans");
         _default.AddIrregular("child", "children");

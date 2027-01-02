@@ -266,6 +266,46 @@ public class InflectorTests
         Assert.Equal(singular, plural.Singularize(skipSimpleWords: true));
 
     [Theory]
+    [InlineData("nursery", "nurseries")]
+    [InlineData("misery", "miseries")]
+    [InlineData("patisserie", "patisseries")]
+    [InlineData("brasserie", "brasseries")]
+    [InlineData("cameraman", "cameramen")]
+    [InlineData("prejudice", "prejudices")]
+    [InlineData("bodice", "bodices")]
+    [InlineData("jaundice", "jaundices")]
+    [InlineData("appendix", "appendices")]
+    [InlineData("TreeRadix", "TreeRadices")]
+    [InlineData("treeradix", "treeradices")]
+    [InlineData("crevasse", "crevasses")]
+    [InlineData("finesse", "finesses")]
+    [InlineData("impasse", "impasses")]
+    [InlineData("mousse", "mousses")]
+    [InlineData("posse", "posses")]
+    [InlineData("floe", "floes")]
+    [InlineData("mistletoe", "mistletoes")]
+    [InlineData("backhoe", "backhoes")]
+    [InlineData("cloche", "cloches")]
+    [InlineData("douche", "douches")]
+    [InlineData("microfiche", "microfiches")]
+    [InlineData("pastiche", "pastiches")]
+    [InlineData("IceFloe", "IceFloes")]
+    [InlineData("aloe", "aloes")]
+    [InlineData("halo", "haloes")]
+    [InlineData("stuffiness", "stuffinesses")]
+    [InlineData("miniseries", "miniseries")]
+    [InlineData("semiseries", "semiseries")]
+    [InlineData("TsunamiSeries", "TsunamiSeries")]
+    [InlineData("tsunamiseries", "tsunamiseries")]
+    [InlineData("ramen", "ramen")]
+    [InlineData("foramen", "foramens")]
+    public void SingularizeTakesOffOnlyThePluralEnding(string singular, string plural)
+    {
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("German", "Germans")]
     [InlineData("GERMAN", "GERMANS")]
     [InlineData("Roman", "Romans")]
