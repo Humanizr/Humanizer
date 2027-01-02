@@ -6,7 +6,8 @@ partial class ToTitleCase : ICulturedStringTransformer
         Transform(input, CultureInfo.CurrentCulture);
 
     // Apostrophes, the Catalan middle dot, Armenian intonation marks and format characters join letters but never start or end a word.
-    private const string WordPart = $@"{WordCharacter}*(?:[\u2019\u00AD\u00B7\u055A-\u055E\p{{Cf}}]+{WordCharacter}+)*";
+    private const string WordJoiner = @"[\u2019\u00AD\u00B7\u055A-\u055E\p{Cf}]";
+    private const string WordPart = $"{WordCharacter}*(?:{WordJoiner}+{WordCharacter}+)*";
 
     // \uDB40 starts the supplementary variation selectors.
     private const string WordCharacter = $@"(?:[\w\p{{M}}]|{SupplementaryLetter}|\uDB40[\uDC00-\uDFFF])";
@@ -14,7 +15,7 @@ partial class ToTitleCase : ICulturedStringTransformer
     // \w never matches surrogates. These ranges leave out the emoji planes.
     private const string SupplementaryLetter = @"[\uD800-\uD83B\uD840-\uD888][\uDC00-\uDFFF]";
 
-    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordPart})?";
+    private const string WordPattern = $"(?:\\w|{SupplementaryLetter}){WordPart}(?:'{WordJoiner}*{WordCharacter}{WordPart})*'?";
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(WordPattern)]
@@ -68,32 +69,12 @@ partial class ToTitleCase : ICulturedStringTransformer
                     return false;
                 }
 
-                if (!IsAsciiWord(current))
+                if (!IsAsciiWord(current) && (current != '\'' || input[i - 1] == '\''))
                 {
                     break;
                 }
 
                 i++;
-            }
-
-            if (i < input.Length && input[i] == '\'')
-            {
-                i++;
-                while (i < input.Length)
-                {
-                    current = input[i];
-                    if (current > '\u007F')
-                    {
-                        return false;
-                    }
-
-                    if (!IsAsciiWord(current))
-                    {
-                        break;
-                    }
-
-                    i++;
-                }
             }
 
             var wordLength = i - wordStart;
