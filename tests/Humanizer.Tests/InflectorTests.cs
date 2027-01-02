@@ -714,6 +714,52 @@ public class InflectorTests
     }
 
     [Theory]
+    [InlineData("genesis", "geneses")]
+    [InlineData("BookOfGenesis", "BookOfGeneses")]
+    [InlineData("pathogenesis", "pathogeneses")]
+    [InlineData("hypnosis", "hypnoses")]
+    [InlineData("psychosis", "psychoses")]
+    [InlineData("tuberculosis", "tuberculoses")]
+    [InlineData("osmosis", "osmoses")]
+    [InlineData("metamorphosis", "metamorphoses")]
+    [InlineData("dialysis", "dialyses")]
+    [InlineData("hydrolysis", "hydrolyses")]
+    [InlineData("homeostasis", "homeostases")]
+    [InlineData("metastasis", "metastases")]
+    [InlineData("psoriasis", "psoriases")]
+    [InlineData("nemesis", "nemeses")]
+    [InlineData("catharsis", "catharses")]
+    [InlineData("sepsis", "sepses")]
+    [InlineData("epiphysis", "epiphyses")]
+    [InlineData("stenosis", "stenoses")]
+    [InlineData("apoptosis", "apoptoses")]
+    [InlineData("anastomosis", "anastomoses")]
+    [InlineData("narcosis", "narcoses")]
+    [InlineData("phagocytosis", "phagocytoses")]
+    [InlineData("electrophoresis", "electrophoreses")]
+    [InlineData("hysteresis", "hystereses")]
+    [InlineData("amniocentesis", "amniocenteses")]
+    [InlineData("costbasis", "costbases")]
+    [InlineData("totalcostbasis", "totalcostbases")]
+    [InlineData("eigenbasis", "eigenbases")]
+    [InlineData("CostBasis", "CostBases")]
+    [InlineData("codebase", "codebases")]
+    [InlineData("wheelbase", "wheelbases")]
+    [InlineData("dose", "doses")]
+    [InlineData("glucose", "glucoses")]
+    [InlineData("diocese", "dioceses")]
+    [InlineData("elastase", "elastases")]
+    [InlineData("synapse", "synapses")]
+    [InlineData("alias", "aliases")]
+    public void InflectsNounsWithAPluralInSes(string singular, string plural)
+    {
+        Assert.Equal(plural, singular.Pluralize());
+        Assert.Equal(singular, plural.Singularize());
+        Assert.Equal(singular, singular.Singularize(inputIsKnownToBePlural: false));
+        Assert.Equal(singular, plural.Singularize(inputIsKnownToBePlural: false));
+    }
+
+    [Theory]
     [InlineData("spandices", "spandex")]
     [InlineData("Spandices", "Spandex")]
     [InlineData("SPANDICES", "SPANDEX")]

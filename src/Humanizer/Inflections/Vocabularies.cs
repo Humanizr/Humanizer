@@ -119,6 +119,11 @@ public static class Vocabularies
         "endotheli|epitheli|equilibri|euphoni|gymnasi|harmoni|herbari|honorari|imperi|labi|medi|millenni|moratori|myceli|parameci|pericardi|planetari|podi|premi|presidi|" +
         "principi|sanatori|scriptori|solari|sporangi|stadi|symposi|terrari|trapezi|vivari";
 
+    // Stems of the nouns whose -ses plural goes back to -sis. Most other nouns ending in -ses have a singular in -se.
+    const string NounsEndingInSis =
+        "(?-i:(?<![A-Za-z])|(?=[A-Z][a-z]))(?:ana|cata|kata|para)?ba|(?:cost|eigen)ba|amanuen|cathar|cente|diagno|diere|ellip|empha|exege|gene|(?:hemo|homeo|meta)sta|hystere|(?<![bps])ia|(?<!pe)kine|ly|mime|neme|oa|periphra|peristal|phore|phy|poie|progno|sep|synop|the|" +
+        "(?:acid|anastom|apothe|asbest|brucell|cirrh|cyan|cyt|endometri|fibr|halit|hypn|kerat|mei|metamorph|mit|mononucle|myc|narc|necr|nephr|neur|(?<!c)osm|osteopor|psych|(?<!he)pt|scler|scoli|silic|sten|symbi|thromb|tubercul)o";
+
     // Used for both directions, so that a plural in -zes always goes back to the same noun.
     const string NounsEndingInZ =
         "(?<!me)zz|[clst]z|(?<!a)dz|[ae]nz|(?<!w)inz|warz|" +
@@ -155,7 +160,7 @@ public static class Vocabularies
         _default.AddSingular("(n)ews$", "$1ews");
         _default.AddSingular("(addend|arboret|corrigend|dat|(?:(?<![a-z])|(?-i:(?<=[A-Za-z])(?=Dict)))dict|desiderat|errat|explanand|memorand|moment|quant|referend|sput|strat|ultimat)a$", "$1um");
         _default.AddSingular($"({LatinNounsEndingInIum})a$", "$1um");
-        _default.AddSingular("(analy|ba|diagno|parenthe|progno|synop|the|ellip|empha|neuro|oa|paraly)ses$", "$1sis");
+        _default.AddSingular($"({NounsEndingInSis})ses$", "$1sis");
         _default.AddSingular("(.+)ves$", "$1ve");
         _default.AddSingular("(him|her|it|my|one)selves$", "$1self");
         _default.AddSingular("(hive)s$", "$1");
