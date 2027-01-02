@@ -835,7 +835,7 @@ public sealed partial class HumanizerSourceGenerator
                 "singular-ending-in-one" => ["default", "singular"],
                 "arabic-like" => ["default", "dual", "plural"],
                 "arabic-cardinal" => ["default", "zero", "dual", "plural", "many"],
-                "maltese" => ["default", "dual", "plural", "many"],
+                "maltese" or "irish" => ["default", "dual", "plural", "many"],
                 "between2-and4-paucal" or "polish" => ["default", "paucal"],
                 "south-slavic" or "russian" =>
                     ["default", "singular", "paucal"],

@@ -50,7 +50,8 @@ surfaces:
                   forms:
                     singular: '{count} milleasoicind'
                     dual: '{count} mhilleasoicind'
-                    plural: '{count} milleasoicind'
+                    plural: '{count} mhilleasoicind'
+                    many: '{count} milleasoicind'
                     default: '{count} milleasoicind'
               provenance:
                 - 'grammar'
@@ -63,7 +64,8 @@ surfaces:
                   forms:
                     singular: '{count} soicind'
                     dual: '{count} shoicind'
-                    plural: '{count} soicind'
+                    plural: '{count} shoicind'
+                    many: '{count} soicind'
                     default: '{count} soicind'
               provenance:
                 - 'grammar'
@@ -77,6 +79,7 @@ surfaces:
                     singular: '{count} nóiméad'
                     dual: '{count} nóiméad'
                     plural: '{count} nóiméad'
+                    many: '{count} nóiméad'
                     default: '{count} nóiméad'
               provenance:
                 - 'grammar'
@@ -90,6 +93,7 @@ surfaces:
                     singular: '{count} uair an chloig'
                     dual: '{count} uair an chloig'
                     plural: '{count} uair an chloig'
+                    many: '{count} n-uair an chloig'
                     default: '{count} uair an chloig'
               provenance:
                 - 'grammar'
@@ -103,6 +107,7 @@ surfaces:
                     singular: '{count} lá'
                     dual: '{count} lá'
                     plural: '{count} lá'
+                    many: '{count} lá'
                     default: '{count} lá'
               provenance:
                 - 'grammar'
@@ -115,7 +120,8 @@ surfaces:
                   forms:
                     singular: '{count} seachtain'
                     dual: '{count} sheachtain'
-                    plural: '{count} seachtain'
+                    plural: '{count} seachtaine'
+                    many: '{count} seachtaine'
                     default: '{count} seachtain'
               provenance:
                 - 'grammar'
@@ -128,7 +134,8 @@ surfaces:
                   forms:
                     singular: '{count} mí'
                     dual: '{count} mhí'
-                    plural: '{count} mí'
+                    plural: '{count} mhí'
+                    many: '{count} mí'
                     default: '{count} mí'
               provenance:
                 - 'grammar'
@@ -142,6 +149,7 @@ surfaces:
                     singular: '{count} bliain'
                     dual: '{count} bhliain'
                     plural: '{count} bliana'
+                    many: '{count} mbliana'
                     default: '{count} bliain'
               provenance:
                 - 'grammar'
@@ -158,7 +166,7 @@ surfaces:
 
   formatter:
     engine: 'profiled'
-    pluralRule: 'arabic-like'
+    pluralRule: 'irish'
     dataUnitPluralRule: 'singular-plural'
 
   phrases:
@@ -172,7 +180,8 @@ surfaces:
             forms:
               singular: 'milleasoicind'
               dual: 'mhilleasoicind'
-              plural: 'milleasoicind'
+              plural: 'mhilleasoicind'
+              many: 'milleasoicind'
               default: 'milleasoicind'
             template: '{count} {unit} ó shin'
         second:
@@ -181,7 +190,8 @@ surfaces:
             forms:
               singular: 'soicind'
               dual: 'shoicind'
-              plural: 'soicind'
+              plural: 'shoicind'
+              many: 'soicind'
               default: 'soicind'
             template: '{count} {unit} ó shin'
         minute:
@@ -191,6 +201,7 @@ surfaces:
               singular: 'nóiméad'
               dual: 'nóiméad'
               plural: 'nóiméad'
+              many: 'nóiméad'
               default: 'nóiméad'
             template: '{count} {unit} ó shin'
         hour:
@@ -200,6 +211,7 @@ surfaces:
               singular: 'uair an chloig'
               dual: 'uair an chloig'
               plural: 'uair an chloig'
+              many: 'n-uair an chloig'
               default: 'uair an chloig'
             template: '{count} {unit} ó shin'
         day:
@@ -209,6 +221,7 @@ surfaces:
               singular: 'lá'
               dual: 'lá'
               plural: 'lá'
+              many: 'lá'
               default: 'lá'
             template: '{count} {unit} ó shin'
         week:
@@ -217,7 +230,8 @@ surfaces:
             forms:
               singular: 'seachtain'
               dual: 'sheachtain'
-              plural: 'seachtain'
+              plural: 'seachtaine'
+              many: 'seachtaine'
               default: 'seachtain'
             template: '{count} {unit} ó shin'
         month:
@@ -226,7 +240,8 @@ surfaces:
             forms:
               singular: 'mí'
               dual: 'mhí'
-              plural: 'mí'
+              plural: 'mhí'
+              many: 'mí'
               default: 'mí'
             template: '{count} {unit} ó shin'
         year:
@@ -236,6 +251,7 @@ surfaces:
               singular: 'bliain'
               dual: 'bhliain'
               plural: 'bliana'
+              many: 'mbliana'
               default: 'bliain'
             template: '{count} {unit} ó shin'
       future:
@@ -245,7 +261,8 @@ surfaces:
             forms:
               singular: 'milleasoicind'
               dual: 'mhilleasoicind'
-              plural: 'milleasoicind'
+              plural: 'mhilleasoicind'
+              many: 'milleasoicind'
               default: 'milleasoicind'
             template: 'i gceann {count} {unit}'
         second:
@@ -254,7 +271,8 @@ surfaces:
             forms:
               singular: 'soicind'
               dual: 'shoicind'
-              plural: 'soicind'
+              plural: 'shoicind'
+              many: 'soicind'
               default: 'soicind'
             template: 'i gceann {count} {unit}'
         minute:
@@ -264,6 +282,7 @@ surfaces:
               singular: 'nóiméad'
               dual: 'nóiméad'
               plural: 'nóiméad'
+              many: 'nóiméad'
               default: 'nóiméad'
             template: 'i gceann {count} {unit}'
         hour:
@@ -273,6 +292,7 @@ surfaces:
               singular: 'uair an chloig'
               dual: 'uair an chloig'
               plural: 'uair an chloig'
+              many: 'n-uair an chloig'
               default: 'uair an chloig'
             template: 'i gceann {count} {unit}'
         day:
@@ -282,6 +302,7 @@ surfaces:
               singular: 'lá'
               dual: 'lá'
               plural: 'lá'
+              many: 'lá'
               default: 'lá'
             template: 'i gceann {count} {unit}'
         week:
@@ -290,7 +311,8 @@ surfaces:
             forms:
               singular: 'seachtain'
               dual: 'sheachtain'
-              plural: 'seachtain'
+              plural: 'seachtaine'
+              many: 'seachtaine'
               default: 'seachtain'
             template: 'i gceann {count} {unit}'
         month:
@@ -299,7 +321,8 @@ surfaces:
             forms:
               singular: 'mí'
               dual: 'mhí'
-              plural: 'mí'
+              plural: 'mhí'
+              many: 'mí'
               default: 'mí'
             template: 'i gceann {count} {unit}'
         year:
@@ -309,6 +332,7 @@ surfaces:
               singular: 'bliain'
               dual: 'bhliain'
               plural: 'bliana'
+              many: 'mbliana'
               default: 'bliain'
             template: 'i gceann {count} {unit}'
     duration:
@@ -323,7 +347,8 @@ surfaces:
           forms:
             singular: 'milleasoicind'
             dual: 'mhilleasoicind'
-            plural: 'milleasoicind'
+            plural: 'mhilleasoicind'
+            many: 'milleasoicind'
             default: 'milleasoicind'
       second:
         single:
@@ -333,7 +358,8 @@ surfaces:
           forms:
             singular: 'soicind'
             dual: 'shoicind'
-            plural: 'soicind'
+            plural: 'shoicind'
+            many: 'soicind'
             default: 'soicind'
       minute:
         single:
@@ -344,6 +370,7 @@ surfaces:
             singular: 'nóiméad'
             dual: 'nóiméad'
             plural: 'nóiméad'
+            many: 'nóiméad'
             default: 'nóiméad'
       hour:
         single:
@@ -354,6 +381,7 @@ surfaces:
             singular: 'uair an chloig'
             dual: 'uair an chloig'
             plural: 'uair an chloig'
+            many: 'n-uair an chloig'
             default: 'uair an chloig'
       day:
         single:
@@ -364,6 +392,7 @@ surfaces:
             singular: 'lá'
             dual: 'lá'
             plural: 'lá'
+            many: 'lá'
             default: 'lá'
       week:
         single:
@@ -373,7 +402,8 @@ surfaces:
           forms:
             singular: 'seachtain'
             dual: 'sheachtain'
-            plural: 'seachtain'
+            plural: 'seachtaine'
+            many: 'seachtaine'
             default: 'seachtain'
       month:
         single:
@@ -383,7 +413,8 @@ surfaces:
           forms:
             singular: 'mí'
             dual: 'mhí'
-            plural: 'mí'
+            plural: 'mhí'
+            many: 'mí'
             default: 'mí'
       year:
         single:
@@ -394,6 +425,7 @@ surfaces:
             singular: 'bliain'
             dual: 'bhliain'
             plural: 'bliana'
+            many: 'mbliana'
             default: 'bliain'
     dataUnits:
       bit:

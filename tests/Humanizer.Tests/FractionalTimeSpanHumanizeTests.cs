@@ -261,6 +261,7 @@ public class FractionalTimeSpanHumanizeTests
     [InlineData("ru", 5, "5 секунд")]
     [InlineData("uk", 5, "5 секунд")]
     [InlineData("be", 5, "5 секунд")]
+    [InlineData("ga", 4, "4 shoicind")]
     [InlineData("ga", 7, "7 soicind")]
     [InlineData("ga", 11, "11 soicind")]
     [InlineData("ig", 1.5, "sekọnd 1.5")]

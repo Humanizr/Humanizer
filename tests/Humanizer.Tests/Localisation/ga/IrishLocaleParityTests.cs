@@ -51,7 +51,7 @@ public class IrishLocaleParityTests
     public void TimeSpanHumanize_ComposesIrishDurationsWithIrishListJoiner()
     {
         Assert.Equal("2 sheachtain, 1 lá agus 1 uair an chloig", TimeSpan.FromMilliseconds(1299630020).Humanize(3, culture: Irish, collectionSeparator: null));
-        Assert.Equal("1 lá, 3 nóiméad agus 4 soicind", new TimeSpan(1, 0, 3, 4).Humanize(3, countEmptyUnits: false, culture: Irish, maxUnit: TimeUnit.Day, minUnit: TimeUnit.Second, collectionSeparator: null));
+        Assert.Equal("1 lá, 3 nóiméad agus 4 shoicind", new TimeSpan(1, 0, 3, 4).Humanize(3, countEmptyUnits: false, culture: Irish, maxUnit: TimeUnit.Day, minUnit: TimeUnit.Second, collectionSeparator: null));
     }
 
     [Fact]
